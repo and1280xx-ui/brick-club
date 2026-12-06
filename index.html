@@ -1585,7 +1585,8 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     return p;
   }
   let profile = loadProfile();
-  function saveProfile() { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {} }
+  var noSave = false;
+  function saveProfile() { if (noSave) return; try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {} }
   const skin = () => skinList().find(s => s.id === profile.selected) || SKINS[0];
   const activeSlot = () => profile.slots.find(s => s.id === profile.activeSlot) || null;
   const slotPrice = () => profile.slots.length === 0 ? 0 : SLOT_PRICE;
@@ -2431,7 +2432,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
   $('setMusic').addEventListener('input', e => { profile.settings.music = +e.target.value; $('setMusicVal').textContent = e.target.value; saveProfile(); });
   $('setGhost').addEventListener('change', e => { profile.settings.ghost = e.target.checked; saveProfile(); });
   $('setBig').addEventListener('change', e => { profile.settings.big = e.target.checked; saveProfile(); updateProfileUI(); });
-  $('resetAll').addEventListener('click', () => { $('settingsDialog').close(); askConfirm('СБРОСИТЬ ВСЁ?', 'Удалятся монеты, скины, сохранения, рекорды и достижения. Это нельзя отменить!', 'ДА, УДАЛИТЬ ВСЁ', () => { try { localStorage.removeItem(PROFILE_KEY); localStorage.removeItem(HI_KEY); } catch (e) {} location.reload(); }, true); });
+  $('resetAll').addEventListener('click', () => { $('settingsDialog').close(); askConfirm('СБРОСИТЬ ВСЁ?', 'Удалятся монеты, скины, сохранения, рекорды и достижения. Это нельзя отменить!', 'ДА, УДАЛИТЬ ВСЁ', () => { noSave = true; try { localStorage.removeItem(PROFILE_KEY); localStorage.removeItem(HI_KEY); } catch (e) {} location.reload(); }, true); });
 
   /* ---------- кнопки ---------- */
   const on = (id, fn) => $(id).addEventListener('click', fn);
@@ -3045,7 +3046,7 @@ function importFrom(text) {
   if (!data || !data.profile || typeof data.profile !== 'object') { toast('Это не файл Brick Club'); return; }
   askConfirm('ИМПОРТИРОВАТЬ ПРОГРЕСС?', 'Текущие монеты, скины и рекорды будут заменены на те, что в коде. Отменить нельзя.', 'ИМПОРТИРОВАТЬ', () => {
     try {
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(data.profile));
+      noSave = true; localStorage.setItem(PROFILE_KEY, JSON.stringify(data.profile));
       try { localStorage.setItem(HI_KEY, String((data.profile.stats || {}).bestScore || 0)); } catch (e) {}
       location.reload();
     } catch (e) { toast('Не удалось сохранить'); }
@@ -3971,8 +3972,9 @@ function wireNewFeatures() {
      V6.1 — день рождения создателя (28 января), календарь событий
      с «машиной времени» и номер версии
      ===================================================================== */
-  var APP_VER = '4.2', previewDate = null, evLastKey = '';
+  var APP_VER = '4.2.1', previewDate = null, evLastKey = '';
   var VERSIONS = [
+    {v:'4.2.1', d:'2026-12-06', t:'Исправлен перенос прогресса: монеты и скины теперь правильно переезжают по коду и файлу.'},
     {v:'4.2', d:'2026-12-05', t:'Секретная пасхалка — найди сам! 🤫 И кое-что только для создателя игры.'},
     {v:'4.1', d:'2026-12-05', t:'День рождения создателя 28 января: скин «Праздничный», мелодия и подарки. Календарь событий с выбором любой даты. Номер версии.'},
     {v:'4.0', t:'Третья десятка: игры 9999 в 1, Новый год и адвент, питомец, альбом «Турбо», подсказка и обучение, геймпад, вызов другу, турнир недели, ретро-экран и темы, календарь игры.'},
@@ -4212,7 +4214,7 @@ function wireNewFeatures() {
     exit() { admOn = false; admLog('Выход из админки'); $('admDialog').close(); admBadge(); toast('🚪 Вы вышли из админки'); },
     wipe() {
       if ($('admWipeIn').value.trim().toUpperCase() !== 'СБРОС') return toast('Чтобы сбросить, впиши слово СБРОС');
-      localStorage.removeItem(PROFILE_KEY); toast('Всё стёрто. Перезагрузка…'); setTimeout(() => location.reload(), 900);
+      noSave = true; localStorage.removeItem(PROFILE_KEY); toast('Всё стёрто. Перезагрузка…'); setTimeout(() => location.reload(), 900);
     }
   };
   function wireV62() {
@@ -4236,6 +4238,6 @@ function wireNewFeatures() {
   requestAnimationFrame(t => { last = t; loop(t); });
   if (bonusAvailable()) setTimeout(() => { if (!document.querySelector('dialog[open]')) openBonus(); }, (window.__splashMs || 0) + 700);
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65e24e29c1fc26c',t:'MTc5NjU5MDAyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65e24e29c1fc26c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65e7bc73e8b2f92',t:'MTc5NjU5MzU4OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65e7bc73e8b2f92',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
