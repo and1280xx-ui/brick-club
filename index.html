@@ -604,7 +604,7 @@ button:not(:disabled):active{scale:.965}
 .fx-banner{position:fixed;z-index:97;pointer-events:none;font-family:var(--display);font-size:clamp(28px,5vw,46px);letter-spacing:.02em;color:#d5f875;text-shadow:0 4px 0 #2a3518,0 10px 30px rgba(0,0,0,.6);animation:bannerIn 1.3s cubic-bezier(.2,.9,.3,1) forwards;white-space:nowrap;translate:-50% -50%}
 .fx-banner.gold{color:#f7c954;text-shadow:0 4px 0 #4a3510,0 10px 30px rgba(0,0,0,.6)}
 .fx-banner.pink{color:#ff91a7;text-shadow:0 4px 0 #4a1a24,0 10px 30px rgba(0,0,0,.6)}
-.device.drop{animation:dropBounce .16s ease}
+.device.drop-bump{animation:dropBounce .16s ease}
 .overlay>*{animation:popIn .38s cubic-bezier(.2,1.3,.4,1) both}
 
 /* сундук */
@@ -3317,7 +3317,7 @@ function wireNewFeatures() {
     b.style.top = (r && r.width ? r.top + r.height * .32 : innerHeight / 2) + 'px';
     document.body.appendChild(b); setTimeout(() => b.remove(), 1350);
   }
-  function fxDrop() { const d = $('device'); if (d && view === 'game' && animOn() && !d.classList.contains('shake')) { restartClass(d, 'drop'); clearTimeout(d._dt); d._dt = setTimeout(() => d.classList.remove('drop'), 200); } }
+  function fxDrop() { const d = $('device'); if (d && view === 'game' && animOn() && !d.classList.contains('shake')) { restartClass(d, 'drop-bump'); clearTimeout(d._dt); d._dt = setTimeout(() => d.classList.remove('drop-bump'), 200); } }
   /* появление карточек «лесенкой» */
   var fxArm = 0;
   function stagger(root) {
@@ -3974,8 +3974,9 @@ function wireNewFeatures() {
      V6.1 — день рождения создателя (28 января), календарь событий
      с «машиной времени» и номер версии
      ===================================================================== */
-  var APP_VER = '4.4', previewDate = null, evLastKey = '';
+  var APP_VER = '4.5', previewDate = null, evLastKey = '';
   var VERSIONS = [
+    {v:'4.5', d:'2026-12-07', t:'Исправлен баг: при быстром спуске (пробел) консоль на миг сжималась.'},
     {v:'4.4', d:'2026-12-07', t:'Запасной пароль админки теперь понимает русский: «Админ-панель» и «Админ панель».'},
     {v:'4.3', d:'2026-12-06', t:'В дуэли по умолчанию «Игрок 1» и «Игрок 2». Ещё один секрет и подсказки для админки 🤫'},
     {v:'4.2.1', d:'2026-12-06', t:'Исправлен перенос прогресса: монеты и скины теперь правильно переезжают по коду и файлу.'},
@@ -4248,6 +4249,6 @@ function wireNewFeatures() {
   requestAnimationFrame(t => { last = t; loop(t); });
   if (bonusAvailable()) setTimeout(() => { if (!document.querySelector('dialog[open]')) openBonus(); }, (window.__splashMs || 0) + 700);
   </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a662b13b1f8965d3',t:'MTc5NjYzNzcyMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a662b13b1f8965d3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a662c877dac065d3',t:'MTc5NjYzODY3Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a662c877dac065d3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
