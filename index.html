@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- brick-ver:5.0 | Путешествие по Украине, босс недели, призрак, безумные фигуры, блиц, копилка, открытки и приложение на телефон! -->
 <!-- Embedded Russo One and Manrope fonts.
 Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 Copyright (c) 2011-2012, Jovanny Lemonad (jovanny.ru), with Reserved Font Name "Russo"
@@ -104,6 +105,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Brick Club">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2310121b%27/%3E%3Crect x=%2724%27 y=%2712%27 width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23b09afa%27/%3E%3Crect x=%278%27 y=%2730%27 width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23d5f875%27/%3E%3Crect x=%2724%27 y=%2730%27 width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23f8cc58%27/%3E%3Crect x=%2740%27 y=%2730%27 width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23ff91a7%27/%3E%3C/svg%3E">
   <title>Брик-клуб — Тетрис</title>
   <style>
@@ -941,6 +943,161 @@ body[data-theme=light] .adm-msg-strip{background:linear-gradient(100deg,#fff1c7,
 body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .adm-ok{color:#5b8a12}
 
 .adm-hint{display:block;margin-top:8px;padding:8px 10px;border:1px dashed var(--yellow);border-radius:8px;color:var(--yellow);font-size:12px;line-height:1.4;animation:admHintIn .4s ease}.adm-hint b{color:var(--lime)}@keyframes admHintIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* ===== V7 (5.0) ===== */
+.v7-panel{position:relative;display:flex;align-items:center;gap:14px;margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(100deg,rgba(210,247,106,.09),rgba(255,255,255,.02) 70%)}
+.v7-panel[data-kind=boss]{border-color:rgba(255,90,74,.5);background:linear-gradient(100deg,rgba(255,90,74,.18),rgba(255,255,255,.02) 70%)}
+.v7-panel[data-kind=ghost]{border-color:rgba(170,147,251,.5);background:linear-gradient(100deg,rgba(170,147,251,.18),rgba(255,255,255,.02) 70%)}
+.v7-panel[data-kind=blitz]{border-color:rgba(247,201,84,.5);background:linear-gradient(100deg,rgba(247,201,84,.16),rgba(255,255,255,.02) 70%)}
+.v7p-ico{flex:none;width:48px;text-align:center;font-size:34px;line-height:1}
+.v7-panel[data-kind=boss] .v7p-ico{font-size:42px;animation:v7bob 1.6s ease-in-out infinite}
+.v7-panel[data-kind=ghost] .v7p-ico{animation:v7float 2.4s ease-in-out infinite}
+.v7p-main{flex:1;min-width:0}
+.v7p-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.v7p-top b{font-family:var(--display);font-size:14px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v7p-top span{flex:none;font-size:12px;font-weight:900;color:var(--lime);white-space:nowrap}
+.v7-panel[data-kind=boss] .v7p-top span{color:#ff7a66}
+.v7p-bar{height:8px;margin:7px 0 6px;border-radius:5px;background:rgba(127,127,127,.18);overflow:hidden}
+.v7p-bar i{display:block;height:100%;border-radius:5px;background:var(--lime);transition:width .25s}
+.v7-panel[data-kind=boss] .v7p-bar i{background:linear-gradient(90deg,#ff5a4a,#ffb627)}
+.v7-panel[data-kind=ghost] .v7p-bar i{background:var(--purple)}
+.v7-panel[data-kind=blitz] .v7p-bar i{background:var(--yellow)}
+.v7p-main small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.35}
+.v7-panel.charge{animation:v7charge .3s ease-in-out infinite alternate}
+.v7-panel.hit{animation:v7hit .38s}
+.v7-dmg{position:absolute;left:26px;top:-8px;font-family:var(--display);font-size:28px;color:#ff5a4a;text-shadow:0 2px 0 rgba(0,0,0,.45);pointer-events:none;animation:v7dmg .95s ease-out forwards}
+@keyframes v7bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+@keyframes v7float{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(-6px);opacity:.55}}
+@keyframes v7charge{from{box-shadow:0 0 0 0 rgba(255,90,74,0)}to{box-shadow:0 0 0 5px rgba(255,90,74,.35)}}
+@keyframes v7hit{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-1deg)}45%{transform:translateX(6px) rotate(1deg)}70%{transform:translateX(-3px)}}
+@keyframes v7dmg{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1;transform:translateY(-4px) scale(1.15)}100%{opacity:0;transform:translateY(-34px) scale(1)}}
+.mobile-game-bar .v7-mob{color:#f7c954;font-family:var(--display);font-size:11px;white-space:nowrap}
+.boardwrap.v7-fog::after{content:'';position:absolute;left:0;right:0;top:0;height:68%;background:linear-gradient(180deg,rgba(190,196,206,.97) 0 70%,rgba(190,196,206,0));pointer-events:none;z-index:2;animation:v7fogIn .5s ease-out}
+@keyframes v7fogIn{from{opacity:0;transform:translateY(-20%)}}
+.restart-link+.restart-link{margin-left:14px}
+
+/* путешествие */
+.v7-trip-sum{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;font-size:12px;font-weight:700;color:var(--muted)}
+.v7-trip-sum b{color:var(--text)}
+.v7-map{position:relative;aspect-ratio:1.5/1;margin-bottom:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 20% 15%,rgba(43,140,255,.16),transparent 45%),radial-gradient(ellipse at 85% 85%,rgba(247,201,84,.13),transparent 45%),repeating-linear-gradient(0deg,rgba(127,127,127,.06) 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,rgba(127,127,127,.06) 0 1px,transparent 1px 32px),var(--panel)}
+.v7-map svg{position:absolute;inset:0;width:100%;height:100%}
+.v7-map .rd{fill:none;stroke:rgba(127,127,127,.18);stroke-width:16;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.v7-map .rd-dash{fill:none;stroke:rgba(127,127,127,.5);stroke-width:2;stroke-dasharray:7 9;vector-effect:non-scaling-stroke}
+.v7-map .rd-done{fill:none;stroke:var(--lime);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.85;vector-effect:non-scaling-stroke}
+.v7-node{position:absolute;width:24%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;color:var(--text);cursor:pointer;font:inherit}
+.nd-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:22px;background:var(--panel);border:2px solid var(--line);box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .2s,box-shadow .2s,border-color .2s}
+.v7-node b{font-size:10.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.v7-node em{font-style:normal;font-size:10px;font-weight:900;color:var(--yellow)}
+.v7-node.done .nd-ico{border-color:var(--lime)}
+.v7-node.sel .nd-ico{border-color:var(--yellow);transform:scale(1.16);box-shadow:0 0 0 6px rgba(247,201,84,.22)}
+.v7-node.lock{opacity:.5}
+.v7-node:hover .nd-ico{transform:scale(1.1)}
+.nd-car{position:absolute;top:-16px;left:calc(50% + 10px);font-style:normal;font-size:20px;animation:v7bob 1.4s ease-in-out infinite}
+.v7-stage{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(127,127,127,.06)}
+.vs-ico{font-size:40px;line-height:1}
+.v7-stage small{font-size:10px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+.v7-stage b{display:block;margin:2px 0 6px;font-family:var(--display);font-size:20px}
+.v7-stage p{margin:0 0 4px;font-size:13px;font-weight:700;line-height:1.45}
+.v7-stage .vs-meta{font-size:11.5px;color:var(--muted)}
+
+/* босс */
+.v7-bosshero{display:flex;align-items:center;gap:18px;padding:16px 18px;margin-bottom:14px;border:1px solid rgba(255,90,74,.45);border-radius:16px;background:radial-gradient(ellipse at 10% 50%,rgba(255,90,74,.25),transparent 60%),rgba(127,127,127,.05)}
+.bh-ico{font-size:72px;line-height:1;animation:v7bob 1.8s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.v7-bosshero small{font-size:10px;font-weight:900;letter-spacing:.12em;color:#ff7a66}
+.v7-bosshero b{display:block;font-family:var(--display);font-size:24px;margin:2px 0 4px}
+.v7-bosshero p{margin:0 0 8px;font-style:italic;color:var(--muted);font-size:13px}
+.bh-stats{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;font-weight:700}
+.v7-atk,.v7-howto{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.v7-atk span,.v7-howto span{padding:6px 10px;border:1px solid var(--line);border-radius:20px;font-size:12px;font-weight:700;background:rgba(127,127,127,.06)}
+.v7-howto b:not(.v6-h){color:var(--lime)}
+.v7-bosses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.v7-bosses div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px;border:1px solid var(--line);border-radius:12px;text-align:center;opacity:.65}
+.v7-bosses div.now{opacity:1;border-color:rgba(255,90,74,.6)}
+.v7-bosses div.won{opacity:1;border-color:var(--lime)}
+.v7-bosses span{font-size:30px}
+.v7-bosses b{font-size:11px}
+.v7-bosses em{font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.05em;color:var(--muted)}
+.v7-bosses .won em{color:var(--lime)}
+
+/* копилка */
+.v7-bank{display:flex;align-items:center;gap:18px;padding:16px 18px;margin-bottom:12px;border:1px solid rgba(255,140,180,.4);border-radius:16px;background:radial-gradient(ellipse at 10% 50%,rgba(255,140,180,.22),transparent 60%),rgba(127,127,127,.05)}
+.v7-pig{font-size:66px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.v7-pig.jump{animation:v7jump .6s}
+@keyframes v7jump{0%,100%{transform:none}30%{transform:translateY(-14px) scale(1.08)}60%{transform:translateY(0) scale(.96,1.04)}}
+.v7-bank small{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--muted)}
+.v7-bank b{display:block;font-family:var(--display);font-size:38px;color:#ff9cc2;margin:2px 0 4px}
+.v7-bank span{display:block;font-size:12px;font-weight:700;line-height:1.45}
+.v7-bank span b{display:inline;font-family:inherit;font-size:inherit;color:var(--lime)}
+.v7-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.v7-row input{flex:1;min-width:110px;min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:rgba(127,127,127,.08);color:var(--text);font:800 14px var(--body)}
+.v7-msg{min-height:20px;font-size:12.5px;font-weight:800}
+.v7-msg .good{color:var(--lime)}.v7-msg .bad{color:#ff7a66}
+.v7-earned{font-size:11.5px;color:var(--muted);font-weight:700}
+
+/* приложение */
+.v7-apphero{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.ah-ico{display:grid;place-items:center;flex:none;width:74px;height:74px;border-radius:20px;font-size:40px;background:linear-gradient(145deg,#d2f76a,#9fd13a);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.v7-apphero b{display:block;font-family:var(--display);font-size:16px;margin-bottom:4px}
+.v7-apphero small{font-size:12.5px;line-height:1.5;color:var(--muted)}
+.v7-install{width:100%;min-height:52px;margin-bottom:12px;border:0;border-radius:12px;background:var(--lime);color:#141820;font:900 14px var(--display);letter-spacing:.04em;cursor:pointer;animation:v7pulse 1.6s ease-in-out infinite}
+@keyframes v7pulse{0%,100%{box-shadow:0 0 0 0 rgba(210,247,106,.5)}50%{box-shadow:0 0 0 8px rgba(210,247,106,0)}}
+.v7-steps{display:grid;gap:8px;margin-bottom:6px}
+.v7-steps div{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;font-size:13px;font-weight:600}
+.v7-steps span{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:#141820;font-weight:900;font-size:12px}
+
+/* что нового */
+.v7-news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.v7-news>div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(127,127,127,.05)}
+.v7-news span{font-size:24px;line-height:1}
+.v7-news b{display:block;font-size:12.5px;margin-bottom:2px}
+.v7-news small{font-size:11.5px;color:var(--muted);line-height:1.4}
+.v7-vlist{display:grid;gap:6px}
+.v7-vlist div{display:flex;gap:12px;align-items:baseline;padding:7px 10px;border-radius:9px;font-size:12px}
+.v7-vlist div.new{background:rgba(210,247,106,.1)}
+.v7-vlist b{flex:none;min-width:44px;font-family:var(--display);color:var(--lime)}
+.v7-vlist small{color:var(--muted);line-height:1.4}
+
+/* открытка */
+.v7-card-wrap{position:relative;display:grid;place-items:center;min-height:200px;margin-bottom:12px}
+.v7-card-wrap img{display:block;width:100%;max-width:380px;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.v7-card-wait{font-size:13px;font-weight:800;color:var(--muted)}
+a.v7-dl{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* повтор */
+.v7-rp-tabs{display:flex;gap:8px;margin:-4px 0 12px}
+.v7-rp-tabs button{flex:1;min-height:36px;border:1px solid var(--line);border-radius:9px;background:rgba(127,127,127,.06);color:var(--text);font:900 11px var(--body);letter-spacing:.05em;cursor:pointer}
+.v7-rp-tabs button.active{background:var(--lime);border-color:var(--lime);color:#141820}
+.v7-rp-tabs button:disabled{opacity:.4;cursor:default}
+#replayDialog .replay-bar .bar{cursor:pointer}
+
+/* баннер обновления */
+.v7-upd{position:fixed;left:50%;bottom:18px;z-index:9990;display:flex;align-items:center;gap:12px;width:min(560px,calc(100% - 24px));padding:12px 14px;border:1px solid var(--lime);border-radius:14px;background:#1b1f2c;color:#f6f7f1;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translateX(-50%);animation:v7up .45s cubic-bezier(.2,1.4,.4,1)}
+.v7-upd[hidden]{display:none}
+.v7-upd>span{font-size:28px}
+.v7-upd div{flex:1;min-width:0}
+.v7-upd b{display:block;font-family:var(--display);font-size:13px;letter-spacing:.04em;color:var(--lime)}
+.v7-upd small{display:block;font-size:11.5px;color:#b8bdc8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v7-upd button{flex:none;min-height:38px;padding:0 14px;border:0;border-radius:9px;background:var(--lime);color:#141820;font:900 11px var(--body);letter-spacing:.05em;cursor:pointer}
+.v7-upd button.x{padding:0 10px;background:transparent;color:#b8bdc8;font-size:18px}
+@keyframes v7up{from{opacity:0;transform:translate(-50%,30px)}}
+
+body[data-theme=light] .v7-upd{background:#fff;color:#1c2030}
+body[data-theme=light] .v7-node b{text-shadow:none}
+body[data-theme=light] .v7-panel,body[data-theme=light] .v7-stage{background:rgba(0,0,0,.03)}
+@media(max-width:760px){
+  .v7-map{aspect-ratio:1/1.05}
+  .nd-ico{width:36px;height:36px;font-size:17px}
+  .v7-node b{font-size:8.5px;white-space:normal;text-align:center;line-height:1.1}
+  .v7-node em{font-size:8.5px}
+  .v7-bosses{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v7-news{grid-template-columns:1fr}
+  .v7-bosshero{flex-direction:column;text-align:center}
+  .bh-stats{justify-content:center}
+  .v7-bank b{font-size:30px}
+  .v7-pig{font-size:52px}
+  .restart-link+.restart-link{margin-left:0}
+  .restart-link{display:block}
+}
+
 </style>
 </head>
 <body>
@@ -979,7 +1136,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     <main>
       <section class="home-view" id="homeView" aria-label="Тетрис">
         <div class="mobile-game-bar" id="mobileGameBar" hidden>
-          <button id="mobileBack">← МЕНЮ</button><span id="mobileScoreLbl">ОЧКИ <strong id="mobileScore">0</strong></span><span>ЗА ИГРУ <strong class="gold" id="mobileCoins">+0</strong></span>
+          <button id="mobileBack">← МЕНЮ</button><span id="mobileScoreLbl">ОЧКИ <strong id="mobileScore">0</strong></span><span class="v7-mob" id="v7Mob" hidden></span><span>ЗА ИГРУ <strong class="gold" id="mobileCoins">+0</strong></span>
         </div>
         <div class="home-grid">
           <div class="copy-column">
@@ -1024,6 +1181,11 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
                 <button class="quick-btn" id="qAlbum"><span class="qb-ico">🃏</span><b>АЛЬБОМ «ТУРБО»</b><small id="qAlbumSub">0 из 50</small></button>
                 <button class="quick-btn" id="qChal"><span class="qb-ico">⚔️</span><b>ВЫЗОВ ДРУГУ</b><small>те же фигуры</small></button>
                 <button class="quick-btn" id="qTour"><span class="qb-ico">🏆</span><b>ТУРНИР</b><small id="qTourSub">кубок недели</small></button>
+                <button class="quick-btn" id="qTrip"><span class="qb-ico">🗺️</span><b>ПУТЕШЕСТВИЕ</b><small id="qTripSub">16 городов</small></button>
+                <button class="quick-btn" id="qBoss"><span class="qb-ico" id="qBossIco">👹</span><b>БОСС НЕДЕЛИ</b><small id="qBossSub">битва</small></button>
+                <button class="quick-btn" id="qBank"><span class="qb-ico">🐷</span><b>КОПИЛКА</b><small id="qBankSub">+3% в день</small></button>
+                <button class="quick-btn" id="qApp"><span class="qb-ico">📲</span><b>ПРИЛОЖЕНИЕ</b><small id="qAppSub">иконка на экран</small></button>
+                <button class="quick-btn" id="qNews"><span class="qb-ico">🆕</span><b>ЧТО НОВОГО</b><small id="qNewsSub">версия</small></button>
               </div>
               <div class="profile-row">
                 <div class="profile-item">
@@ -1051,6 +1213,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
               <h1 class="game-title" id="gameTitle">ПОЕХАЛИ<span>!</span></h1>
               <p class="lead" id="gameDescription">Собирай линии и побей свой рекорд.</p>
               <div class="tut-tip" id="tutTip" hidden></div>
+              <div class="v7-panel" id="v7Panel" hidden><div class="v7p-ico" id="v7pIco"></div><div class="v7p-main"><div class="v7p-top"><b id="v7pTitle"></b><span id="v7pRight"></span></div><div class="v7p-bar"><i id="v7pBar"></i></div><small id="v7pSub"></small></div></div>
               <div class="game-metrics">
                 <div class="metric"><div class="metric-label" id="m1Label">ОЧКИ</div><div class="metric-value" id="runScore">0</div></div>
                 <div class="metric"><div class="metric-label">ЛИНИИ</div><div class="metric-value" id="runLines">0</div></div>
@@ -1069,6 +1232,10 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
               <div class="autosave-note" id="autosaveNote"><i></i><span id="autosaveText">ИГРА СОХРАНЯЕТСЯ АВТОМАТИЧЕСКИ</span></div>
               <button class="restart-link" id="restartLink">Начать игру заново</button>
               <button class="restart-link" id="chalLink" hidden>⚔ Вызвать друга на этот счёт</button>
+              <button class="restart-link" id="v7NextLink" hidden>🗺 Следующий город →</button>
+              <button class="restart-link" id="v7MapLink" hidden>🗺 К карте путешествия</button>
+              <button class="restart-link" id="v7CardLink" hidden>🖼 Открытка с результатом</button>
+              <button class="restart-link" id="v7RpLink" hidden>🎬 Повтор этой игры</button>
               <div class="control-guide"><div class="guide-caption">УПРАВЛЕНИЕ</div><div class="guide-unit"><span class="key">←</span><span class="key">→</span> движение</div><div class="guide-unit"><span class="key">↑</span> поворот</div><div class="guide-unit"><span class="key">↓</span> быстрее</div><div class="guide-unit"><span class="key">ПРОБЕЛ</span> сброс</div><div class="guide-unit"><span class="key">C</span> холд</div><div class="guide-unit"><span class="key">1</span><span class="key">2</span><span class="key">3</span> бонусы</div></div>
             </div>
           </div>
@@ -1246,6 +1413,10 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
       <button class="mode-card" data-mode="bombs"><span class="mode-ico">💣</span><span><b>БОМБЫ</b><small>В поле падают бомбы — линия с бомбой взрывается.</small><em id="modeBestBombs"></em></span></button>
       <button class="mode-card" data-mode="invisible"><span class="mode-ico">👻</span><span><b>НЕВИДИМКА</b><small>Падающая фигура не видна. Только следующая.</small><em id="modeBestInvisible"></em></span></button>
       <button class="mode-card" data-mode="garbage"><span class="mode-ico">🗑️</span><span><b>МУСОР СНИЗУ</b><small>Каждые 10 секунд снизу поднимается новый ряд.</small><em id="modeBestGarbage"></em></span></button>
+      <button class="mode-card" data-mode="crazy"><span class="mode-ico">🎲</span><span><b>БЕЗУМНЫЕ ФИГУРЫ</b><small>Кроме обычных падают странные: крестик, буква П, точка, молния…</small><em id="modeBestCrazy"></em></span></button>
+      <button class="mode-card" data-mode="blitz"><span class="mode-ico">⚡</span><span><b>БЛИЦ · 2 МИНУТЫ</b><small>Ровно 2 минуты — набери как можно больше очков.</small><em id="modeBestBlitz"></em></span></button>
+      <button class="mode-card" data-mode="tripmap"><span class="mode-ico">🗺️</span><span><b>ПУТЕШЕСТВИЕ ПО УКРАИНЕ</b><small>16 городов от Одессы до Львова, в каждом своё задание.</small><em id="modeBestTrip"></em></span></button>
+      <button class="mode-card" data-mode="bossfight"><span class="mode-ico">👹</span><span><b>БОСС НЕДЕЛИ</b><small>Бей босса линиями и уворачивайся от его атак.</small><em id="modeBestBoss"></em></span></button>
     </div>
     <div class="start-level" id="puzzleRow" hidden><label class="field-label">ВЫБЕРИ ГОЛОВОЛОМКУ</label><div class="puzzle-pick" id="puzzlePick"></div><div id="modeBestPuzzle2" class="builder-hint"></div></div>
     <div class="start-level" id="startLevelRow"><label class="field-label" for="startLevel">СТАРТОВЫЙ УРОВЕНЬ</label><div class="level-pick" id="levelPick"></div></div>
@@ -1269,6 +1440,9 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     <div class="set-row toggle"><label for="setSnow">❄️ Снег в меню <small>в декабре и до середины января</small></label><input type="checkbox" id="setSnow" class="switch"></div>
     <div class="set-row toggle"><label for="setVib">📳 Вибрация <small>на телефоне и геймпаде</small></label><input type="checkbox" id="setVib" class="switch"></div>
     <div class="set-row toggle"><label for="setRest">👀 «Дай глазам отдохнуть» <small>напоминание каждые 30 минут игры</small></label><input type="checkbox" id="setRest" class="switch"></div>
+    <div class="set-row toggle"><label for="setGhostRace">👻 Призрак в спринте <small>полупрозрачно показывает твой лучший забег</small></label><input type="checkbox" id="setGhostRace" class="switch"></div>
+    <div class="set-row toggle"><label for="setLcd">📟 Шлейф старого LCD <small>фигуры оставляют тающий след, как на тетриске из 90-х</small></label><input type="checkbox" id="setLcd" class="switch"></div>
+    <div class="set-row toggle"><label for="setUpd">🔔 Сообщать о новой версии <small>когда на сайте выйдет обновление</small></label><input type="checkbox" id="setUpd" class="switch"></div>
     <div class="set-row"><label>🎮 Геймпад <small id="padInfo">Подключи Xbox / PlayStation / USB-геймпад</small></label></div>
     <div class="set-block"><b>ПЕРЕНОС ПРОГРЕССА</b><p class="set-hint">Скопируй код или файл на одном устройстве и вставь на другом — монеты, скины и рекорды переедут.</p>
       <div class="set-btns"><button class="slot-btn" id="expCode">📋 СКОПИРОВАТЬ КОД</button><button class="slot-btn" id="expFile">⬇ СКАЧАТЬ ФАЙЛ</button><button class="slot-btn" id="impCode">⬆ ВСТАВИТЬ КОД</button><button class="slot-btn" id="impFile">📂 ФАЙЛ С УСТРОЙСТВА</button></div>
@@ -1294,8 +1468,9 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     <dialog id="chestDialog" aria-labelledby="chestTitle"><div class="dialog-content"><div class="dialog-top"><h2 id="chestTitle">СУНДУК</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
       <div id="chestResult"></div></div></dialog>
     <dialog id="replayDialog" aria-labelledby="replayTitle"><div class="dialog-content"><div class="dialog-top"><h2 id="replayTitle">ПОВТОР ЛУЧШЕЙ ИГРЫ</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+      <div class="v7-rp-tabs"><button data-rp="best">🏆 РЕКОРД</button><button data-rp="last">🕹 ПОСЛЕДНЯЯ ИГРА</button></div>
       <div class="replay-wrap"><canvas id="replayCanvas" width="200" height="400"></canvas></div>
-      <div class="replay-bar"><button id="replayPlay" aria-label="Пауза">❚❚</button><button id="replaySpeed" aria-label="Скорость">×1</button><div class="bar"><i id="replayProgress" style="width:0%"></i></div><span id="replayInfo"></span></div>
+      <div class="replay-bar"><button id="replayPlay" aria-label="Пауза">❚❚</button><button id="v7RpBack" aria-label="Назад на 10 фигур">⏪</button><button id="replaySpeed" aria-label="Скорость">×1</button><button id="v7RpFwd" aria-label="Вперёд на 10 фигур">⏩</button><div class="bar"><i id="replayProgress" style="width:0%"></i></div><span id="replayInfo"></span></div>
       <div class="dialog-actions"><button class="cancel" data-close>ЗАКРЫТЬ</button></div></div></dialog>
     <div class="now-playing off" id="nowPlaying"><button type="button" class="np-main" id="npToggle"><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="np-txt"><small id="npLabel">МУЗЫКА В МЕНЮ</small><b id="npName">🎹 Коробейники</b></span><span class="np-btn" id="npBtn">▶</span></button><button type="button" class="np-change" id="npChange">СМЕНИТЬ ↗</button></div>
 
@@ -1344,6 +1519,32 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
       <div class="adm-sec"><b>📜 ЖУРНАЛ ДЕЙСТВИЙ</b><div class="adm-log" id="admLog"></div></div>
       <div class="adm-sec adm-danger"><b>⚠️ ОПАСНАЯ ЗОНА</b><div class="adm-row"><input class="grow" id="admWipeIn" placeholder="Впиши СБРОС, чтобы стереть ВСЁ"><button class="adm-btn red" data-adm="wipe">🗑 СТЕРЕТЬ ВСЁ</button><button class="adm-btn " data-adm="exit">🚪 ВЫЙТИ ИЗ АДМИНКИ</button></div></div>
     </div></dialog>
+    <dialog id="v7TripDialog" class="wide" aria-labelledby="v7TripDialogT"><div class="dialog-content"><div class="dialog-top"><h2 id="v7TripDialogT">🗺️ ПУТЕШЕСТВИЕ ПО УКРАИНЕ</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+      <p class="dlg-sub">16 городов от Одессы до Львова. В каждом своё задание. Пройди город — откроется следующий. Чем быстрее, тем больше звёзд.</p>
+      <div class="v7-trip-sum" id="v7TripSum"></div><div class="v7-map" id="v7Map"></div><div class="v7-stage" id="v7Stage"></div>
+      <div class="dialog-actions"><button class="cancel" data-close>ЗАКРЫТЬ</button><button id="v7TripGo">▶ В ПУТЬ!</button></div></div></dialog>
+    <dialog id="v7BossDialog" class="wide" aria-labelledby="v7BossDialogT"><div class="dialog-content"><div class="dialog-top"><h2 id="v7BossDialogT">👹 БОСС НЕДЕЛИ</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+      <div id="v7BossBox"></div>
+      <div class="dialog-actions"><button class="cancel" data-close>ЗАКРЫТЬ</button><button id="v7BossGo">⚔ В БОЙ!</button></div></div></dialog>
+    <dialog id="v7BankDialog" class="wide" aria-labelledby="v7BankDialogT"><div class="dialog-content"><div class="dialog-top"><h2 id="v7BankDialogT">🐷 КОПИЛКА</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+      <div class="v7-bank"><div class="v7-pig">🐷</div><div><small>В КОПИЛКЕ</small><b id="v7BankBal">0</b><span id="v7BankInfo"></span></div></div>
+      <div class="v7-row"><input type="number" id="v7BankIn" min="10" step="10" value="100" aria-label="Сколько монет"><button class="v6-btn pri" id="v7BankPut">🐷 ПОЛОЖИТЬ</button><button class="v6-btn" id="v7BankTake">💰 ЗАБРАТЬ ВСЁ</button></div>
+      <div class="v7-row" id="v7BankQuick"><button class="v6-btn" data-bank="50">+50</button><button class="v6-btn" data-bank="100">+100</button><button class="v6-btn" data-bank="500">+500</button><button class="v6-btn" data-bank="1000">+1 000</button><button class="v6-btn" data-bank="all">ВСЕ МОНЕТЫ</button></div>
+      <div class="v7-msg" id="v7BankMsg"></div>
+      <p class="set-hint">В кошельке: <b id="v7BankWallet">0</b> монет. Каждый день копилка растёт на <b>3%</b>, до 30 дней подряд. Забрать можно в любой момент. Если положишь ещё, 30 дней начнутся заново.</p>
+      <p class="v7-earned" id="v7BankEarned"></p>
+      <div class="dialog-actions"><button data-close>ГОТОВО</button></div></div></dialog>
+    <dialog id="v7AppDialog" class="wide" aria-labelledby="v7AppDialogT"><div class="dialog-content"><div class="dialog-top"><h2 id="v7AppDialogT">📲 ПРИЛОЖЕНИЕ НА ТЕЛЕФОН</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+      <div id="v7AppBody"></div>
+      <div class="dialog-actions"><button data-close>ПОНЯТНО</button></div></div></dialog>
+    <dialog id="v7NewsDialog" class="wide" aria-labelledby="v7NewsDialogT"><div class="dialog-content"><div class="dialog-top"><h2 id="v7NewsDialogT">🆕 ЧТО НОВОГО</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+      <div id="v7NewsBody"></div>
+      <div class="dialog-actions"><button data-close>КРУТО!</button></div></div></dialog>
+    <dialog id="v7CardDialog" aria-labelledby="v7CardT"><div class="dialog-content"><div class="dialog-top"><h2 id="v7CardT">🖼 ОТКРЫТКА</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+      <p class="dlg-sub">Отправь её папе или друзьям: пусть попробуют побить!</p>
+      <div class="v7-card-wrap"><span class="v7-card-wait" id="v7CardWait">Рисую открытку…</span><img id="v7CardImg" alt="Открытка с результатом"></div>
+      <div class="dialog-actions"><button class="cancel" data-close>ЗАКРЫТЬ</button><button id="v7CardSave">💾 СКАЧАТЬ</button><button id="v7CardShare" hidden>📤 ОТПРАВИТЬ</button></div></div></dialog>
+    <div class="v7-upd" id="v7Upd" hidden><span>🆕</span><div><b>ВЫШЛА ВЕРСИЯ <i id="v7UpdV"></i>!</b><small id="v7UpdNote"></small></div><button id="v7UpdGo">ОБНОВИТЬ</button><button class="x" id="v7UpdX" aria-label="Закрыть">×</button></div>
     <div class="tm-bar" id="tmBar" hidden><span class="tm-l">👁 ПРОСМОТР ДНЯ</span> <b id="tmDate"></b><button id="tmExit">↩ В СЕГОДНЯ</button></div>
     <dialog id="evDialog" class="wide" aria-labelledby="evTitle"><div class="dialog-content"><div class="dialog-top"><h2 id="evTitle">📅 КАЛЕНДАРЬ СОБЫТИЙ</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
       <p class="dlg-sub">Выбери любую дату — прошлую или будущую — и узнай, какой праздник и какое обновление было или будет в этот день. Можно даже посмотреть, как будет выглядеть игра.</p>
@@ -1495,7 +1696,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     {id:'daily1', ico:'🎯', name:'Испытатель', desc:'Сыграй в испытание дня', r:60, test:s => s.dailyRuns >= 1}
   ];
   const BONUS = [10, 20, 30, 40, 50, 75, 150];
-  const MODES = {tutor:'ОБУЧЕНИЕ', challenge:'ВЫЗОВ', marathon:'МАРАФОН', sprint:'СПРИНТ', zen:'ЗЕН', daily:'ИСПЫТАНИЕ', puzzle:'ГОЛОВОЛОМКА', bombs:'БОМБЫ', invisible:'НЕВИДИМКА', garbage:'МУСОР'};
+  const MODES = {trip:'ПУТЕШЕСТВИЕ', boss:'БОСС', crazy:'БЕЗУМНЫЕ', blitz:'БЛИЦ', tutor:'ОБУЧЕНИЕ', challenge:'ВЫЗОВ', marathon:'МАРАФОН', sprint:'СПРИНТ', zen:'ЗЕН', daily:'ИСПЫТАНИЕ', puzzle:'ГОЛОВОЛОМКА', bombs:'БОМБЫ', invisible:'НЕВИДИМКА', garbage:'МУСОР'};
   const SPRINT_LINES = 40;
 
   /* =====================================================================
@@ -1524,7 +1725,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
      ПРОФИЛЬ (localStorage)
      ===================================================================== */
   const PROFILE_KEY = 'brick_club_profile_v1', HI_KEY = 'brick_tetris_hi';
-  const MAX_SLOTS = 8, SLOT_PRICE = 50, PIECES = 'IJLOSTZ';
+  const MAX_SLOTS = 8, SLOT_PRICE = 50, PIECES = 'IJLOSTZ123456789';
   const STAT_DEFAULTS = {games:0, lines:0, pieces:0, tetrises:0, bestScore:0, maxLevel:1, sprintBest:0, sprintRuns:0, duels:0, zenLines:0, timeMs:0, questsDone:0, streakMax:0, coinsEarned:0, holds:0, boostsUsed:0, wheelSpins:0, chests:0, dailyRuns:0, puzzles:0, skinGames:{}};
   function makeSlot(name, avatar) { return {id:newId(), name, avatar:avatar || AVATARS[Math.floor(Math.random() * 12)], created:Date.now(), updated:Date.now(), best:0, sprintBest:0, games:0, lines:0, game:null}; }
   function validGame(g) {
@@ -1580,10 +1781,10 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     if (data.wheel) p.wheel = {last:String(data.wheel.last || ''), spins:Math.max(0, Math.floor(+data.wheel.spins || 0))};
     if (data.puzzleStars && typeof data.puzzleStars === 'object') { const ps = {}; for (const k in data.puzzleStars) { const v = Math.max(0, Math.min(3, Math.floor(+data.puzzleStars[k] || 0))); if (v) ps[k] = v; } p.puzzleStars = ps; }
     if (data.dailyRun) p.dailyRun = {date:String(data.dailyRun.date || ''), score:Math.max(0, +data.dailyRun.score || 0), lines:Math.max(0, +data.dailyRun.lines || 0)};
-    if (data.replay && Array.isArray(data.replay.frames) && data.replay.frames.length) p.replay = {date:+data.replay.date || Date.now(), score:Math.max(0, +data.replay.score || 0), lines:Math.max(0, +data.replay.lines || 0), mode:'marathon', frames:data.replay.frames.slice(0, 110).filter(f => f && typeof f.g0 === 'string' && typeof f.g1 === 'string')};
+    if (data.replay && Array.isArray(data.replay.frames) && data.replay.frames.length) p.replay = {date:+data.replay.date || Date.now(), score:Math.max(0, +data.replay.score || 0), lines:Math.max(0, +data.replay.lines || 0), mode:'marathon', frames:data.replay.frames.slice(-200).filter(f => f && typeof f.g0 === 'string' && typeof f.g1 === 'string')};
     p.chests = Math.max(0, Math.floor(+data.chests || 0));
     if (data.x6 && typeof data.x6 === 'object') p.x6 = data.x6;
-    if (data.settings) ['theme', 'crt', 'splash', 'snow', 'vib', 'rest'].forEach(k => { if (k in data.settings) p.settings[k] = data.settings[k]; });
+    if (data.settings) ['theme', 'crt', 'splash', 'snow', 'vib', 'rest', 'ghostRace', 'lcdTrail', 'updNote'].forEach(k => { if (k in data.settings) p.settings[k] = data.settings[k]; });
     return p;
   }
   let profile = loadProfile();
@@ -1734,7 +1935,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
   const rot = m => m[0].map((_, i) => m.map(r => r[i]).reverse());
   const emptyGrid = () => Array.from({length:ROWS}, () => Array(COLS).fill(0));
   function piece(k) { const m = SHAPES[k].map(r => r.slice()); return {k, m, x:Math.floor((COLS - m[0].length) / 2), y:k === 'I' ? -1 : 0}; }
-  function makeBag() { const b = Object.keys(SHAPES); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  function makeBag() { const b = ['I', 'J', 'L', 'O', 'S', 'T', 'Z']; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
   function collideOn(g, m, x, y) {
     for (let r = 0; r < m.length; r++) for (let c = 0; c < m[r].length; c++) { if (!m[r][c]) continue; const X = x + c, Y = y + r; if (X < 0 || X >= COLS || Y >= ROWS) return true; if (Y >= 0 && g[Y][X]) return true; }
     return false;
@@ -1746,8 +1947,8 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
   let rec = null;
   let state = 'idle', pausedFrom = 'play', view = 'menu', acc = 0, last = 0, clearRows = [], animT = 0, overShown = false, newRecord = false, sprintDone = false, readyN = 0;
   const collide = (m, x, y) => collideOn(grid, m, x, y);
-  function rnd() { if (!bag.length) bagsMade++; if (!bag.length) bag = bagMode === 'puzzle' ? makePuzzleBag() : bagMode === 'daily' ? makeDailyBag(dailyRnd) : makeBag(); const pk = bag.pop(); return admCheat('palki') ? 'I' : pk; }
-  const interval = () => { const base = mode === 'zen' ? 700 : mode === 'tutor' ? 1000 : Math.max(70, 800 * Math.pow(.84, level - 1)); return (slowMs > 0 ? base * 2 : base) * (admCheat('slow') ? 2 : 1); };
+  function rnd() { if (!bag.length) bagsMade++; if (!bag.length) bag = bagMode === 'crazy' ? v7CrazyBag() : bagMode === 'puzzle' ? makePuzzleBag() : bagMode === 'daily' ? makeDailyBag(dailyRnd) : makeBag(); const pk = bag.pop(); return admCheat('palki') ? 'I' : pk; }
+  const interval = () => { const base = mode === 'zen' ? 700 : mode === 'tutor' ? 1000 : Math.max(70, 800 * Math.pow(.84, level - 1)); return (slowMs > 0 ? base * 2 : base) * (admCheat('slow') ? 2 : 1) * (R7 && R7.fast > 0 ? .45 : 1); };
   function earnCoins(n) { if (admCheat('x2')) n *= 2; sessionCoins += n; addCoins(n); }
   function focusBoard() { if (view === 'game' && matchMedia('(pointer: fine)').matches) { try { board.focus({preventScroll:true}); } catch (e) {} } }
 
@@ -1761,14 +1962,14 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     gameSeed = ''; if (mode === 'marathon' || mode === 'challenge') { gameSeed = mode === 'challenge' && chal ? chal.s : Math.random().toString(36).slice(2, 8); dailyRnd = seeded('chal_' + gameSeed); bagMode = 'daily'; }
     if (mode === 'tutor') setTimeout(() => toast(TUT[0][1]), 400);
     if (mode === 'puzzle') { puzzleRun = startPuzzle(startLevel); bagMode = 'puzzle'; grid = puzzleRun.grid.map(r => r.slice()); }
-    nextP = piece(rnd()); state = 'play'; last = performance.now(); spawn(); hideOverlay(); hud(); sfx.start(); focusBoard(); persistGame();
+    v7New(); nextP = piece(rnd()); state = 'play'; last = performance.now(); spawn(); hideOverlay(); hud(); sfx.start(); focusBoard(); persistGame();
   }
   function spawn() {
     cur = nextP; nextP = piece(rnd()); canHold = true;
     if (collide(cur.m, cur.x, cur.y)) { if (mode === 'zen' || mode === 'tutor') zenReset(); else gameOver(); }
   }
   function zenReset() { grid = emptyGrid(); toast('🧘 Поле очищено — играем дальше'); sfx.garbage(); }
-  function move(dx) { if (arc) { arcKey(dx < 0 ? 'ArrowLeft' : 'ArrowRight'); return; } if (state !== 'play') return; if (!collide(cur.m, cur.x + dx, cur.y)) { cur.x += dx; sfx.move(); tutEv('move'); } }
+  function move(dx) { if (arc) { arcKey(dx < 0 ? 'ArrowLeft' : 'ArrowRight'); return; } if (state !== 'play') return; if (R7 && R7.rev > 0) dx = -dx; if (!collide(cur.m, cur.x + dx, cur.y)) { cur.x += dx; sfx.move(); tutEv('move'); } }
   function rotate() {
     if (arc && view === 'game') { arcKey('ArrowUp'); return; }
     if (view === 'menu' && (state === 'idle' || state === 'over' || state === 'pause')) { startFromMenu(); return; }
@@ -1784,7 +1985,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
   }
   function holdPiece() {
     if (arc) return;
-    if (state !== 'play' || !canHold) return;
+    if (state !== 'play' || !canHold || v7NoHold()) return;
     const k = cur.k;
     if (holdK) { cur = piece(holdK); } else { cur = nextP; nextP = piece(rnd()); }
     holdK = k; canHold = false; tutEv('hold'); S().holds++; sfx.hold(); questEvent('hold', 1);
@@ -1795,7 +1996,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     const g0 = rec ? encodeGrid(grid) : null;
     let top = false; cur.m.forEach((row, r) => row.forEach((v, c) => { if (!v) return; const Y = cur.y + r; if (Y < 0) top = true; else grid[Y][cur.x + c] = cur.k; }));
     if (top) { if (mode === 'zen' || mode === 'tutor') { zenReset(); spawn(); return; } gameOver(); return; }
-    if (mode !== 'sprint') earnCoins(2); tutEv('lock'); S().pieces++; questEvent('pieces', 1); addXp(2);
+    if (mode !== 'sprint') earnCoins(2); tutEv('lock'); v7Lock(); S().pieces++; questEvent('pieces', 1); addXp(2);
     if (mode === 'puzzle' && puzzleRun) { puzzleRun.used++; if (puzzleRun.used > puzzleRun.pieces) { recFrame(g0, null); finishPuzzle(false); return; } }
     if (mode === 'bombs' && Math.random() < .14) spawnBomb();
     const full = []; grid.forEach((row, i) => { if (row.every(Boolean)) full.push(i); }); hud();
@@ -1809,7 +2010,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     score += POINTS[n] * level; lines += n; earnCoins(n * 25); tutEv('line', n); vib(n === 4 ? [60, 40, 60, 40, 140] : 25 * n);
     S().lines += n; if (sl) sl.lines += n; questEvent('lines', n); addXp(n * 12);
     if (n === 4) { S().tetrises++; questEvent('tetris', 1); toast('💥 ТЕТРИС!'); speak('Тетрис'); shakeScreen(); fxBanner('ТЕТРИС!', 'gold'); addXp(30); }
-    if (n >= 2) questEvent('multi', 1);
+    v7Clear(n); if (n >= 2) questEvent('multi', 1);
     if (n >= 1) { combo++; if (combo >= 2) { toast('🔥 КОМБО ×' + combo + '!'); if (n < 4) fxBanner('КОМБО ×' + combo, 'pink'); speak('Комбо ' + combo); if (combo >= 3) addXp(15); } }
     if (mode === 'bombs') { const ex = chainBombs(); if (ex) { lines += ex; score += POINTS[1] * ex; earnCoins(ex * 25); S().lines += ex; toast('💣 Взрыв! +' + ex + ' линии!'); } }
     if (mode === 'puzzle' && puzzleRun) { puzzleRun.lines += n; if (puzzleRun.lines >= puzzleRun.goal) { finishPuzzle(true); return; } }
@@ -1821,6 +2022,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     }
     clearRows = []; state = 'play'; hud();
     if (mode === 'sprint' && lines >= SPRINT_LINES) { finishSprint(); return; }
+    if (v7Check()) return;
     checkAch(); spawn(); if (state !== 'over') persistGame();
   }
   function endStats() {
@@ -1832,11 +2034,12 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
   function gameOver() {
     state = 'over'; animT = 0; overShown = false; sprintDone = false; puzzleWin = false;
     const sl = activeSlot();
-    if (mode !== 'zen' && mode !== 'sprint' && mode !== 'puzzle') {
+    if (mode !== 'zen' && mode !== 'sprint' && mode !== 'puzzle' && !V7_NOREC.includes(mode)) {
       if (score > hi) { hi = score; newRecord = score > 0; S().bestScore = hi; try { localStorage.setItem(HI_KEY, String(hi)); } catch (e) {} }
       if (sl) sl.best = Math.max(sl.best, score);
     }
     if (mode === 'daily') { saveDailyRun(score, lines); S().dailyRuns++; }
+    v7Over();
     saveReplay();
     endStats(); saveProfile(); checkAch(); hud(); sfx.over(); speak('Игра окончена');
     if (newRecord) { confetti(); speak('Новый рекорд'); fxBanner('НОВЫЙ РЕКОРД!', 'gold'); }
@@ -1845,6 +2048,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     state = 'over'; animT = ROWS * 35 + 400; overShown = false; sprintDone = true;
     const sl = activeSlot(); newRecord = !S().sprintBest || sprintMs < S().sprintBest;
     if (newRecord) S().sprintBest = Math.floor(sprintMs);
+    v7SprintEnd();
     if (sl && (!sl.sprintBest || sprintMs < sl.sprintBest)) sl.sprintBest = Math.floor(sprintMs);
     S().sprintRuns++; earnCoins(50); questEvent('sprint', 1); addXp(60);
     saveReplay();
@@ -1856,7 +2060,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     const inClear = state === 'clear' || (state === 'pause' && pausedFrom === 'clear');
     sl.game = {mode, startLevel, grid:grid.map(r => r.slice()), cur:(inClear || !cur) ? null : {k:cur.k, m:cur.m.map(r => r.slice()), x:cur.x, y:cur.y},
       next:nextP.k, bag:bag.slice(), score, lines, level, coins:sessionCoins, hold:holdK, canHold, slowMs, sprintMs, combo,
-      seed:gameSeed, bags:bagsMade, chal:mode === 'challenge' ? chal : null, puzzle:(mode === 'puzzle' && puzzleRun) ? {id:puzzleRun.id, used:puzzleRun.used, lines:puzzleRun.lines} : null};
+      seed:gameSeed, bags:bagsMade, chal:mode === 'challenge' ? chal : null, puzzle:(mode === 'puzzle' && puzzleRun) ? {id:puzzleRun.id, used:puzzleRun.used, lines:puzzleRun.lines} : null, v7:v7Save()};
     sl.updated = Date.now(); saveProfile();
   }
   function restoreGame(g) {
@@ -1871,6 +2075,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     gameSeed = ''; bagsMade = 0; if ((mode === 'marathon' || mode === 'challenge') && typeof g.seed === 'string' && g.seed) { gameSeed = g.seed; dailyRnd = seeded('chal_' + gameSeed); bagMode = 'daily'; bagsMade = Math.min(5000, Math.max(0, Math.floor(+g.bags || 0))); for (let i = 0; i < bagsMade; i++) makeDailyBag(dailyRnd); }
     if (mode === 'challenge') chal = g.chal && typeof g.chal.s === 'string' ? g.chal : null;
     if (mode === 'puzzle') { puzzleRun = startPuzzle(g.puzzle && Number.isFinite(+g.puzzle.id) ? +g.puzzle.id : 0); if (g.puzzle) { puzzleRun.used = Math.max(0, +g.puzzle.used || 0); puzzleRun.lines = Math.max(0, +g.puzzle.lines || 0); } bagMode = 'puzzle'; }
+    v7Load(g);
     const full = []; grid.forEach((r, i) => { if (r.every(Boolean)) full.push(i); });
     if (full.length) { grid = grid.filter((_, i) => !full.includes(i)); while (grid.length < ROWS) grid.unshift(Array(COLS).fill(0)); score += POINTS[Math.min(4, full.length)] * level; lines += full.length; }
     acc = 0; animT = 0; clearRows = []; overShown = false; newRecord = false; sprintDone = false; noteIdx = 0;
@@ -1931,7 +2136,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
       c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(p + 6 * k, q + 6 * k, size - 12 * k, 2 * k);
       return;
     }
-    const color = value ? (s.colors && s.colors[value] || s.ink) : s.off;
+    const color = value ? (s.colors && (s.colors[value] || (CRAZY_COL && s.colors[CRAZY_COL[value]])) || s.ink) : s.off;
     c.strokeStyle = color; c.fillStyle = color; c.lineWidth = 2 * k; c.strokeRect(p + 2 * k, q + 2 * k, size - 4 * k, size - 4 * k); c.fillRect(p + 6 * k, q + 6 * k, size - 12 * k, size - 12 * k);
   }
   function drawMiniPiece(c, k) {
@@ -1951,6 +2156,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     }
     const flashOff = state === 'clear' && Math.floor(animT / 70) % 2 === 1, curtain = state === 'over' && !sprintDone ? Math.min(ROWS, Math.floor(animT / 35)) : 0;
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { let on = show[y][x]; if (state === 'clear' && clearRows.includes(y)) on = flashOff ? 0 : 'T'; if (curtain && y >= ROWS - curtain) on = 'T'; cell(ctx, x, y, on); }
+    v7Post(show);
     drawMiniPiece(nctx, nextP ? nextP.k : (state === 'idle' ? 'T' : null));
     drawMiniPiece(hctx, state === 'idle' ? null : holdK);
   }
@@ -2094,9 +2300,10 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     if (state === 'play') {
       acc += dt; S().timeMs += dt; trackPlay(dt); if (mode === 'sprint') sprintMs += dt;
       if (slowMs > 0) { slowMs = Math.max(0, slowMs - dt); if (slowMs === 0) toast('🐢 Замедление закончилось'); }
+      if (v7Tick(dt)) { draw(); requestAnimationFrame(loop); return; }
       if (mode === 'garbage') { garbageT += dt; if (garbageT >= 10000) { garbageT = 0; addGarbage(); } }
       if (acc >= interval()) { acc = 0; stepDown(); }
-      if ((mode === 'sprint' || slowMs > 0 || mode === 'garbage' || mode === 'puzzle') && t - lastHud > 100) { lastHud = t; hud(); }
+      if ((mode === 'sprint' || slowMs > 0 || mode === 'garbage' || mode === 'puzzle' || v7HudTick()) && t - lastHud > 100) { lastHud = t; hud(); }
     } else if (state === 'clear') { animT += dt; if (mode === 'sprint') sprintMs += dt; if (animT >= 420) finishClear(); }
     else if (state === 'ready') {
       animT += dt; const n = 3 - Math.floor(animT / 550);
@@ -2106,7 +2313,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
       animT += dt;
       if (!overShown && animT > ROWS * 35 + 300) {
         overShown = true;
-        if (puzzleWin && puzzleRun) { const st = puzzleRun, stars = st.used <= st.goal + 2 ? 3 : st.used <= st.goal + 5 ? 2 : 1;
+        if (v7Overlay()) {} else if (puzzleWin && puzzleRun) { const st = puzzleRun, stars = st.used <= st.goal + 2 ? 3 : st.used <= st.goal + 5 ? 2 : 1;
           showOverlay('<h2>ГОЛОВОЛОМКА<br>РЕШЕНА!</h2><p class="big">' + '★'.repeat(stars) + '☆'.repeat(3 - stars) + '</p><p>ФИГУР: ' + st.used + ' · ЛИНИЙ: ' + st.lines + '</p><p>+' + (40 + st.goal * 25) + ' МОНЕТ</p><p>СТАРТ — ЕЩЁ РАЗ</p>'); }
         else if (mode === 'puzzle' && !puzzleWin) showOverlay('<h2>ФИГУРЫ<br>КОНЧИЛИСЬ</h2><p>Попробуй ещё раз!</p><p>СТАРТ — ЕЩЁ РАЗ</p>');
         else if (sprintDone) showOverlay(`<h2>ФИНИШ!</h2><p>ВРЕМЯ</p><p class="big">${fmtTime(sprintMs)}</p>${newRecord ? '<p class="blink">НОВЫЙ РЕКОРД!</p>' : `<p>ЛУЧШЕЕ ${fmtTime(S().sprintBest)}</p>`}<p>+50 МОНЕТ</p><p>СТАРТ — ЕЩЁ РАЗ</p>`);
@@ -2174,7 +2381,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
     $('modeBestBombs').textContent = 'Бомбы взрываются, если собрать линию с ними';
     $('modeBestInvisible').textContent = 'Фигура невидима — смотри на следующую';
     $('modeBestGarbage').textContent = 'Каждые 10 секунд снизу лезет мусор';
-    renderPuzzlePick();
+    renderPuzzlePick(); v7ModeInfo();
     syncModeUI(); $('modeDialog').showModal();
   }
   function syncModeUI() {
@@ -2217,6 +2424,7 @@ body[data-theme=light] .adm-timer b{background:#ffe8ea}body[data-theme=light] .a
       let button, note;
       if (selected) { button = '<button class="skin-button selected" disabled>✓ &nbsp; ВЫБРАНО</button>'; note = 'Уже на твоей консоли'; }
       else if (owned) { button = `<button class="skin-button equip" data-skin-action="${item.id}">ВЫБРАТЬ</button>`; note = 'Скин в твоей коллекции'; }
+      else if (item.v7lock) { button = `<button class="skin-button" disabled>${item.v7lock}</button>`; note = item.v7note; }
       else if (item.eventOnly) { button = '<button class="skin-button" disabled>🎂 ТОЛЬКО 28 ЯНВАРЯ</button>'; note = 'Подарок в день рождения создателя'; }
       else if (item.chestOnly) { button = '<button class="skin-button" disabled>🎁 ТОЛЬКО В СУНДУКЕ</button>'; note = 'Выпадает из сундука за монеты'; }
       else { button = `<button class="skin-button buy" data-skin-action="${item.id}">КУПИТЬ ЗА <span class="coin-icon" aria-hidden="true">✦</span> ${format(item.price)}</button>`; note = enough ? 'Монет достаточно!' : `Не хватает ${format(missing)} ${coinWord(missing)}`; }
@@ -2959,11 +3167,12 @@ function recFrame(g0, full) {
   let g1;
   if (full && full.length) { const g2 = grid.filter((_, i) => !full.includes(i)); while (g2.length < ROWS) g2.unshift(Array(COLS).fill(0)); g1 = encodeGrid(g2); }
   else g1 = encodeGrid(grid);
-  rec.frames.push({t:Math.round(performance.now() - rec.t0), k:cur.k, x:cur.x, y:cur.y, g0, g1});
-  if (rec.frames.length > 110) rec.frames.shift();
+  rec.frames.push({t:Math.round(performance.now() - rec.t0), k:cur.k, x:cur.x, y:cur.y, g0, g1:''}); v7Frame(g1, full);
+  if (rec.frames.length > 200) rec.frames.shift();
 }
 function saveReplay() {
   if (!rec || rec.frames.length < 4) return;
+  X7().last = {date:Date.now(), score, lines, mode, frames:rec.frames.slice()};
   const best = (profile.replay && profile.replay.score) || 0;
   if (score > best) {
     profile.replay = {date:Date.now(), score, lines, mode, frames:rec.frames};
@@ -2972,7 +3181,7 @@ function saveReplay() {
 }
 let rp = null, rpTimer = null;
 function openReplay() {
-  const r = profile.replay;
+  const r = v7RpPick();
   if (!r || !r.frames || !r.frames.length) { toast('Повтора пока нет — сыграй партию!'); return; }
   const c = $('replayCanvas'); c.width = COLS * CS; c.height = ROWS * CS;
   $('replayTitle').textContent = `ПОВТОР: ${format(r.score)} ОЧКОВ`;
@@ -3063,7 +3272,7 @@ function importFrom(text) {
    ИГРОВЫЕ РЕЖИМЫ: головоломки, бомбы, невидимка, мусор, испытание дня
    --------------------------------------------------------------------- */
 function makeDailyBag(rnd) {
-  const b = Object.keys(SHAPES);
+  const b = ['I', 'J', 'L', 'O', 'S', 'T', 'Z'];
   for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
   return b;
 }
@@ -3188,11 +3397,11 @@ function renderDailyPanel() {
   }).join('') + '</div>';
   html += `<div class="daily-card green"><span class="dc-ico">📈</span><div><b>УРОВЕНЬ ${xi.lvl} · ${xi.title}</b><small>Опыт: ${xi.cur} из ${xi.need} до следующего уровня</small><div class="bar"><i style="width:${xi.pct}%"></i></div></div></div>`;
   html += `<div class="daily-card blue"><span class="dc-ico">🎬</span><div><b>ПОВТОР ЛУЧШЕЙ ИГРЫ</b><small>${profile.replay ? `Лучшая партия: ${format(profile.replay.score)} очков, ${profile.replay.frames.length} фигур.` : 'Сыграй партию — она запишется, и её можно будет пересмотреть.'}</small></div>
-    <button class="slot-btn" id="replayOpen" ${profile.replay ? '' : 'disabled'}>▶ СМОТРЕТЬ</button></div>`;
+    <button class="slot-btn" id="replayOpen" ${profile.replay ? '' : 'disabled'}>🏆 РЕКОРД</button><button class="slot-btn" id="replayLast" ${X7().last ? '' : 'disabled'}>🕹 ПОСЛЕДНЯЯ</button></div>`;
   $('rewardPanel').innerHTML = html;
   const ds = $('dailyStart'); if (ds) ds.addEventListener('click', startDaily);
   const ps = $('puzzleStart'); if (ps) ps.addEventListener('click', () => startPuzzleLevel(firstUnfinishedPuzzle()));
-  const ro = $('replayOpen'); if (ro) ro.addEventListener('click', openReplay);
+  const ro = $('replayOpen'); if (ro) ro.addEventListener('click', () => v7RpOpen('best')); const rl = $('replayLast'); if (rl) rl.addEventListener('click', () => v7RpOpen('last'));
   $('rewardPanel').querySelectorAll('[data-pz]').forEach(b => b.addEventListener('click', () => startPuzzleLevel(+b.dataset.pz)));
 }
 function renderPuzzlePick() {
@@ -3896,7 +4105,7 @@ function wireNewFeatures() {
   }
   function v6FillSettings() {
     const s = profile.settings; $('setTheme').value = document.body.dataset.theme; $('setCrt').checked = !!s.crt; $('setSplash').checked = s.splash !== false;
-    $('setSnow').checked = s.snow !== false; $('setVib').checked = s.vib !== false; $('setRest').checked = s.rest !== false;
+    $('setSnow').checked = s.snow !== false; $('setVib').checked = s.vib !== false; $('setRest').checked = s.rest !== false; v7FillSettings();
     $('padInfo').textContent = padName ? '✅ Подключён: ' + padName : 'Подключи Xbox / PlayStation / USB-геймпад и нажми любую кнопку';
   }
 
@@ -3904,7 +4113,7 @@ function wireNewFeatures() {
   function v6End() {
     const sc = score, me = d6name(); petGain(10 + Math.min(40, lines), 12);
     if (Math.random() < .7 || newRecord) setTimeout(() => dropCard(newRecord ? 2 : 1), 1700);
-    if (!sprintDone && !['zen', 'sprint', 'puzzle', 'tutor'].includes(mode)) tourScore(sc);
+    if (!sprintDone && !['zen', 'sprint', 'puzzle', 'tutor', 'trip', 'boss'].includes(mode)) tourScore(sc);
     if (mode === 'marathon' && gameSeed && sc > 0) X6().lastChal = {s:gameSeed, l:startLevel, sc, ln:lines, n:me, d:Date.now()};
     if (mode === 'challenge' && chal) {
       const win = sc > chal.sc, d = X6(); d.chalReply = {code:chalEncode({t:'r', s:chal.s, sc, ln:lines, n:me, vs:chal.sc, vn:chal.n}), win, sc, vs:chal.sc, vn:chal.n};
@@ -3920,7 +4129,7 @@ function wireNewFeatures() {
     cl.textContent = mode === 'challenge' ? '⚔ Отправить результат другу' : '⚔ Вызвать друга на этот счёт';
     if (mode === 'challenge' && chal && state !== 'idle') { $('hiLbl').textContent = 'ЦЕЛЬ'; $('hi').textContent = String(chal.sc).padStart(6, '0'); }
     const hb = $('hintBtn'); hb.disabled = state !== 'play' || (mode !== 'tutor' && profile.coins < HINT_PRICE); $('hintPrice').textContent = mode === 'tutor' ? 'Бесплатно' : HINT_PRICE + ' монет';
-    tutRender();
+    tutRender(); v7Hud();
   }
   function updateV6Menu() {
     if (!$('qPetSub')) return; const d = X6(), p = d.pet, m = petMood(p), st = petStage(p);
@@ -3974,8 +4183,9 @@ function wireNewFeatures() {
      V6.1 — день рождения создателя (28 января), календарь событий
      с «машиной времени» и номер версии
      ===================================================================== */
-  var APP_VER = '4.5', previewDate = null, evLastKey = '';
+  var APP_VER = '5.0', previewDate = null, evLastKey = '';
   var VERSIONS = [
+    {v:'5.0', d:'2026-12-07', t:'Большое обновление: путешествие по Украине, босс недели, призрак в спринте, безумные фигуры, блиц, копилка, шлейф LCD, повтор последней игры, открытки, уведомления о версии и установка как приложение.'},
     {v:'4.5', d:'2026-12-07', t:'Исправлен баг: при быстром спуске (пробел) консоль на миг сжималась.'},
     {v:'4.4', d:'2026-12-07', t:'Запасной пароль админки теперь понимает русский: «Админ-панель» и «Админ панель».'},
     {v:'4.3', d:'2026-12-06', t:'В дуэли по умолчанию «Игрок 1» и «Игрок 2». Ещё один секрет и подсказки для админки 🤫'},
@@ -4243,12 +4453,566 @@ function wireNewFeatures() {
     admLockUntil = +A6().lockUntil || 0; admBadge(); admMsgRender();
   }
 
+  /* =====================================================================
+     V7 (версия 5.0) — путешествие по Украине, босс недели, призрак в спринте,
+     безумные фигуры, блиц, копилка, LCD-шлейф, повтор последней игры,
+     открытка с результатом, «вышла новая версия», установка как приложение
+     ===================================================================== */
+  var BASE7 = ['I', 'J', 'L', 'O', 'S', 'T', 'Z'];
+  var CRAZY = {
+    '1':[[0,1,0],[1,1,1],[0,1,0]], '2':[[1,0,1],[1,1,1],[0,0,0]], '3':[[1,0,0],[1,0,0],[1,1,1]],
+    '4':[[1,0,0],[1,1,0],[0,1,1]], '5':[[1]], '6':[[1,1],[0,0]], '7':[[1,1,1],[0,1,0],[0,1,0]],
+    '8':[[1,0],[1,1]], '9':[[1,1,0],[0,1,0],[0,1,1]]
+  };
+  var CRAZY_COL = {'1':'T', '2':'L', '3':'J', '4':'S', '5':'O', '6':'I', '7':'Z', '8':'L', '9':'S'};
+  Object.assign(SHAPES, CRAZY);
+  var V7_MODES = ['trip', 'boss', 'crazy', 'blitz'], V7_NOREC = ['trip', 'boss', 'crazy', 'blitz'];
+  var BLITZ_MS = 120000, DAY_MS = 86400000;
+  var R7 = null, v7TripId = 0, v7RpSrc = 'best', v7RpCur = null, v7Prompt = null, v7Sel = 0;
+  var lcdF = null, lcdK = null, lcdT = 0;
+
+  SKINS.push(
+    {id:'traveler', name:'Путешественник', rarity:'legend', price:0, eventOnly:true, v7lock:'🗺 ПРОЙДИ ПУТЕШЕСТВИЕ', v7note:'Награда за все 16 городов', ico:'🗺', desc:'Сине-жёлтый корпус и экран как старая карта. Только для тех, кто проехал от Одессы до Львова.',
+     p:{case:'#1f5fbf', deep:'#123a7a', light:'#5a92e6', lcd:'#fff3c4', ink:'#173a6e', label:'#ffd43b', text:'#ffe680', a:'#ffd43b', b:'#5a92e6', c:'#ff6b3d'}, colors:{I:'#1f5fbf', J:'#2f7de1', L:'#f2a900', O:'#d9a400', S:'#2a9d5c', T:'#c0392b', Z:'#8e44ad'}},
+    {id:'bosshunter', name:'Охотник на боссов', rarity:'legend', price:0, eventOnly:true, v7lock:'👹 ПОБЕДИ 4 БОССОВ', v7note:'Награда за победу над всеми боссами', ico:'👹', desc:'Чёрно-красный корпус и огненный экран. Боссы его боятся.',
+     p:{case:'#2a171b', deep:'#100809', light:'#5a2a30', lcd:'#2a0d0a', ink:'#ff5a36', label:'#ff9d2e', text:'#ffb35c', a:'#ff5a36', b:'#ffb627', c:'#ff2e63'}, colors:{I:'#ff5a36', J:'#ff9d2e', L:'#ffb627', O:'#ffd56b', S:'#ff2e63', T:'#ff7b54', Z:'#e63946'}}
+  );
+
+  function X7() {
+    const d = X6(); if (!d.v7 || typeof d.v7 !== 'object') d.v7 = {};
+    const v = d.v7;
+    if (!v.trip || typeof v.trip !== 'object') v.trip = {};
+    if (!v.boss || typeof v.boss !== 'object') v.boss = {won:[], week:'', wins:0};
+    if (!Array.isArray(v.boss.won)) v.boss.won = [];
+    if (!v.ghost || typeof v.ghost !== 'object') v.ghost = {};
+    if (!v.bank || typeof v.bank !== 'object') v.bank = {bal:0, t:0, days:0, earned:0};
+    if (!v.best || typeof v.best !== 'object') v.best = {crazy:0, blitz:0};
+    return v;
+  }
+  var fmtS = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  function verCmp(a, b) { const A = String(a).split('.').map(Number), B = String(b).split('.').map(Number); for (let i = 0; i < Math.max(A.length, B.length); i++) { const d = (A[i] || 0) - (B[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; }
+  function v7CrazyBag() {
+    const b = BASE7.slice(), ks = Object.keys(CRAZY);
+    for (let i = 0; i < 3; i++) b.push(ks[Math.floor(Math.random() * ks.length)]);
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    return b;
+  }
+  function v7Junk(n) {
+    let last = -1;
+    for (let k = 0; k < n; k++) { let h; do { h = Math.floor(Math.random() * COLS); } while (h === last); last = h; grid[ROWS - 1 - k] = Array.from({length:COLS}, (_, x) => x === h ? 0 : 'G'); }
+  }
+
+  /* ---------- 1. Путешествие по Украине ---------- */
+  var TRIP = [
+    {c:'Одесса', ico:'⚓', g:'lines', n:5, lvl:1, par:60},
+    {c:'Николаев', ico:'🚢', g:'lines', n:8, lvl:2, par:80},
+    {c:'Херсон', ico:'🍉', g:'score', n:3000, lvl:2, par:90},
+    {c:'Запорожье', ico:'🏰', g:'lines', n:6, lvl:2, junk:4, par:70},
+    {c:'Днепр', ico:'🌉', g:'lines', n:10, lvl:3, limit:120},
+    {c:'Харьков', ico:'🏛️', g:'tetris', n:1, lvl:3, par:100},
+    {c:'Полтава', ico:'🥟', g:'lines', n:10, lvl:4, noHold:true, par:100},
+    {c:'Чернигов', ico:'⛪', g:'lines', n:8, lvl:4, pieces:30, par:85},
+    {c:'Киев', ico:'🏙️', g:'score', n:10000, lvl:5, par:150},
+    {c:'Житомир', ico:'🌲', g:'lines', n:10, lvl:4, junk:6, par:110},
+    {c:'Винница', ico:'⛲', g:'tetris', n:2, lvl:5, par:160},
+    {c:'Хмельницкий', ico:'🛍️', g:'lines', n:15, lvl:6, limit:150},
+    {c:'Тернополь', ico:'🏞️', g:'lines', n:12, lvl:7, noHold:true, par:120},
+    {c:'Ивано-Франковск', ico:'🏘️', g:'lines', n:12, lvl:6, junk:8, par:130},
+    {c:'Карпаты', ico:'⛰️', g:'lines', n:20, lvl:8, par:170},
+    {c:'Львов', ico:'🦁', g:'lines', n:20, lvl:8, limit:180}
+  ];
+  TRIP.forEach((t, i) => { t.i = i; if (!t.par) t.par = Math.round(t.limit * .6); });
+  function tripGoal(st) {
+    let t = st.g === 'score' ? `Набери ${format(st.n)} очков` : st.g === 'tetris' ? (st.n === 1 ? 'Сделай ТЕТРИС — 4 линии разом' : `Сделай ${st.n} тетриса`) : `Собери ${st.n} ${plural(st.n, 'линию', 'линии', 'линий')}`;
+    if (st.limit) t += ` за ${fmtS(st.limit * 1000)}`;
+    if (st.noHold) t += ' без холда';
+    if (st.pieces) t += `, потратив не больше ${st.pieces} фигур`;
+    if (st.junk) t += ` — на поле ${st.junk} ${plural(st.junk, 'ряд', 'ряда', 'рядов')} мусора`;
+    return t;
+  }
+  var tripStars = i => ((X7().trip[i] || {}).s || 0);
+  var tripOpen = i => i === 0 || tripStars(i - 1) > 0;
+  var tripTotal = () => TRIP.reduce((a, _, i) => a + tripStars(i), 0);
+  function tripFirstOpen() { for (let i = 0; i < TRIP.length; i++) if (!tripStars(i)) return tripOpen(i) ? i : Math.max(0, i - 1); return TRIP.length - 1; }
+  function tripRender() {
+    const N = TRIP.length, done = TRIP.filter((_, i) => tripStars(i)).length, car = tripFirstOpen();
+    $('v7TripSum').innerHTML = `<span>🏁 Пройдено: <b>${done} из ${N}</b></span><span>⭐ Звёзд: <b>${tripTotal()} из ${N * 3}</b></span><span>${profile.owned.includes('traveler') ? '🎨 Скин «Путешественник» получен ✓' : '🎨 За все города — скин «Путешественник»'}</span>`;
+    const pos = i => { const r = Math.floor(i / 4), c = r % 2 ? 3 - (i % 4) : i % 4; return [12.5 + c * 25, 12.5 + r * 25]; };
+    const pts = TRIP.map((_, i) => pos(i)), road = pts.map(([x, y], i) => (i ? 'L' : 'M') + (x * 4) + ' ' + (y * 4)).join(' ');
+    const doneUpTo = Math.max(0, ...TRIP.map((_, i) => tripStars(i) ? i + 1 : 0));
+    const roadDone = pts.slice(0, Math.min(N, doneUpTo + 1)).map(([x, y], i) => (i ? 'L' : 'M') + (x * 4) + ' ' + (y * 4)).join(' ');
+    $('v7Map').innerHTML = `<svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" class="rd"/><path d="${road}" class="rd-dash"/>${doneUpTo ? `<path d="${roadDone}" class="rd-done"/>` : ''}</svg>` +
+      TRIP.map((t, i) => { const [x, y] = pts[i], s = tripStars(i), open = tripOpen(i);
+        return `<button class="v7-node${open ? '' : ' lock'}${s ? ' done' : ''}${i === v7Sel ? ' sel' : ''}" data-trip="${i}" style="left:${x}%;top:${y}%"><span class="nd-ico">${open ? t.ico : '🔒'}</span><b>${t.c}</b><em>${open ? (s ? '★'.repeat(s) + '☆'.repeat(3 - s) : 'новый') : 'закрыт'}</em>${i === car && open ? '<i class="nd-car">🚗</i>' : ''}</button>`; }).join('');
+    tripStage();
+  }
+  function tripStage() {
+    const i = v7Sel, st = TRIP[i], rec = X7().trip[i] || {}, open = tripOpen(i);
+    $('v7Stage').innerHTML = `<span class="vs-ico">${open ? st.ico : '🔒'}</span><div><small>ЭТАП ${i + 1} ИЗ ${TRIP.length}${i === TRIP.length - 1 ? ' · ФИНАЛ' : ''}</small><b>${st.c.toUpperCase()}</b><p>🎯 ${tripGoal(st)}. Скорость: ${st.lvl}.</p>
+      <p class="vs-meta">${rec.s ? `Лучший результат: ${'★'.repeat(rec.s)}${'☆'.repeat(3 - rec.s)} · ${fmtTime(rec.t)}` : open ? `Награда: +${40 + 10 * i} монет за прохождение и +20 за каждую звезду` : 'Сначала пройди предыдущий город'}</p>
+      <p class="vs-meta">★★★ — быстрее ${fmtS(st.par * 1000)} · ★★ — быстрее ${fmtS(st.par * 1500)}</p></div>`;
+    $('v7TripGo').disabled = !open; $('v7TripGo').textContent = rec.s ? '↻ ПЕРЕИГРАТЬ' : '▶ В ПУТЬ!';
+  }
+  function tripOpenDlg() { v7Sel = tripFirstOpen(); tripRender(); $('v7TripDialog').showModal(); setTimeout(() => { const n = $('v7Map').querySelector('.sel'); if (n && n.scrollIntoView) n.scrollIntoView({block:'nearest'}); }, 50); }
+  function v7Start(m, extra) {
+    const sl = activeSlot(); if (!sl) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); setView('saves'); toast('Сначала создай сохранение'); return; }
+    if (extra) extra(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); if (arc) arcStop(); playSlot(sl.id, true, m, 1);
+  }
+  function tripPlay(i) { if (!tripOpen(i)) return; v7Start('trip', () => { v7TripId = i; }); }
+  function v7TripWin() {
+    const st = TRIP[R7.trip], T = X7().trip, sec = R7.t / 1000, prev = tripStars(R7.trip);
+    const stars = sec <= st.par ? 3 : sec <= st.par * 1.5 ? 2 : 1;
+    v7Finish();
+    let coins = 0; if (!prev) coins += 40 + 10 * R7.trip; if (stars > prev) coins += (stars - prev) * 20;
+    T[R7.trip] = {s:Math.max(prev, stars), t:Math.min((T[R7.trip] || {}).t || 1e12, Math.round(R7.t))};
+    if (coins) earnCoins(coins); addXp(40 + R7.trip * 5);
+    R7.res = {stars, coins};
+    toast(`🗺 ${st.c} пройден! ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}${coins ? ' +' + coins + ' монет' : ''}`); speak(st.c + ' пройден'); confetti();
+    if (TRIP.every((_, i) => tripStars(i)) && !profile.owned.includes('traveler')) { profile.owned.push('traveler'); setTimeout(() => { fxBanner('НОВЫЙ СКИН!', 'gold'); toast('🎨 Всё путешествие пройдено! Скин «Путешественник» — твой!'); speak('Путешествие пройдено'); }, 1900); }
+    if (tripTotal() === TRIP.length * 3 && !X7().tripAll) { X7().tripAll = 1; addCoins(500); setTimeout(() => toast('⭐ Все звёзды путешествия! +500 монет'), 3400); }
+    v7End();
+  }
+
+  /* ---------- 2. Босс недели ---------- */
+  var BOSSES = [
+    {n:'Кощей Блокович', ico:'💀', hp:30, lvl:3, every:15, atk:['junk', 'rev'], say:['Ха-ха! Твои кубики — мои!', 'Я бессмертный!', 'Ну-ка, попробуй!'], die:'Ой, моя игла!'},
+    {n:'Змей Горыныч', ico:'🐉', hp:40, lvl:4, every:13, atk:['junk', 'fast', 'fog'], say:['Три головы лучше одной!', 'Сейчас как дыхну!', 'Сгорят твои линии!'], die:'Все три головы сдаются!'},
+    {n:'Робот Тетрон', ico:'🤖', hp:50, lvl:5, every:12, atk:['rev', 'fast', 'junk2'], say:['Расчёт окончен. Ты проиграешь.', 'Бип-буп! Ошибка в твоём плане!', 'Загружаю атаку'], die:'Системная ошибка'},
+    {n:'Баба Яга', ico:'🧙‍♀️', hp:60, lvl:5, every:11, atk:['fog', 'rev', 'junk', 'fast'], say:['Сейчас наколдую!', 'Ступа, вперёд!', 'Кто это ко мне пожаловал?'], die:'Улетаю на метле!'}
+  ];
+  var ATK = {junk:['🗑️', 'Мусор снизу'], junk2:['🗑️', 'Двойной мусор'], rev:['🔀', 'Перепутанное управление'], fast:['⚡', 'Ускорение'], fog:['🌫️', 'Туман над полем']};
+  var DMG = [0, 2, 5, 9, 14];
+  function bossIdx(d = new Date()) { const wk = Math.round((new Date(weekKey(d) + 'T12:00:00') - new Date('2026-01-05T12:00:00')) / 604800000); return ((wk % 4) + 4) % 4; }
+  function bossRender() {
+    const i = bossIdx(), b = BOSSES[i], B = X7().boss, wk = weekKey(), wonWeek = B.week === wk;
+    const mon = new Date(wk + 'T00:00:00'); mon.setDate(mon.getDate() + 7); const left = mon - Date.now(), dd = Math.floor(left / DAY_MS), hh = Math.floor(left / 3600000) % 24;
+    $('v7BossBox').innerHTML = `<div class="v7-bosshero"><div class="bh-ico">${b.ico}</div><div><small>БОСС ЭТОЙ НЕДЕЛИ</small><b>${b.n.toUpperCase()}</b><p>«${b.say[0]}»</p>
+      <div class="bh-stats"><span>❤ Здоровье: <b>${b.hp}</b></span><span>🏃 Скорость: <b>${b.lvl}</b></span><span>⏱ Атака каждые <b>${b.every} с</b></span></div></div></div>
+      <div class="v7-atk"><b class="v6-h">ЕГО АТАКИ</b>${b.atk.map(a => `<span>${ATK[a][0]} ${ATK[a][1]}</span>`).join('')}</div>
+      <div class="v7-howto"><b class="v6-h">КАК БИТЬ</b><span>1 линия — <b>2</b> урона</span><span>2 линии — <b>5</b></span><span>3 линии — <b>9</b></span><span>ТЕТРИС — <b>14</b></span><span>Комбо — ещё больше</span></div>
+      <div class="daily-card"><span class="dc-ico">🏆</span><div><b>${wonWeek ? 'НА ЭТОЙ НЕДЕЛЕ БОСС УЖЕ ПОВЕРЖЕН ✓' : 'НАГРАДА ЗА ПЕРВУЮ ПОБЕДУ: +200 МОНЕТ'}</b><small>${wonWeek ? 'Можно драться ещё — за каждую победу +40 монет.' : 'Потом за каждую победу +40 монет.'} Новый босс через <span class="hl">${dd} д ${hh} ч</span>.</small></div></div>
+      <div class="v7-bosses">${BOSSES.map((x, j) => `<div class="${B.won.includes(j) ? 'won' : ''}${j === i ? ' now' : ''}"><span>${x.ico}</span><b>${x.n}</b><em>${B.won.includes(j) ? '✓ ПОВЕРЖЕН' : j === i ? 'ЭТА НЕДЕЛЯ' : 'ещё не встречался'}</em></div>`).join('')}</div>
+      <p class="quest-foot">${profile.owned.includes('bosshunter') ? '🎨 Скин «Охотник на боссов» уже твой!' : `🎨 Победи всех 4 боссов (каждую неделю новый) — получишь скин «Охотник на боссов». Побеждено: ${B.won.length} из 4.`}</p>`;
+  }
+  function bossPlay() { v7Start('boss'); }
+  function bossTick(dt) {
+    const bo = R7.boss, b = BOSSES[bo.i]; bo.next -= dt;
+    if (bo.next <= 2200 && !bo.warn) { bo.warn = true; tone(330, .12, .05); tone(262, .16, .05, .14); const pn = $('v7Panel'); if (pn) pn.classList.add('charge'); }
+    if (bo.next > 0) return;
+    bo.warn = false; const pn = $('v7Panel'); if (pn) pn.classList.remove('charge');
+    const a = b.atk[Math.floor(Math.random() * b.atk.length)];
+    bo.next = b.every * 1000 * (bo.hp < bo.max / 2 ? .8 : 1);
+    if (Math.random() < .5) speak(b.say[Math.floor(Math.random() * b.say.length)]);
+    if (a === 'rev') { R7.rev = 8000; toast(`🔀 ${b.n}: управление перепутано на 8 секунд!`); sfx.garbage(); }
+    else if (a === 'fast') { R7.fast = 8000; toast(`⚡ ${b.n}: ускорение на 8 секунд!`); sfx.garbage(); }
+    else if (a === 'fog') { R7.fog = 7000; toast(`🌫️ ${b.n} напустил туман!`); v7Board(); sfx.garbage(); }
+    else { addGarbage(); if (a === 'junk2' && state === 'play') addGarbage(); }
+    vib([40, 30, 40]);
+  }
+  function bossHit(n) {
+    const bo = R7.boss; let d = DMG[Math.min(4, n)] + (combo >= 1 ? combo : 0); if (admCheat('x2')) d *= 2;
+    bo.hp = Math.max(0, bo.hp - d);
+    const pn = $('v7Panel'); if (pn) { restartClass(pn, 'hit'); const f = document.createElement('span'); f.className = 'v7-dmg'; f.textContent = '−' + d; pn.appendChild(f); setTimeout(() => f.remove(), 950); }
+    tone(196, .08, .06); tone(147, .12, .05, .07);
+  }
+  function v7BossWin() {
+    const i = R7.boss.i, b = BOSSES[i], B = X7().boss, wk = weekKey(), first = B.week !== wk;
+    v7Finish();
+    const coins = first ? 200 : 40; B.week = wk; B.wins = (B.wins || 0) + 1; if (!B.won.includes(i)) B.won.push(i);
+    earnCoins(coins); addXp(first ? 120 : 40); R7.res = {coins};
+    fxBanner('БОСС ПОВЕРЖЕН!', 'gold'); speak(b.die); confetti(80); toast(`👹 ${b.n} повержен! +${coins} монет`);
+    if (B.won.length >= 4 && !profile.owned.includes('bosshunter')) { profile.owned.push('bosshunter'); setTimeout(() => { fxBanner('НОВЫЙ СКИН!', 'gold'); toast('🎨 Все 4 босса повержены! Скин «Охотник на боссов» — твой!'); }, 2000); }
+    v7End();
+  }
+
+  /* ---------- 3. Блиц и безумные фигуры ---------- */
+  function v7BlitzEnd() {
+    v7Finish(); const B = X7().best; newRecord = score > (B.blitz || 0); if (newRecord) B.blitz = score;
+    earnCoins(30); addXp(40); R7.res = {coins:30};
+    if (newRecord && score > 0) { fxBanner('РЕКОРД БЛИЦА!', 'gold'); confetti(); speak('Новый рекорд'); } else speak('Время вышло');
+    tourScore(score); v7End();
+  }
+  function v7Over() {
+    if (!R7) return; const B = X7().best;
+    if (mode === 'crazy') { newRecord = score > (B.crazy || 0) && score > 0; if (newRecord) B.crazy = score; }
+    if (mode === 'blitz') { newRecord = score > (B.blitz || 0) && score > 0; if (newRecord) B.blitz = score; }
+  }
+
+  /* ---------- общий движок новых режимов ---------- */
+  function v7Finish() { state = 'over'; animT = ROWS * 35 + 400; overShown = false; sprintDone = true; puzzleWin = false; newRecord = false; R7.final = grid.map(r => r.slice()); }
+  function v7End() { saveReplay(); endStats(); saveProfile(); checkAch(); hud(); sfx.level(); }
+  function v7Ghost() { const sl = activeSlot(); if (!sl || profile.settings.ghostRace === false) return null; const g = X7().ghost[sl.id]; return g && Array.isArray(g.f) && g.f.length ? g : null; }
+  function v7New() {
+    R7 = {t:0, pieces:0, tet:0, rev:0, fast:0, fog:0, gi:0};
+    if (mode === 'crazy') bagMode = 'crazy';
+    if (mode === 'sprint') { R7.ghost = v7Ghost(); R7.rec = []; }
+    if (mode === 'trip') { const st = TRIP[v7TripId] || TRIP[0]; R7.trip = st.i; level = st.lvl; if (st.junk) v7Junk(st.junk); setTimeout(() => toast(`${st.ico} ${st.c}: ${tripGoal(st)}`), 300); }
+    if (mode === 'boss') { const i = bossIdx(), b = BOSSES[i]; R7.boss = {i, hp:b.hp, max:b.hp, next:b.every * 1000}; level = b.lvl; setTimeout(() => { fxBanner(b.n.toUpperCase(), 'pink'); toast(`${b.ico} ${b.n}: «${b.say[0]}»`); speak(b.say[0]); }, 300); }
+    if (mode === 'blitz') setTimeout(() => toast('⚡ Блиц! 2 минуты — жми!'), 300);
+    v7Board();
+  }
+  function v7Save() {
+    if (!R7) return null; const o = {t:Math.round(R7.t), pieces:R7.pieces, tet:R7.tet};
+    if (mode === 'trip') o.trip = R7.trip;
+    if (mode === 'boss' && R7.boss) { o.bi = R7.boss.i; o.hp = R7.boss.hp; o.next = Math.round(R7.boss.next); }
+    return o;
+  }
+  function v7Load(g) {
+    const s = g && g.v7 && typeof g.v7 === 'object' ? g.v7 : {};
+    R7 = {t:Math.max(0, +s.t || 0), pieces:Math.max(0, +s.pieces || 0), tet:Math.max(0, +s.tet || 0), rev:0, fast:0, fog:0, gi:0};
+    if (mode === 'crazy') bagMode = 'crazy';
+    if (mode === 'trip') { R7.trip = Math.min(TRIP.length - 1, Math.max(0, Math.floor(+s.trip || 0))); v7TripId = R7.trip; }
+    if (mode === 'boss') { const i = +s.bi >= 0 && +s.bi < BOSSES.length ? Math.floor(+s.bi) : bossIdx(), b = BOSSES[i]; R7.boss = {i, hp:Number.isFinite(+s.hp) ? Math.max(0, Math.min(b.hp, +s.hp)) : b.hp, max:b.hp, next:+s.next > 0 ? +s.next : b.every * 1000}; }
+    if (mode === 'sprint') { R7.ghost = v7Ghost(); R7.rec = null; }
+    v7Board();
+  }
+  function v7Lock() { if (R7) R7.pieces++; }
+  function v7NoHold() {
+    if (mode === 'trip' && R7 && TRIP[R7.trip].noHold && state === 'play') { toast('🚫 В этом городе холд запрещён'); return true; }
+    return false;
+  }
+  function v7Clear(n) {
+    if (!R7) return; if (n === 4) R7.tet++;
+    if (mode === 'boss' && R7.boss) bossHit(n);
+  }
+  function v7Check() {
+    if (!R7 || state !== 'play') return false;
+    if (mode === 'trip') { const st = TRIP[R7.trip], ok = st.g === 'lines' ? lines >= st.n : st.g === 'score' ? score >= st.n : R7.tet >= st.n; if (ok) { v7TripWin(); return true; } }
+    if (mode === 'boss' && R7.boss && R7.boss.hp <= 0) { v7BossWin(); return true; }
+    return false;
+  }
+  function v7Fail(reason) { R7.fail = reason; gameOver(); }
+  function v7Tick(dt) {
+    if (!R7) return false;
+    R7.t += dt; if (R7.rev > 0) R7.rev = Math.max(0, R7.rev - dt); if (R7.fast > 0) R7.fast = Math.max(0, R7.fast - dt);
+    if (R7.fog > 0) { R7.fog = Math.max(0, R7.fog - dt); if (!R7.fog) v7Board(); }
+    if (mode === 'blitz' && R7.t >= BLITZ_MS) { R7.t = BLITZ_MS; v7BlitzEnd(); return true; }
+    if (mode === 'trip') {
+      if (v7Check()) return true; const st = TRIP[R7.trip];
+      if (st.limit && R7.t >= st.limit * 1000) { v7Fail('⏰ Время вышло!'); return true; }
+      if (st.pieces && R7.pieces >= st.pieces) { v7Fail('🧱 Фигуры закончились!'); return true; }
+    }
+    if (mode === 'boss' && R7.boss) { if (v7Check()) return true; bossTick(dt); if (state !== 'play') return true; }
+    return false;
+  }
+  function v7Board() { const bw = board.parentElement; if (bw) bw.classList.toggle('v7-fog', !!(R7 && R7.fog > 0 && mode === 'boss' && state === 'play')); }
+  function v7Overlay() {
+    if (!R7 || !V7_MODES.includes(mode)) return false;
+    const again = '<p>СТАРТ — ЕЩЁ РАЗ</p>';
+    if (mode === 'trip') {
+      const st = TRIP[R7.trip];
+      showOverlay(R7.res ? `<h2>ЭТАП<br>ПРОЙДЕН!</h2><p>${st.c.toUpperCase()}</p><p class="big">${'★'.repeat(R7.res.stars)}${'☆'.repeat(3 - R7.res.stars)}</p><p>ВРЕМЯ ${fmtTime(R7.t)}</p>${R7.res.coins ? `<p>+${R7.res.coins} МОНЕТ</p>` : ''}${again}` : `<h2>НЕ<br>ВЫШЛО</h2><p>${esc(R7.fail || 'Поле заполнилось')}</p><p>${st.c.toUpperCase()}</p>${again}`);
+      return true;
+    }
+    if (mode === 'boss') { const b = BOSSES[R7.boss.i]; showOverlay(R7.res ? `<h2>БОСС<br>ПОВЕРЖЕН!</h2><p class="big">${b.ico}</p><p>+${R7.res.coins} МОНЕТ</p>${again}` : `<h2>БОСС<br>ПОБЕДИЛ</h2><p class="big">${b.ico}</p><p>ОСТАЛОСЬ ❤ ${R7.boss.hp}</p>${again}`); return true; }
+    if (mode === 'blitz') { showOverlay(`<h2>${R7.res ? 'ВРЕМЯ<br>ВЫШЛО!' : 'ПОЛЕ<br>ЗАПОЛНЕНО'}</h2><p>ОЧКИ</p><p class="big">${score}</p>${newRecord ? '<p class="blink">НОВЫЙ РЕКОРД!</p>' : `<p>РЕКОРД ${X7().best.blitz || 0}</p>`}${again}`); return true; }
+    return false;
+  }
+  function v7HudTick() { return V7_MODES.includes(mode) || (mode === 'sprint' && R7 && R7.ghost); }
+
+  /* ---------- 4. Призрак в спринте ---------- */
+  function v7Frame(g1, full) { if (mode === 'sprint' && R7 && R7.rec && R7.rec.length < 400) R7.rec.push({t:Math.round(sprintMs), l:lines + (full ? full.length : 0), g:g1}); }
+  function ghostAt(ms) {
+    const f = R7.ghost.f; let i = Math.min(R7.gi || 0, f.length - 1);
+    if (i > 0 && f[i].t > ms) i = 0;
+    while (i + 1 < f.length && f[i + 1].t <= ms) i++;
+    R7.gi = i; return f[i].t <= ms ? f[i] : null;
+  }
+  function v7SprintEnd() {
+    if (!R7) return; const sl = activeSlot(), G = R7.ghost, ms = Math.floor(sprintMs);
+    R7.ghostRes = G ? ms - G.ms : null;
+    if (G) setTimeout(() => toast(R7 && R7.ghostRes < 0 ? `👻 Ты обогнал призрака на ${(-R7.ghostRes / 1000).toFixed(1)} с!` : `👻 Призрак был быстрее на ${(R7.ghostRes / 1000).toFixed(1)} с`), 1200);
+    if (sl && R7.rec && R7.rec.length > 3) { const old = X7().ghost[sl.id]; if (!old || ms < old.ms) { X7().ghost[sl.id] = {ms, d:Date.now(), f:R7.rec}; if (old) setTimeout(() => toast('👻 Новый призрак записан — теперь гоняйся с этим забегом'), 2600); } }
+  }
+
+  /* ---------- 5. Пост-отрисовка: призрак и LCD-шлейф ---------- */
+  function v7Post(show) {
+    if (mode === 'sprint' && R7 && R7.ghost && !sprintDone && (state === 'play' || state === 'clear' || state === 'pause' || state === 'ready')) {
+      const fr = ghostAt(sprintMs);
+      if (fr) { const g = decodeGrid(fr.g); ctx.save(); ctx.globalAlpha = .32; ctx.fillStyle = skin().ink; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (g[y][x] && !show[y][x]) ctx.fillRect(x * CS + 7, y * CS + 7, CS - 14, CS - 14); ctx.restore(); }
+    }
+    if (profile.settings.lcdTrail) {
+      const now = performance.now(); if (!lcdF) { lcdF = emptyGrid(); lcdK = emptyGrid(); }
+      const dt = Math.min(120, now - (lcdT || now)), dec = Math.pow(.5, dt / 75); lcdT = now;
+      ctx.save();
+      for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+        const v = show[y][x], on = v && v !== 'ghost' && v !== 'hint';
+        if (on) { lcdF[y][x] = 1; lcdK[y][x] = v; }
+        else if (lcdF[y][x] > .05) { lcdF[y][x] *= dec; ctx.globalAlpha = lcdF[y][x] * .55; cell(ctx, x, y, lcdK[y][x]); }
+        else lcdF[y][x] = 0;
+      }
+      ctx.restore();
+    }
+  }
+
+  /* ---------- 6. Панель режима и подписи ---------- */
+  function v7Hud() {
+    const pn = $('v7Panel'), mob = $('v7Mob'); if (!pn) return;
+    const inGame = view === 'game' && !arc && state !== 'idle', on = inGame && R7 && (V7_MODES.includes(mode) || (mode === 'sprint' && R7.ghost));
+    pn.hidden = !on; mob.hidden = !on;
+    const over = inGame && state === 'over';
+    $('v7CardLink').hidden = !over; $('v7RpLink').hidden = !(over && X7().last);
+    const tw = over && mode === 'trip' && R7 && R7.res && R7.trip < TRIP.length - 1; $('v7NextLink').hidden = !tw; if (tw) $('v7NextLink').textContent = `🗺 Следующий город: ${TRIP[R7.trip + 1].c} →`;
+    $('v7MapLink').hidden = !(over && mode === 'trip');
+    if (!on) return;
+    const P = (ico, title, right, pct, sub, mobTxt, cls) => { $('v7pIco').textContent = ico; $('v7pTitle').textContent = title; $('v7pRight').textContent = right; $('v7pBar').style.width = Math.max(0, Math.min(100, pct)) + '%'; $('v7pSub').textContent = sub; mob.textContent = mobTxt; pn.dataset.kind = cls; };
+    const T = (h, d) => { $('gameTitle').innerHTML = h; if (d) $('gameDescription').textContent = d; };
+    if (mode === 'trip') {
+      const st = TRIP[R7.trip], cur = st.g === 'lines' ? lines : st.g === 'score' ? score : R7.tet, time = st.limit ? st.limit * 1000 - R7.t : R7.t;
+      P(st.ico, `${st.c} · этап ${R7.trip + 1}/${TRIP.length}`, `${st.limit ? '⏳' : '⏱'} ${fmtS(time)}${st.pieces ? ` · 🧱 ${R7.pieces}/${st.pieces}` : ''}`, cur / st.n * 100, `🎯 ${tripGoal(st)} · ${format(Math.min(cur, st.n))}/${format(st.n)}`, `${st.ico} ${format(Math.min(cur, st.n))}/${format(st.n)} · ${fmtS(time)}`, 'trip');
+      $('icoMode').textContent = 'ЭТАП ' + (R7.trip + 1);
+      if (state === 'over') T(R7.res ? 'ЭТАП <span>ПРОЙДЕН!</span>' : 'НЕ <span>ВЫШЛО!</span>', R7.res ? `${st.c}: ${'★'.repeat(R7.res.stars)}${'☆'.repeat(3 - R7.res.stars)} за ${fmtTime(R7.t)}.${R7.res.coins ? ` +${R7.res.coins} монет.` : ''} ${R7.trip < TRIP.length - 1 ? 'Дальше — ' + TRIP[R7.trip + 1].c + '!' : 'Ты проехал всю Украину! 🇺🇦'}` : `${R7.fail || 'Поле заполнилось.'} Попробуй ещё раз — ${st.c} ждёт!`);
+      else if (state !== 'pause') T(`${st.c.toUpperCase()}<span>!</span>`, `🎯 ${tripGoal(st)}. Скорость ${st.lvl}.`);
+    } else if (mode === 'boss') {
+      const bo = R7.boss, b = BOSSES[bo.i];
+      const sub = state === 'over' ? (R7.res ? 'Повержен!' : 'Босс победил…') : R7.rev > 0 ? `🔀 Управление перепутано: ${Math.ceil(R7.rev / 1000)} с` : R7.fast > 0 ? `⚡ Ускорение: ${Math.ceil(R7.fast / 1000)} с` : R7.fog > 0 ? `🌫️ Туман: ${Math.ceil(R7.fog / 1000)} с` : bo.next <= 2200 ? `⚠️ ${b.n} готовит атаку!` : `Следующая атака через ${Math.ceil(bo.next / 1000)} с`;
+      P(b.ico, b.n, `❤ ${bo.hp} / ${bo.max}`, bo.hp / bo.max * 100, sub, `${b.ico} ❤${bo.hp}`, 'boss');
+      $('icoMode').textContent = 'БОСС ❤' + bo.hp;
+      if (state === 'over') T(R7.res ? 'БОСС <span>ПОВЕРЖЕН!</span>' : 'БОСС <span>ПОБЕДИЛ…</span>', R7.res ? `${b.n} повержен! +${R7.res.coins} монет. Новый босс — в понедельник.` : `У босса осталось ${bo.hp} ❤. Собирай по несколько линий сразу — так урона больше!`);
+      else if (state !== 'pause') T('БИТВА<span>!</span>', 'Бей босса линиями: 1 линия — 2 урона, 2 — 5, 3 — 9, тетрис — 14. Комбо добавляет урона.');
+    } else if (mode === 'blitz') {
+      const left = BLITZ_MS - R7.t;
+      P('⚡', 'Блиц · 2 минуты', `⏳ ${fmtS(left)}`, left / BLITZ_MS * 100, `Рекорд блица: ${format(X7().best.blitz || 0)} очков`, `⚡ ${fmtS(left)}`, 'blitz');
+      $('hiLbl').textContent = 'ОСТАЛОСЬ'; $('hi').textContent = fmtS(left);
+      if (state === 'over') T(R7.res ? 'ВРЕМЯ <span>ВЫШЛО!</span>' : 'ПОЛЕ <span>ЗАПОЛНЕНО!</span>', `Счёт: ${format(score)}. ${newRecord ? 'Это новый рекорд блица! 🏆' : 'Рекорд блица: ' + format(X7().best.blitz || 0) + '.'}${R7.res ? ' +30 монет за финиш.' : ''}`);
+      else if (state !== 'pause') T('БЫСТРЕЕ<span>!</span>', 'Ровно 2 минуты — набери как можно больше очков. Тетрис даёт больше всего!');
+    } else if (mode === 'crazy') {
+      P('🎲', 'Безумные фигуры', `Рекорд: ${format(X7().best.crazy || 0)}`, Math.min(100, score / Math.max(1, X7().best.crazy || 1) * 100), 'Крестик, буква П, точка, молния… Держись!', `🎲 ${format(score)}`, 'crazy');
+      if (state === 'play') T('ХАОС<span>!</span>', 'Кроме обычных фигур падают странные: крестик, буква П, точка, молния и другие.');
+    } else if (mode === 'sprint') {
+      const fr = ghostAt(sprintMs), gl = sprintDone ? SPRINT_LINES : fr ? fr.l : 0, me = Math.min(lines, SPRINT_LINES), d = me - gl;
+      const sub = sprintDone && R7.ghostRes != null ? (R7.ghostRes < 0 ? `Ты обогнал призрака на ${(-R7.ghostRes / 1000).toFixed(1)} с!` : `Призрак был быстрее на ${(R7.ghostRes / 1000).toFixed(1)} с`) : d > 0 ? `Ты впереди на ${d} ${plural(d, 'линию', 'линии', 'линий')}! 💪` : d < 0 ? `Отстаёшь на ${-d} ${plural(-d, 'линию', 'линии', 'линий')} — догоняй!` : 'Идёте ноздря в ноздрю!';
+      P('👻', `Призрак: ${fmtTime(R7.ghost.ms)}`, `👻 ${Math.min(gl, SPRINT_LINES)}/${SPRINT_LINES}`, gl / SPRINT_LINES * 100, sub, `👻 ${d > 0 ? '+' + d : d}`, 'ghost');
+      if (state === 'over' && sprintDone && R7.ghostRes != null) $('gameDescription').textContent += ' ' + sub;
+    }
+  }
+
+  /* ---------- 7. Повтор: рекорд и последняя игра ---------- */
+  function v7RpPick() {
+    const L = X7().last; let r = v7RpSrc === 'last' && L && L.frames && L.frames.length ? L : profile.replay;
+    if (!r || !r.frames || !r.frames.length) r = L && L.frames && L.frames.length ? L : r;
+    v7RpCur = r; const isLast = r && r === L;
+    document.querySelectorAll('[data-rp]').forEach(b => { b.classList.toggle('active', (b.dataset.rp === 'last') === isLast); b.disabled = b.dataset.rp === 'last' ? !(L && L.frames && L.frames.length) : !(profile.replay && profile.replay.frames && profile.replay.frames.length); });
+    setTimeout(() => { if (r && $('replayTitle')) $('replayTitle').textContent = `${isLast ? 'ПОСЛЕДНЯЯ ИГРА' : 'РЕКОРД'}: ${format(r.score)} ОЧКОВ`; }, 0);
+    return r;
+  }
+  function v7RpStep(k) { if (!rp || !v7RpCur) return; const n = v7RpCur.frames.length; rp.i = Math.max(0, Math.min(n - 1, rp.i + k)); rp.phase = 'fall'; rp.t0 = performance.now(); drawReplay(v7RpCur); if (!rp.playing) { rp.phase = 'hold'; drawReplay(v7RpCur); } }
+  function v7RpSeek(e) { if (!rp || !v7RpCur) return; const b = e.currentTarget.getBoundingClientRect(), n = v7RpCur.frames.length; rp.i = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - b.left) / b.width * n))); rp.phase = 'fall'; rp.t0 = performance.now(); drawReplay(v7RpCur); }
+  function v7RpOpen(src) { v7RpSrc = src; openReplay(); }
+
+  /* ---------- 8. Открытка с результатом ---------- */
+  function rr(x, X, Y, W, H, R) { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
+  function v7CardInfo() {
+    const sl = activeSlot() || {name:'Игрок', avatar:'🙂'}, o = {name:sl.name, ava:sl.avatar || '🙂', mode:MODES[mode] || 'ТЕТРИС', big:format(score), lbl:'ОЧКОВ', l1:`Линий: ${lines}  ·  Уровень: ${level}`, l2:`Рекорд: ${format(hi)}`};
+    if (mode === 'sprint' && sprintDone) { o.big = fmtTime(sprintMs); o.lbl = 'ЗА 40 ЛИНИЙ'; o.l2 = `Лучшее время: ${fmtTime(S().sprintBest)}`; }
+    if (mode === 'trip' && R7) { const st = TRIP[R7.trip]; o.mode = 'ПУТЕШЕСТВИЕ · ' + st.c.toUpperCase(); if (R7.res) { o.big = '★'.repeat(R7.res.stars) + '☆'.repeat(3 - R7.res.stars); o.lbl = 'ГОРОД ПРОЙДЕН'; o.l1 = `Время: ${fmtTime(R7.t)}  ·  Этап ${R7.trip + 1} из ${TRIP.length}`; } o.l2 = `Звёзд в путешествии: ${tripTotal()} из ${TRIP.length * 3}`; }
+    if (mode === 'boss' && R7) { const b = BOSSES[R7.boss.i]; o.mode = 'БОСС · ' + b.n.toUpperCase(); if (R7.res) { o.big = b.ico + ' ✓'; o.lbl = 'БОСС ПОВЕРЖЕН!'; o.l1 = `Очки: ${format(score)}  ·  Линий: ${lines}`; } o.l2 = `Побеждено боссов: ${X7().boss.won.length} из 4`; }
+    if (mode === 'blitz') o.l2 = `Рекорд блица: ${format(X7().best.blitz || 0)}`;
+    if (mode === 'crazy') o.l2 = `Рекорд безумных: ${format(X7().best.crazy || 0)}`;
+    if (mode === 'puzzle' && puzzleRun) { o.mode = 'ГОЛОВОЛОМКА · ' + (puzzleRun.name || '').toUpperCase(); }
+    return o;
+  }
+  async function v7CardMake() {
+    try { await Promise.all(['900 80px "Russo One"', '800 30px "Manrope"'].map(f => document.fonts && document.fonts.load ? document.fonts.load(f) : 0)); } catch (e) {}
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), sk = skin(), p = sk.p, o = v7CardInfo();
+    const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#1b1f33'); bg.addColorStop(1, '#0b0c14'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    const gl = x.createRadialGradient(780, 520, 40, 780, 520, 620); gl.addColorStop(0, 'rgba(170,147,251,.28)'); gl.addColorStop(1, 'rgba(170,147,251,0)'); x.fillStyle = gl; x.fillRect(0, 0, W, H);
+    [['#d2f76a', 930, 90, 0], ['#aa93fb', 60, 1180, 1], ['#f7c954', 960, 1170, 2]].forEach(([col, X, Y, k]) => { x.globalAlpha = .16; x.fillStyle = col; const sh = [[[0,0],[1,0],[2,0],[1,1]], [[0,0],[0,1],[1,1],[2,1]], [[0,0],[1,0],[0,1],[1,1]]][k]; sh.forEach(([a, b]) => { rr(x, X + a * 44, Y + b * 44, 40, 40, 8); x.fill(); }); });
+    x.globalAlpha = 1; x.textBaseline = 'alphabetic';
+    x.font = '900 76px "Russo One", sans-serif'; x.fillStyle = '#f2f3ee'; x.fillText('BRICK', 80, 140); const bw = x.measureText('BRICK ').width; x.fillStyle = '#d2f76a'; x.fillText('CLUB', 80 + bw, 140);
+    x.font = '800 26px "Manrope", sans-serif'; x.fillStyle = '#9aa0ad'; x.fillText('ТЕТРИС НА ВСЕ ВРЕМЕНА', 84, 182);
+    const DX = 80, DY = 230, DW = 440, DH = 890;
+    x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 50; x.shadowOffsetY = 24; const cg = x.createLinearGradient(DX, DY, DX + DW, DY + DH); cg.addColorStop(0, p.light || p.case); cg.addColorStop(.35, p.case); cg.addColorStop(1, p.deep); x.fillStyle = cg; rr(x, DX, DY, DW, DH, 44); x.fill(); x.restore();
+    x.fillStyle = 'rgba(0,0,0,.35)'; rr(x, DX + 26, DY + 52, DW - 52, 700, 26); x.fill();
+    x.fillStyle = p.lcd; rr(x, DX + 40, DY + 66, DW - 80, 672, 14); x.fill();
+    const CSZ = 32, BX = DX + 60, BY = DY + 82, gsrc = (R7 && R7.final) || grid;
+    x.save(); x.translate(BX, BY); for (let yy = 0; yy < ROWS; yy++) for (let xx = 0; xx < COLS; xx++) cell(x, xx, yy, gsrc[yy] && gsrc[yy][xx] ? gsrc[yy][xx] : 0, CSZ); x.restore();
+    x.font = '900 34px "Russo One", sans-serif'; x.fillStyle = p.label; x.textAlign = 'center'; x.fillText('BRICK GAME', DX + DW / 2, DY + 800);
+    x.fillStyle = p.deep; [[DX + 120, DY + 846, 30], [DX + 330, DY + 846, 38]].forEach(([X, Y, R]) => { x.beginPath(); x.arc(X, Y, R, 0, Math.PI * 2); x.fill(); });
+    x.textAlign = 'left';
+    const RX = 580, RW = 420; let y = 300;
+    x.font = '120px sans-serif'; x.fillText(o.ava, RX, y + 40); y += 110;
+    x.font = '900 52px "Russo One", sans-serif'; x.fillStyle = '#f2f3ee'; let nm = o.name; while (x.measureText(nm).width > RW && nm.length > 2) nm = nm.slice(0, -1); x.fillText(nm === o.name ? nm : nm + '…', RX, y); y += 62;
+    x.font = '800 24px "Manrope", sans-serif'; const mw = Math.min(RW, x.measureText(o.mode).width + 36); x.fillStyle = 'rgba(210,247,106,.14)'; rr(x, RX, y - 32, mw, 46, 23); x.fill(); x.fillStyle = '#d2f76a'; let md = o.mode; while (x.measureText(md).width > RW - 36 && md.length > 2) md = md.slice(0, -1); x.fillText(md, RX + 18, y); y += 130;
+    let fs = 128; x.font = `900 ${fs}px "Russo One", sans-serif`; while (x.measureText(o.big).width > RW && fs > 50) { fs -= 6; x.font = `900 ${fs}px "Russo One", sans-serif`; }
+    x.fillStyle = '#d2f76a'; x.shadowColor = 'rgba(210,247,106,.45)'; x.shadowBlur = 30; x.fillText(o.big, RX, y); x.shadowBlur = 0; y += 56;
+    x.font = '900 30px "Russo One", sans-serif'; x.fillStyle = '#f7c954'; x.fillText(o.lbl, RX, y); y += 76;
+    x.font = '700 28px "Manrope", sans-serif'; x.fillStyle = '#e4e6ea'; [o.l1, o.l2].forEach(t => { let s = t; while (x.measureText(s).width > RW && s.length > 2) s = s.slice(0, -1); x.fillText(s, RX, y); y += 46; });
+    x.fillStyle = '#9aa0ad'; x.font = '700 24px "Manrope", sans-serif'; x.fillText('📅 ' + new Date().toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'}), RX, y + 10);
+    x.fillStyle = '#d2f76a'; rr(x, 80, 1170, W - 160, 96, 48); x.fill();
+    x.fillStyle = '#141820'; x.font = '900 40px "Russo One", sans-serif'; x.textAlign = 'center'; x.fillText('ПОБЕЙ, ЕСЛИ СМОЖЕШЬ 😎', W / 2, 1232);
+    x.fillStyle = '#7d8492'; x.font = '700 24px "Manrope", sans-serif'; x.fillText('and1280xx-ui.github.io/brick-club', W / 2, 1310); x.textAlign = 'left';
+    return c;
+  }
+  async function v7CardOpen() {
+    $('v7CardImg').removeAttribute('src'); $('v7CardDialog').showModal(); $('v7CardWait').hidden = false;
+    const c = await v7CardMake(); const url = c.toDataURL('image/png'); $('v7CardImg').src = url; $('v7CardWait').hidden = true; $('v7CardImg')._c = c;
+    $('v7CardShare').hidden = !(navigator.share && navigator.canShare);
+    tone(880, .06, .04); tone(1175, .08, .04, .07);
+  }
+  function v7CardDl() { const url = $('v7CardImg').src; if (!url) return; const a = document.createElement('a'); a.href = url; a.download = `brick-club-${dateKey()}.png`; document.body.appendChild(a); a.click(); a.remove(); toast('💾 Открытка сохранена в «Загрузки»'); }
+  function v7CardShare() {
+    const c = $('v7CardImg')._c; if (!c) return;
+    c.toBlob(b => { try { const f = new File([b], 'brick-club.png', {type:'image/png'}); if (navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f], title:'Brick Club', text:'Побей, если сможешь 😎 https://and1280xx-ui.github.io/brick-club/'}).catch(() => {}); else v7CardDl(); } catch (e) { v7CardDl(); } }, 'image/png');
+  }
+
+  /* ---------- 9. Копилка ---------- */
+  function bankSync() {
+    const B = X7().bank, now = Date.now();
+    if (!(B.bal > 0)) { B.bal = 0; B.t = now; B.days = 0; return 0; }
+    const n = Math.floor((now - (B.t || now)) / DAY_MS); if (n <= 0) return 0;
+    const k = Math.max(0, Math.min(n, 30 - (B.days || 0))); let got = 0;
+    for (let i = 0; i < k; i++) { const add = Math.max(1, Math.floor(B.bal * .03)); B.bal += add; got += add; }
+    B.days = (B.days || 0) + k; B.t += n * DAY_MS; B.earned = (B.earned || 0) + got; if (got) saveProfile(); return got;
+  }
+  function bankFuture(bal, days, n) { for (let i = 0; i < Math.min(n, 30 - days); i++) bal += Math.max(1, Math.floor(bal * .03)); return bal; }
+  function bankRender(msg) {
+    const B = X7().bank, d = B.days || 0;
+    $('v7BankBal').textContent = format(B.bal); $('v7BankWallet').textContent = format(profile.coins);
+    $('v7BankInfo').innerHTML = B.bal > 0 ? (d < 30 ? `Завтра будет <b>${format(bankFuture(B.bal, d, 1))}</b> · через неделю <b>${format(bankFuture(B.bal, d, 7))}</b> · растёт ещё ${30 - d} ${plural(30 - d, 'день', 'дня', 'дней')}` : 'Копилка выросла до максимума (30 дней). Забери монеты или положи ещё — рост начнётся заново.') : 'Пока пусто. Положи монеты — и каждый день они будут расти на 3%!';
+    $('v7BankEarned').textContent = B.earned ? `Всего копилка принесла: +${format(B.earned)} монет` : '';
+    $('v7BankMsg').innerHTML = msg || ''; $('v7BankTake').disabled = !(B.bal > 0);
+    if ($('qBankSub')) $('qBankSub').textContent = B.bal > 0 ? `${format(B.bal)} · +3% в день` : '+3% в день';
+  }
+  function bankPut(n) {
+    n = Math.floor(+n || 0); const B = X7().bank;
+    if (n < 10) { bankRender('<span class="bad">Минимум — 10 монет</span>'); return; }
+    if (n > profile.coins) { bankRender(`<span class="bad">Не хватает монет: у тебя ${format(profile.coins)}</span>`); return; }
+    if (B.bal + n > 20000) { bankRender('<span class="bad">В копилку помещается до 20 000 монет</span>'); return; }
+    bankSync(); if (!(B.bal > 0)) B.t = Date.now(); B.bal += n; B.days = 0; profile.coins -= n; saveProfile(); updateProfileUI();
+    tone(988, .06, .05); tone(1319, .09, .05, .06); speak('Монеты в копилке'); bankRender(`<span class="good">🐷 +${format(n)} в копилке! Завтра будет больше.</span>`);
+    const pig = document.querySelector('.v7-pig'); if (pig) restartClass(pig, 'jump');
+  }
+  function bankTake() {
+    const B = X7().bank; bankSync(); if (!(B.bal > 0)) return; const n = B.bal;
+    askConfirm('ЗАБРАТЬ ИЗ КОПИЛКИ?', `${format(n)} ${coinWord(n)} вернутся в кошелёк. Рост начнётся заново, когда положишь монеты снова.`, `ЗАБРАТЬ ${format(n)}`, () => {
+      B.bal = 0; B.days = 0; B.t = Date.now(); addCoins(n); fxWallet(); toast(`🐷 +${format(n)} монет из копилки`); tone(784, .06, .05); tone(1046, .1, .05, .07); bankRender(); setTimeout(() => { if (!$('v7BankDialog').open) $('v7BankDialog').showModal(); bankRender(`<span class="good">💰 +${format(n)} монет в кошельке</span>`); }, 50);
+    });
+  }
+
+  /* ---------- 10. «Вышла новая версия» и «Что нового» ---------- */
+  var V7_NEWS = [
+    ['🗺', 'Путешествие по Украине', '16 городов от Одессы до Львова: в каждом своё задание и до 3 звёзд. За всю карту — скин «Путешественник».'],
+    ['👹', 'Босс недели', 'Кощей, Змей Горыныч, Робот Тетрон и Баба Яга. Бей их линиями, уворачивайся от атак. За всех четырёх — скин.'],
+    ['👻', 'Гонка с призраком', 'В спринте рядом полупрозрачно играет твой лучший забег.'],
+    ['🎲', 'Безумные фигуры', 'Новый режим: крестики, буквы П, точки и молнии.'],
+    ['⚡', 'Блиц · 2 минуты', 'Новый режим: ровно 2 минуты на рекорд.'],
+    ['🐷', 'Копилка', 'Положи монеты — каждый день +3%.'],
+    ['📟', 'Шлейф старого LCD', 'В настройках: фигуры оставляют тающий след, как на тетриске из 90-х.'],
+    ['🎬', 'Повтор последней игры', 'Теперь можно смотреть не только рекорд, но и последнюю партию, с перемоткой.'],
+    ['🖼', 'Открытка с результатом', 'После игры — красивая картинка, чтобы отправить друзьям.'],
+    ['🔔', 'Уведомление о версии', 'Игра сама скажет, когда вышло обновление.'],
+    ['📲', 'Приложение на телефон', 'Своя иконка на экране и игра без интернета. За установку — подарок 100 монет!']
+  ];
+  function v7NewsOpen(from) {
+    const seen = from || X7().seenVer || '0';
+    const list = VERSIONS.filter(v => verCmp(v.v, seen) > 0 && verCmp(v.v, APP_VER) <= 0);
+    const show = list.length ? list : VERSIONS.slice(0, 1);
+    $('v7NewsDialogT').textContent = `🆕 ЧТО НОВОГО В ВЕРСИИ ${APP_VER}`;
+    $('v7NewsBody').innerHTML = (show.some(v => v.v === '5.0') || APP_VER === '5.0' ? `<div class="v7-news">${V7_NEWS.map(([i, t, d]) => `<div><span>${i}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>` : '') +
+      `<b class="v6-h">ИСТОРИЯ ВЕРСИЙ</b><div class="v7-vlist">${VERSIONS.slice(0, 8).map(v => `<div class="${show.includes(v) ? 'new' : ''}"><b>${v.v}</b><small>${esc(v.t)}</small></div>`).join('')}</div>`;
+    $('v7NewsDialog').showModal(); X7().seenVer = APP_VER; saveProfile();
+  }
+  function v7NewsAuto() {
+    const v = X7(); if (!v.seenVer) v.seenVer = (profile.stats && profile.stats.games > 0) ? '4.5' : APP_VER;
+    if (verCmp(APP_VER, v.seenVer) <= 0) return;
+    const from = v.seenVer; let tries = 0;
+    const t = setInterval(() => { tries++; if (tries > 60) { clearInterval(t); return; } if (document.querySelector('dialog[open]') || $('splash')) return; clearInterval(t); v7NewsOpen(from); }, 1000);
+  }
+  async function v7CheckUpd() {
+    if (!/^https?:$/.test(location.protocol) || profile.settings.updNote === false || !$('v7Upd').hidden) return;
+    try {
+      const r = await fetch(location.pathname + '?v7check=' + Date.now(), {cache:'no-store', headers:{Range:'bytes=0-1999'}});
+      const t = (await r.text()).slice(0, 4000), m = t.match(/brick-ver:([0-9.]+)\s*\|\s*([^\n]*?)\s*-->/);
+      if (m && verCmp(m[1], APP_VER) > 0) { $('v7UpdV').textContent = m[1]; $('v7UpdNote').textContent = m[2] || 'Нажми, чтобы обновить'; $('v7Upd').hidden = false; tone(784, .08, .04); tone(1046, .12, .04, .1); }
+    } catch (e) {}
+  }
+  function v7UpdGo() { if (state === 'play' || state === 'clear' || state === 'ready') pauseGame(); persistGame(); saveProfile(); $('v7UpdGo').textContent = 'ОБНОВЛЯЮ…'; setTimeout(() => location.reload(), 150); }
+
+  /* ---------- 11. Приложение на телефон ---------- */
+  var isApp = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+  function v7Pwa() {
+    if (location.protocol !== 'https:') return;
+    if (!document.querySelector('link[rel="manifest"]')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l); }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); v7Prompt = e; if ($('v7AppDialog').open) v7AppRender(); });
+    window.addEventListener('appinstalled', () => { v7Prompt = null; toast('📲 Игра установлена! Ищи иконку Brick Club'); if ($('v7AppDialog').open) v7AppRender(); });
+  }
+  function v7AppGift() {
+    if (!isApp() || X7().appGift) return; X7().appGift = 1; addCoins(100); saveProfile();
+    setTimeout(() => { toast('📲 Спасибо, что установил игру! +100 монет'); fxBanner('+100 МОНЕТ', 'gold'); }, 4500);
+  }
+  function v7AppRender() {
+    const web = location.protocol === 'https:', ua = navigator.userAgent, ios = /iPhone|iPad|iPod/i.test(ua), android = /Android/i.test(ua);
+    let h;
+    if (isApp()) h = '<div class="daily-card green"><span class="dc-ico">✅</span><div><b>ИГРА УЖЕ УСТАНОВЛЕНА</b><small>Ты играешь в приложении. Оно открывается с главного экрана, работает без интернета и обновляется само.</small></div></div>';
+    else if (!web) h = `<div class="daily-card"><span class="dc-ico">🌐</span><div><b>УСТАНОВИТЬ МОЖНО ТОЛЬКО С САЙТА</b><small>Открой игру по ссылке <span class="hl">and1280xx-ui.github.io/brick-club</span> и нажми эту кнопку там.</small></div></div>`;
+    else h = (v7Prompt ? '<button class="v7-install" id="v7Install">📲 УСТАНОВИТЬ BRICK CLUB</button>' : '') +
+      `<div class="v7-steps">${ios ? '<div><span>1</span>Открой сайт в <b>Safari</b></div><div><span>2</span>Нажми <b>«Поделиться»</b> ⬆️ внизу экрана</div><div><span>3</span>Выбери <b>«На экран „Домой“»</b> → <b>«Добавить»</b></div>'
+        : android ? '<div><span>1</span>Открой сайт в <b>Chrome</b></div><div><span>2</span>Нажми <b>⋮</b> в правом верхнем углу</div><div><span>3</span>Выбери <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b></div>'
+        : '<div><span>1</span>Открой сайт в <b>Chrome</b> или <b>Edge</b></div><div><span>2</span>Нажми значок <b>⊕ / 🖥</b> справа в адресной строке</div><div><span>3</span>Нажми <b>«Установить»</b> — игра появится на рабочем столе</div>'}</div>`;
+    $('v7AppBody').innerHTML = `<div class="v7-apphero"><div class="ah-ico">🧱</div><div><b>BRICK CLUB — КАК НАСТОЯЩЕЕ ПРИЛОЖЕНИЕ</b><small>Своя иконка на главном экране, игра на весь экран без строки браузера и <b>работает без интернета</b>. Монеты и сохранения остаются.</small></div></div>${h}
+      <p class="quest-foot">${X7().appGift ? '🎁 Подарок за установку уже получен.' : '🎁 Когда первый раз откроешь игру как приложение — получишь <b>+100 монет</b>.'}</p>`;
+    const b = $('v7Install'); if (b) b.addEventListener('click', async () => { if (!v7Prompt) return; v7Prompt.prompt(); try { await v7Prompt.userChoice; } catch (e) {} v7Prompt = null; v7AppRender(); });
+  }
+
+  /* ---------- выбор режима и подключение ---------- */
+  function v7ModeInfo() {
+    const B = X7().best;
+    if ($('modeBestCrazy')) $('modeBestCrazy').textContent = B.crazy ? `Рекорд: ${format(B.crazy)} очков` : 'Рекорда пока нет';
+    if ($('modeBestBlitz')) $('modeBestBlitz').textContent = B.blitz ? `Рекорд: ${format(B.blitz)} очков` : 'Рекорда пока нет';
+    if ($('modeBestTrip')) $('modeBestTrip').textContent = `Пройдено городов: ${TRIP.filter((_, i) => tripStars(i)).length} из ${TRIP.length} · ⭐ ${tripTotal()}`;
+    if ($('modeBestBoss')) { const b = BOSSES[bossIdx()]; $('modeBestBoss').textContent = `На этой неделе: ${b.ico} ${b.n}`; }
+  }
+  function v7Menu() {
+    if (!$('qTripSub')) return;
+    $('qTripSub').textContent = `${TRIP.filter((_, i) => tripStars(i)).length} из ${TRIP.length} городов`;
+    const b = BOSSES[bossIdx()], won = X7().boss.week === weekKey(); $('qBossIco').textContent = b.ico; $('qBossSub').textContent = won ? 'повержен ✓' : b.n; $('qBoss').classList.toggle('alert', !won);
+    bankSync(); const B = X7().bank; $('qBankSub').textContent = B.bal > 0 ? `${format(B.bal)} · +3% в день` : '+3% в день';
+    $('qAppSub').textContent = isApp() ? 'установлено ✓' : 'иконка на экран';
+    $('qNewsSub').textContent = 'версия ' + APP_VER;
+  }
+  function v7FillSettings() { const s = profile.settings; $('setGhostRace').checked = s.ghostRace !== false; $('setLcd').checked = !!s.lcdTrail; $('setUpd').checked = s.updNote !== false; }
+
+  function wireV7() {
+    X7(); bankSync();
+    const q = (id, fn) => $(id).addEventListener('click', fn);
+    q('qTrip', tripOpenDlg); q('qBoss', () => { bossRender(); $('v7BossDialog').showModal(); });
+    q('qBank', () => { bankSync(); bankRender(); $('v7BankDialog').showModal(); });
+    q('qApp', () => { v7AppRender(); $('v7AppDialog').showModal(); }); q('qNews', () => v7NewsOpen(VERSIONS[1] ? VERSIONS[1].v : '0'));
+    $('v7Map').addEventListener('click', e => { const n = e.target.closest('[data-trip]'); if (!n) return; v7Sel = +n.dataset.trip; tone(660, .04, .04); tripRender(); });
+    $('v7Map').addEventListener('dblclick', e => { const n = e.target.closest('[data-trip]'); if (n && tripOpen(+n.dataset.trip)) tripPlay(+n.dataset.trip); });
+    q('v7TripGo', () => tripPlay(v7Sel)); q('v7BossGo', bossPlay);
+    q('v7BankPut', () => bankPut($('v7BankIn').value));
+    $('v7BankIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); bankPut($('v7BankIn').value); } });
+    $('v7BankQuick').addEventListener('click', e => { const b = e.target.closest('[data-bank]'); if (!b) return; const v = b.dataset.bank === 'all' ? profile.coins : +b.dataset.bank; $('v7BankIn').value = v; bankPut(v); });
+    q('v7BankTake', bankTake);
+    q('v7CardLink', v7CardOpen); q('v7CardShare', v7CardShare); q('v7CardSave', v7CardDl);
+    q('v7RpLink', () => v7RpOpen('last'));
+    q('v7NextLink', () => { if (R7 && R7.trip < TRIP.length - 1) { v7TripId = R7.trip + 1; newGame('trip'); } });
+    q('v7MapLink', () => { setView('menu'); tripOpenDlg(); });
+    document.querySelectorAll('[data-rp]').forEach(b => b.addEventListener('click', () => v7RpOpen(b.dataset.rp)));
+    q('v7RpBack', () => v7RpStep(-10)); q('v7RpFwd', () => v7RpStep(10));
+    document.querySelector('#replayDialog .replay-bar .bar').addEventListener('click', v7RpSeek);
+    $('modeList').addEventListener('click', e => { const c = e.target.closest('.mode-card'); if (!c) return; if (c.dataset.mode === 'tripmap') { e.stopPropagation(); $('modeDialog').close(); tripOpenDlg(); } else if (c.dataset.mode === 'bossfight') { e.stopPropagation(); $('modeDialog').close(); bossRender(); $('v7BossDialog').showModal(); } }, true);
+    const S7 = (id, key, fn) => $(id).addEventListener('change', e => { profile.settings[key] = e.target.checked; saveProfile(); if (fn) fn(e.target.checked); });
+    S7('setGhostRace', 'ghostRace', v => toast(v ? '👻 Призрак в спринте включён' : 'Призрак выключен'));
+    S7('setLcd', 'lcdTrail', v => { lcdF = null; toast(v ? '📟 Шлейф старого LCD включён — смотри на экран консоли' : 'Шлейф выключен'); });
+    S7('setUpd', 'updNote');
+    q('v7UpdGo', v7UpdGo); q('v7UpdX', () => { $('v7Upd').hidden = true; });
+    ['v7TripDialog', 'v7BossDialog', 'v7BankDialog', 'v7AppDialog'].forEach(id => $(id).addEventListener('close', v7Menu));
+    v7Pwa(); v7AppGift(); v7Menu(); v7NewsAuto();
+    setInterval(v7Menu, 60000);
+    setTimeout(v7CheckUpd, 8000); setInterval(v7CheckUpd, 15 * 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) v7CheckUpd(); });
+  }
+
   /* ---------- старт ---------- */
   duel.p = [new DuelPlayer(0), new DuelPlayer(1)]; duel.state = 'idle';
-  applySkinStyles(); ensureDaily(); updateProfileUI(); renderShop(); hud(); idleScreen(); updateBadges(); checkAch(); wireNewFeatures(); initFx(); wireWheelOdds(); wireMenuMusic(); wireV6(); wireV61(); wireV62();
+  applySkinStyles(); ensureDaily(); updateProfileUI(); renderShop(); hud(); idleScreen(); updateBadges(); checkAch(); wireNewFeatures(); initFx(); wireWheelOdds(); wireMenuMusic(); wireV6(); wireV61(); wireV62(); wireV7();
   requestAnimationFrame(t => { last = t; loop(t); });
   if (bonusAvailable()) setTimeout(() => { if (!document.querySelector('dialog[open]')) openBonus(); }, (window.__splashMs || 0) + 700);
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a662c877dac065d3',t:'MTc5NjYzODY3Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a662c877dac065d3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a66457817b24dcc8',t:'MTc5NjY1NTAxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a66457817b24dcc8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
