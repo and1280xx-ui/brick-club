@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- brick-ver:5.1 | Друзья по ссылке, битва дня, сезонный пропуск, комментатор, графики прогресса, игры «Яйца» и «Космос», новогодний режим и наряды для питомца! -->
+<!-- brick-ver:5.2 | Лягушка и пинг-понг, битва с 9 ботами, лиги недели, конструктор уровней, ретро-викторина, дни рождения, своё фото и музыка, украинский и английский языки, цветные линии! -->
 <!-- Embedded Russo One and Manrope fonts.
 Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 Copyright (c) 2011-2012, Jovanny Lemonad (jovanny.ru), with Reserved Font Name "Russo"
@@ -1215,6 +1215,142 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
   .v8-recent>div{grid-template-columns:72px minmax(0,1fr) auto}
   .v8-eye-box{height:96px}
 }
+#v7BankQuick .v6-btn.on{background:rgba(210,247,106,.16);border-color:var(--lime);color:var(--lime)}
+#v7BankPut.v7-nudge{animation:v7nudge .6s ease}
+@keyframes v7nudge{0%,100%{transform:none}30%{transform:scale(1.08)}60%{transform:scale(.97)}}
+
+/* ===== V9 (5.2) ===== */
+.ava-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pc-ava .ava-img,.slot-name .ava .ava-img,.lb .ava-img{width:1.6em;height:1.6em;display:inline-block;vertical-align:middle}
+.nick-preview .pc-ava{overflow:hidden}
+.v9-photo{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.v9-photo .slot-btn{flex:1 1 auto}
+.v9-bdrow{display:flex;gap:8px}
+.v9-bdrow select{flex:1}
+.v9-bdchip{display:inline-flex;align-items:center;margin-left:8px;padding:2px 8px;border-radius:99px;font-size:.55em;font-weight:700;letter-spacing:.02em;background:rgba(255,107,154,.14);color:#ff8fb3;vertical-align:middle;white-space:nowrap}
+.v9-bdchip.today{background:linear-gradient(90deg,#ff6b9a,#ffd43b);color:#2b1020;animation:v9pulse 1.2s ease-in-out infinite}
+@keyframes v9pulse{50%{transform:scale(1.08)}}
+.v9-lang{width:auto!important;min-width:40px;padding:0 9px!important;font-weight:800;font-size:12px;letter-spacing:.05em}
+.v9-langs{display:grid;gap:10px;margin:8px 0}
+.v9-langs button{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:inherit;font:inherit;font-size:17px;font-weight:700;cursor:pointer;text-align:left;transition:transform .15s,border-color .15s,background .15s}
+.v9-langs button span{font-size:28px}
+.v9-langs button small{display:block;font-size:12px;font-weight:500;opacity:.65}
+.v9-langs button:hover{transform:translateX(3px);border-color:var(--lime)}
+.v9-langs button.on{border-color:var(--lime);background:rgba(210,247,106,.1)}
+.v9-langs button.on::after{content:'✓';margin-left:auto;color:var(--lime);font-size:20px}
+/* битва с ботами */
+.v9-bots{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:12px}
+.v9-bots>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 5px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:opacity .3s,transform .3s}
+.v9-bots span{font-size:18px;line-height:1}
+.v9-bots i{display:block;position:relative;width:10px;height:34px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.v9-bots i b{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#51cf66,#fcc419 60%,#ff6b6b);transition:height .4s}
+.v9-bots small{font-size:9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.7}
+.v9-bots .hot{border-color:rgba(255,107,107,.6);animation:v9shake .5s ease-in-out infinite}
+.v9-bots .ko{opacity:.35;transform:scale(.92);filter:grayscale(1)}
+@keyframes v9shake{25%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
+.v7-panel[data-kind=royale]{border-color:rgba(116,192,252,.5);background:linear-gradient(100deg,rgba(116,192,252,.16),rgba(255,255,255,.02) 70%)}
+.v7-panel[data-kind=royale] .v7p-bar i{background:linear-gradient(90deg,#74c0fc,#d2f76a)}
+.v7-panel[data-kind=color]{border-color:rgba(204,93,232,.5);background:linear-gradient(100deg,rgba(255,107,107,.12),rgba(252,196,25,.1) 30%,rgba(81,207,102,.1) 55%,rgba(116,192,252,.12) 80%)}
+.v7-panel[data-kind=color] .v7p-bar i{background:linear-gradient(90deg,#ff6b6b,#fcc419,#51cf66,#4dabf7,#cc5de8)}
+.v7-panel.charge{animation:v9shake .35s ease-in-out infinite}
+/* лиги */
+.v9-lghero{display:flex;align-items:center;gap:16px;padding:16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(110deg,rgba(205,127,50,.22),rgba(255,255,255,.02) 75%);margin-bottom:12px}
+.v9-lghero[data-t="1"]{background:linear-gradient(110deg,rgba(192,200,214,.24),rgba(255,255,255,.02) 75%)}
+.v9-lghero[data-t="2"]{background:linear-gradient(110deg,rgba(247,201,84,.26),rgba(255,255,255,.02) 75%)}
+.v9-lghero[data-t="3"]{background:linear-gradient(110deg,rgba(77,171,247,.26),rgba(255,255,255,.02) 75%)}
+.v9-lghero[data-t="4"]{background:linear-gradient(110deg,rgba(250,82,82,.26),rgba(255,255,255,.02) 75%)}
+.v9-lghero[data-t="5"]{background:linear-gradient(110deg,rgba(150,242,255,.3),rgba(204,93,232,.15) 50%,rgba(255,255,255,.02) 85%)}
+.v9-lghero .lg-ico{font-size:54px;animation:v7bob 2s ease-in-out infinite}
+.v9-lghero small{display:block;font-size:11px;letter-spacing:.12em;opacity:.65}
+.v9-lghero>div>b{display:block;font-family:"Russo One",sans-serif;font-size:26px;letter-spacing:.04em}
+.v9-lghero em{display:block;font-style:normal;margin-top:2px}
+.v9-lghero span{display:block;font-size:12px;opacity:.7;margin-top:4px}
+.v9-lgsteps{display:flex;gap:4px;justify-content:space-between;margin:0 0 12px}
+.v9-lgsteps span{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px;padding:6px 2px;border-radius:10px;opacity:.4;filter:grayscale(.8)}
+.v9-lgsteps span small{font-size:9px;letter-spacing:.03em}
+.v9-lgsteps span.done{opacity:.75;filter:none}
+.v9-lgsteps span.on{opacity:1;filter:none;background:rgba(210,247,106,.12);outline:1px solid var(--lime)}
+.v9-lgtab>div{grid-template-columns:30px 34px 1fr auto!important}
+.v9-lgtab>div.up{box-shadow:inset 3px 0 0 #51cf66}
+.v9-lgtab>div.down{box-shadow:inset 3px 0 0 #ff6b6b}
+.v9-lgtab>div.me{background:rgba(210,247,106,.12);border-color:var(--lime)}
+.v9-lgtab b i{font-style:normal;font-size:10px;padding:1px 6px;border-radius:99px;background:var(--lime);color:#111;margin-left:4px;vertical-align:middle}
+.v9-lgtab em{font-style:normal;opacity:.6;text-align:center}
+.v9-lgtab .ava{width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;border-radius:50%}
+.v9-lglast{margin-bottom:12px}
+.v9-lglast .v6-btn{margin-left:auto}
+/* конструктор */
+.v9-ed{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.v9-edcan{padding:8px;border-radius:12px;background:#0b0e14;border:1px solid var(--line)}
+.v9-edcan canvas{display:block;width:200px;height:400px;touch-action:none;cursor:crosshair;image-rendering:pixelated}
+.v9-edside{display:flex;flex-direction:column;gap:6px;min-width:0}
+.v9-pal{display:flex;flex-wrap:wrap;gap:6px}
+.v9-pal button{width:34px;height:34px;border-radius:9px;border:2px solid transparent;background:var(--c);cursor:pointer;box-shadow:inset 0 3px 0 rgba(255,255,255,.3);transition:transform .12s}
+.v9-pal button.er{background:rgba(255,255,255,.08);font-size:17px;box-shadow:none}
+.v9-pal button.on{border-color:#fff;transform:scale(1.12)}
+.v9-edrow{display:flex;gap:10px;flex-wrap:wrap}
+.v9-edrow label{display:flex;flex-direction:column;gap:4px;font-size:12px;opacity:.85;flex:1}
+.v9-lvlist{display:grid;gap:10px;margin-top:10px}
+.v9-lvcard{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.v9-lvmini{display:grid;grid-template-columns:repeat(10,5px);grid-auto-rows:5px;gap:1px;padding:3px;border-radius:5px;background:#0b0e14;flex:none}
+.v9-lvmini i{display:block;background:rgba(255,255,255,.05)}
+.v9-lvcard .lv-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.v9-lvcard .lv-txt small{opacity:.7}
+.v9-lvcard .lv-txt em{font-style:normal;color:var(--yellow);font-size:13px}
+.v9-lvcard .lv-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.v9-lvcard .lv-btns .v6-btn{min-width:40px;padding:8px 10px}
+/* викторина */
+.v9-qzhero{display:flex;gap:16px;align-items:center;padding:16px;border-radius:16px;background:linear-gradient(110deg,rgba(170,147,251,.2),rgba(255,255,255,.02) 75%);border:1px solid var(--line)}
+.v9-qzhero .qz-ico{font-size:52px;animation:v7bob 2s ease-in-out infinite}
+.v9-qzhero b{display:block;font-family:"Russo One",sans-serif;font-size:22px}
+.v9-qzhero small{opacity:.75}
+.v9-qzstats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.v9-qzstats span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.05);font-size:13px}
+.v9-qzhead{display:flex;justify-content:space-between;font-size:13px;opacity:.8}
+.v9-qzbar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 12px}
+.v9-qzbar i{display:block;height:100%;background:linear-gradient(90deg,#51cf66,#fcc419,#ff6b6b);transform-origin:left;animation:v9time 15s linear forwards}
+.v9-qzbar.stop i{animation-play-state:paused}
+@keyframes v9time{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.v9-qzq{font-size:21px;line-height:1.3;margin:0 0 14px;animation:v9in .35s ease}
+@keyframes v9in{from{opacity:0;transform:translateY(8px)}}
+.v9-qzans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v9-qzans button{padding:14px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .12s,background .2s,border-color .2s;animation:v9in .35s ease backwards}
+.v9-qzans button:nth-child(2){animation-delay:.05s}.v9-qzans button:nth-child(3){animation-delay:.1s}.v9-qzans button:nth-child(4){animation-delay:.15s}
+.v9-qzans button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--lime)}
+.v9-qzans button.ok{background:rgba(81,207,102,.25);border-color:#51cf66;animation:v9pop .4s ease}
+.v9-qzans button.bad{background:rgba(255,107,107,.22);border-color:#ff6b6b;animation:v9shake .3s ease 2}
+.v9-qzans button:disabled{cursor:default}
+@keyframes v9pop{50%{transform:scale(1.06)}}
+.v9-qzend{text-align:center;padding:10px 0}
+.v9-qzend .qz-big{font-size:64px;animation:v9pop .6s ease}
+.v9-qzend b{display:block;font-family:"Russo One",sans-serif;font-size:34px}
+.v9-qzend .gold{color:var(--yellow);font-weight:800;font-size:18px}
+/* день рождения */
+.v9-bdhero{text-align:center;font-size:72px;animation:v9pop 1s ease infinite}
+#v9BdText{text-align:center;font-size:17px;line-height:1.5}
+.v9-cake{position:absolute;right:-14px;top:-30px;z-index:5;pointer-events:none;display:none;font-size:46px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:v7bob 2s ease-in-out infinite}
+.v9-cake i{position:absolute;top:2px;width:4px;height:9px;border-radius:2px;background:#ffd43b;box-shadow:0 0 8px 2px rgba(255,212,59,.8);animation:v9flame .5s ease-in-out infinite alternate}
+.v9-cake i:nth-of-type(1){left:14px}.v9-cake i:nth-of-type(2){left:22px;animation-delay:.15s}.v9-cake i:nth-of-type(3){left:30px;animation-delay:.3s}
+@keyframes v9flame{to{transform:scaleY(.6) translateY(2px);opacity:.75}}
+body.v9-mybday .v9-cake{display:block}
+/* своя музыка */
+.v9-music{display:grid;gap:6px;margin-top:8px}
+.v9-music>div{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.04)}
+.v9-music>div.on{outline:1px solid var(--lime)}
+.v9-music span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.v9-music span small{display:block;opacity:.6;font-size:11px}
+.v9-music .v6-btn{padding:6px 10px;min-width:36px}
+@media (max-width:640px){
+  .v9-ed{grid-template-columns:1fr}
+  .v9-edcan{justify-self:center}
+  .v9-edcan canvas{width:170px;height:340px}
+  .v9-qzans{grid-template-columns:1fr}
+  .v9-qzq{font-size:18px}
+  .v9-lghero .lg-ico{font-size:42px}
+  .v9-lghero>div>b{font-size:21px}
+  .v9-lgsteps span small{display:none}
+  .v9-cake{right:-4px;top:-24px;font-size:36px}
+}
 
 </style>
 </head>
@@ -1238,6 +1374,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
         <button class="adm-badge" id="admBadge" hidden aria-label="Админ-панель"></button>
         <button class="icon-button help-icon help-toggle" id="helpButton" aria-label="Как играть" title="Как играть">?</button>
         <button class="icon-button gift-button" id="giftButton" aria-label="Ежедневный бонус" title="Ежедневный бонус">🎁<span class="dot" id="giftDot" hidden></span></button>
+        <button class="icon-button v9-lang" id="v9LangBtn" aria-label="Язык" title="Язык / Мова / Language" translate="no">RU</button>
         <button class="icon-button" id="settingsButton" aria-label="Настройки" title="Настройки">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
         </button>
@@ -1307,6 +1444,10 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
                 <button class="quick-btn" id="qFriends"><span class="qb-ico">👥</span><b>ДРУЗЬЯ</b><small id="qFriendsSub">добавь по ссылке</small></button>
                 <button class="quick-btn" id="qPass"><span class="inline-badge" id="qPassBadge" hidden>1</span><span class="qb-ico">🎟️</span><b>СЕЗОН</b><small id="qPassSub">пропуск</small></button>
                 <button class="quick-btn" id="qStats"><span class="qb-ico">📊</span><b>ПРОГРЕСС</b><small id="qStatsSub">графики и рост</small></button>
+                <button class="quick-btn" id="qRoyale"><span class="qb-ico">🤖</span><b>БИТВА С БОТАМИ</b><small id="qRoyaleSub">10 игроков</small></button>
+                <button class="quick-btn" id="qLeague"><span class="inline-badge" id="qLeagueBadge" hidden>!</span><span class="qb-ico" id="qLeagueIco">🥉</span><b>ЛИГА НЕДЕЛИ</b><small id="qLeagueSub">Бронза</small></button>
+                <button class="quick-btn" id="qQuiz"><span class="qb-ico">🧠</span><b>ВИКТОРИНА</b><small id="qQuizSub">про 80-е и 90-е</small></button>
+                <button class="quick-btn" id="qEditor"><span class="qb-ico">✏️</span><b>КОНСТРУКТОР</b><small id="qEditorSub">свои уровни</small></button>
               </div>
               <div class="profile-row">
                 <div class="profile-item">
@@ -1334,7 +1475,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
               <h1 class="game-title" id="gameTitle">ПОЕХАЛИ<span>!</span></h1>
               <p class="lead" id="gameDescription">Собирай линии и побей свой рекорд.</p>
               <div class="tut-tip" id="tutTip" hidden></div>
-              <div class="v7-panel" id="v7Panel" hidden><div class="v7p-ico" id="v7pIco"></div><div class="v7p-main"><div class="v7p-top"><b id="v7pTitle"></b><span id="v7pRight"></span></div><div class="v7p-bar"><i id="v7pBar"></i></div><small id="v7pSub"></small></div></div>
+              <div class="v9-bots" id="v9Bots" hidden></div><div class="v7-panel" id="v7Panel" hidden><div class="v7p-ico" id="v7pIco"></div><div class="v7p-main"><div class="v7p-top"><b id="v7pTitle"></b><span id="v7pRight"></span></div><div class="v7p-bar"><i id="v7pBar"></i></div><small id="v7pSub"></small></div></div>
               <div class="game-metrics">
                 <div class="metric"><div class="metric-label" id="m1Label">ОЧКИ</div><div class="metric-value" id="runScore">0</div></div>
                 <div class="metric"><div class="metric-label">ЛИНИИ</div><div class="metric-value" id="runLines">0</div></div>
@@ -1516,8 +1657,26 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     <p>Ник видно в рекордах семьи, в сохранениях и в меню. Можно менять сколько угодно раз — бесплатно.</p>
     <div class="nick-preview"><span class="pc-ava" id="nickPrevAva">🙂</span><b id="nickPrevName">Папа</b></div>
     <label class="field-label" for="nickName">НИК</label><input class="text-input" id="nickName" maxlength="18" autocomplete="off" placeholder="Например: Папа">
-    <label class="field-label">АВАТАРКА</label><div class="ava-grid" id="avaGrid"></div>
+    <label class="field-label">АВАТАРКА</label><div class="v9-photo"><button type="button" class="slot-btn" id="v9PhotoBtn">📷 СВОЁ ФОТО</button><button type="button" class="slot-btn" id="v9PhotoDel" hidden>✖ УБРАТЬ ФОТО</button><input type="file" id="v9PhotoIn" accept="image/*" hidden></div><div class="ava-grid" id="avaGrid"></div>
+    <p class="set-hint">Фото хранится только на этом устройстве и никуда не отправляется.</p>
+    <label class="field-label">🎂 ДЕНЬ РОЖДЕНИЯ</label><div class="v9-bdrow"><select class="set-select" id="v9BdD" aria-label="День"></select><select class="set-select" id="v9BdM" aria-label="Месяц"></select></div>
+    <p class="set-hint">В этот день будет праздник, торт на консоли и подарок. Можно не указывать.</p>
     <div class="dialog-actions"><button class="cancel" data-close>ОТМЕНА</button><button id="nickSave">СОХРАНИТЬ</button></div></div></dialog>
+  <dialog id="v9LangDialog" aria-labelledby="v9LangT"><div class="dialog-content"><div class="dialog-top"><h2 id="v9LangT" translate="no">🌐 ЯЗЫК · МОВА · LANGUAGE</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+    <div class="v9-langs" translate="no"><button data-lang="ru"><span>🇷🇺</span><div>Русский<small>язык игры по умолчанию</small></div></button><button data-lang="uk"><span>🇺🇦</span><div>Українська<small>переклад інтерфейсу</small></div></button><button data-lang="en"><span>🇬🇧</span><div>English<small>interface translation</small></div></button></div>
+    <p class="set-hint">Перевод может быть неполным — часть редких надписей останется на русском.</p></div></dialog>
+  <dialog id="v9LgDialog" class="wide" aria-labelledby="v9LgT"><div class="dialog-content"><div class="dialog-top"><h2 id="v9LgT">🏅 ЛИГА НЕДЕЛИ</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+    <div id="v9LgBox"></div>
+    <div class="dialog-actions"><button data-close>ГОТОВО</button></div></div></dialog>
+  <dialog id="v9EdDialog" class="wide" aria-labelledby="v9EdT"><div class="dialog-content"><div class="dialog-top"><h2 id="v9EdT">✏️ КОНСТРУКТОР УРОВНЕЙ</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+    <div class="v8-tabs" id="v9EdTabs"><button data-ed="new">✏️ СОЗДАТЬ</button><button data-ed="mine">📁 МОИ УРОВНИ</button><button data-ed="fr">👥 ОТ ДРУЗЕЙ</button></div>
+    <div id="v9EdBody"></div>
+    <div class="dialog-actions"><button data-close>ГОТОВО</button></div></div></dialog>
+  <dialog id="v9QuizDialog" class="wide" aria-labelledby="v9QuizT"><div class="dialog-content"><div class="dialog-top"><h2 id="v9QuizT">🧠 РЕТРО-ВИКТОРИНА</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+    <div id="v9QuizBox"></div></div></dialog>
+  <dialog id="v9BdDialog" aria-labelledby="v9BdT"><div class="dialog-content"><div class="dialog-top"><h2 id="v9BdT">🎂 С ДНЁМ РОЖДЕНИЯ!</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
+    <div class="v9-bdhero">🎂</div><p id="v9BdText"></p>
+    <div class="dialog-actions"><button data-close>🎉 СПАСИБО!</button></div></div></dialog>
   <datalist id="nickList"></datalist>
   <dialog id="confirmDialog" aria-labelledby="confirmTitle"><div class="dialog-content"><div class="dialog-top"><h2 id="confirmTitle">ТОЧНО?</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
     <p id="confirmText"></p>
@@ -1537,6 +1696,8 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
       <button class="mode-card" data-mode="garbage"><span class="mode-ico">🗑️</span><span><b>МУСОР СНИЗУ</b><small>Каждые 10 секунд снизу поднимается новый ряд.</small><em id="modeBestGarbage"></em></span></button>
       <button class="mode-card" data-mode="crazy"><span class="mode-ico">🎲</span><span><b>БЕЗУМНЫЕ ФИГУРЫ</b><small>Кроме обычных падают странные: крестик, буква П, точка, молния…</small><em id="modeBestCrazy"></em></span></button>
       <button class="mode-card" data-mode="blitz"><span class="mode-ico">⚡</span><span><b>БЛИЦ · 2 МИНУТЫ</b><small>Ровно 2 минуты — набери как можно больше очков.</small><em id="modeBestBlitz"></em></span></button>
+      <button class="mode-card" data-mode="royale"><span class="mode-ico">🤖</span><span><b>БИТВА С БОТАМИ</b><small>Ты и 9 ботов играете одновременно. Твои линии отправляют им мусор, их — тебе. Последний выживший побеждает.</small><em id="modeBestRoyale"></em></span></button>
+      <button class="mode-card" data-mode="color"><span class="mode-ico">🌈</span><span><b>ЦВЕТНЫЕ ЛИНИИ</b><small>Фигуры падают сериями одного цвета. Собери линию из кубиков одного цвета — очки ×5!</small><em id="modeBestColor"></em></span></button>
       <button class="mode-card" data-mode="tripmap"><span class="mode-ico">🗺️</span><span><b>ПУТЕШЕСТВИЕ ПО УКРАИНЕ</b><small>16 городов от Одессы до Львова, в каждом своё задание.</small><em id="modeBestTrip"></em></span></button>
       <button class="mode-card" data-mode="bossfight"><span class="mode-ico">👹</span><span><b>БОСС НЕДЕЛИ</b><small>Бей босса линиями и уворачивайся от его атак.</small><em id="modeBestBoss"></em></span></button>
       <button class="mode-card" data-mode="gifts"><span class="mode-ico">🎁</span><span><b>НОВОГОДНИЕ ПОДАРКИ</b><small>Некоторые кубики — подарки. Собери с ними линию: +10 монет. За 50 подарков — скин «Снеговик».</small><em id="modeBestGifts"></em></span></button>
@@ -1573,6 +1734,12 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     <div class="set-row toggle"><label for="setWarm">🌙 Тёплый ночной фильтр <small>убирает синий свет вечером</small></label><input type="checkbox" id="setWarm" class="switch"></div>
     <div class="set-row toggle"><label for="setGarland">🎄 Гирлянда на консоли <small>с 1 декабря по 14 января</small></label><input type="checkbox" id="setGarland" class="switch"></div>
     <div class="set-row"><label>🎮 Геймпад <small id="padInfo">Подключи Xbox / PlayStation / USB-геймпад</small></label></div>
+    <div class="set-row"><label for="setLang">🌐 Язык / Мова / Language <small>перевод интерфейса</small></label><select class="set-select" id="setLang" translate="no"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option></select></div>
+    <div class="set-block"><b>🎧 СВОЯ МУЗЫКА</b><p class="set-hint" id="v9MusicInfo">загрузи mp3 с телефона или компьютера</p>
+      <div class="set-row toggle"><label for="setMyMusic">🎧 Играть свою музыку в игре <small>вместо мелодии приставки</small></label><input type="checkbox" id="setMyMusic" class="switch"></div>
+      <div class="set-btns"><button class="slot-btn" id="v9MusicAdd">📂 ЗАГРУЗИТЬ ПЕСНЮ</button><input type="file" id="v9MusicIn" accept="audio/*,.mp3,.m4a,.ogg,.wav" multiple hidden></div>
+      <div class="v9-music" id="v9MusicList" translate="no"></div>
+      <p class="set-hint">Песни хранятся только в этом браузере. Громкость — ползунок «Громкость музыки».</p></div>
     <div class="set-block"><b>ПЕРЕНОС ПРОГРЕССА</b><p class="set-hint">Скопируй код или файл на одном устройстве и вставь на другом — монеты, скины и рекорды переедут.</p>
       <div class="set-btns"><button class="slot-btn" id="expCode">📋 СКОПИРОВАТЬ КОД</button><button class="slot-btn" id="expFile">⬇ СКАЧАТЬ ФАЙЛ</button><button class="slot-btn" id="impCode">⬆ ВСТАВИТЬ КОД</button><button class="slot-btn" id="impFile">📂 ФАЙЛ С УСТРОЙСТВА</button></div>
       <textarea class="code-area" id="transferArea" rows="3" placeholder="Здесь появится код. Вставь чужой код и нажми «ВСТАВИТЬ КОД»."></textarea>
@@ -1660,7 +1827,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     <dialog id="v7BankDialog" class="wide" aria-labelledby="v7BankDialogT"><div class="dialog-content"><div class="dialog-top"><h2 id="v7BankDialogT">🐷 КОПИЛКА</h2><button class="dialog-close" data-close aria-label="Закрыть">×</button></div>
       <div class="v7-bank"><div class="v7-pig">🐷</div><div><small>В КОПИЛКЕ</small><b id="v7BankBal">0</b><span id="v7BankInfo"></span></div></div>
       <div class="v7-row"><input type="number" id="v7BankIn" min="10" step="10" value="100" aria-label="Сколько монет"><button class="v6-btn pri" id="v7BankPut">🐷 ПОЛОЖИТЬ</button><button class="v6-btn" id="v7BankTake">💰 ЗАБРАТЬ ВСЁ</button></div>
-      <div class="v7-row" id="v7BankQuick"><button class="v6-btn" data-bank="50">+50</button><button class="v6-btn" data-bank="100">+100</button><button class="v6-btn" data-bank="500">+500</button><button class="v6-btn" data-bank="1000">+1 000</button><button class="v6-btn" data-bank="all">ВСЕ МОНЕТЫ</button></div>
+      <div class="v7-row" id="v7BankQuick"><button class="v6-btn" data-bank="50">50</button><button class="v6-btn" data-bank="100">100</button><button class="v6-btn" data-bank="500">500</button><button class="v6-btn" data-bank="1000">1 000</button><button class="v6-btn" data-bank="all">ВСЕ МОНЕТЫ</button></div>
       <div class="v7-msg" id="v7BankMsg"></div>
       <p class="set-hint">В кошельке: <b id="v7BankWallet">0</b> монет. Каждый день копилка растёт на <b>3%</b>, до 30 дней подряд. Забрать можно в любой момент. Если положишь ещё, 30 дней начнутся заново.</p>
       <p class="v7-earned" id="v7BankEarned"></p>
@@ -1927,7 +2094,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     if (data.replay && Array.isArray(data.replay.frames) && data.replay.frames.length) p.replay = {date:+data.replay.date || Date.now(), score:Math.max(0, +data.replay.score || 0), lines:Math.max(0, +data.replay.lines || 0), mode:'marathon', frames:data.replay.frames.slice(-200).filter(f => f && typeof f.g0 === 'string' && typeof f.g1 === 'string')};
     p.chests = Math.max(0, Math.floor(+data.chests || 0));
     if (data.x6 && typeof data.x6 === 'object') p.x6 = data.x6;
-    if (data.settings) ['theme', 'crt', 'splash', 'snow', 'vib', 'rest', 'ghostRace', 'lcdTrail', 'updNote', 'comm', 'eyeMin', 'contrast', 'warm', 'garland'].forEach(k => { if (k in data.settings) p.settings[k] = data.settings[k]; });
+    if (data.settings) ['theme', 'crt', 'splash', 'snow', 'vib', 'rest', 'ghostRace', 'lcdTrail', 'updNote', 'comm', 'eyeMin', 'contrast', 'warm', 'garland', 'lang'].forEach(k => { if (k in data.settings) p.settings[k] = data.settings[k]; });
     return p;
   }
   /* скины 5.0–5.1 (до загрузки профиля) */
@@ -1944,6 +2111,11 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
      p:{case:'#9aa3b5', deep:'#4a5163', light:'#d7dde8', lcd:'#e9eef5', ink:'#232a3a', label:'#ffffff', text:'#f3f5f9', a:'#5b6b8c', b:'#c3ccdc', c:'#ff5d73'}, colors:{I:'#3b4a6b', J:'#232a3a', L:'#5b6b8c', O:'#7a869e', S:'#46607f', T:'#ff5d73', Z:'#2f3a52'}},
     {id:'pass_gold', name:'Золотой пропуск', rarity:'legend', price:0, eventOnly:true, v7lock:'🎟 30 УРОВЕНЬ СЕЗОНА', v7note:'Главная награда сезона', ico:'🥇', desc:'Тёмно-фиолетовый корпус с золотом. Только для тех, кто прошёл весь сезон до 30 уровня.',
      p:{case:'#2c2244', deep:'#140f22', light:'#56427f', lcd:'#fff0c2', ink:'#5a3b00', label:'#f7c954', text:'#ffd978', a:'#f7c954', b:'#aa93fb', c:'#ff7ab6'}, colors:{I:'#b8860b', J:'#7a5200', L:'#d4a017', O:'#e8b923', S:'#8a6d1f', T:'#c2410c', Z:'#6b3fa0'}}
+  );
+  /* скин 5.2 (до загрузки профиля) */
+  SKINS.push(
+    {id:'cake', name:'Праздничный торт', rarity:'legend', price:0, eventOnly:true, v7lock:'🎂 В ТВОЙ ДЕНЬ РОЖДЕНИЯ', v7note:'Подарок на день рождения игрока', ico:'🎂', desc:'Розовая глазурь, кремовый экран и свечки. Дарится в день рождения — укажи его в нике сохранения.',
+     p:{case:'#ffb3c7', deep:'#d9708f', light:'#ffd9e4', lcd:'#fff4e0', ink:'#7a2e4a', label:'#ffffff', text:'#7a2e4a', a:'#ff6b9a', b:'#ffd43b', c:'#7ad7f0'}, colors:{I:'#3bb8d9', J:'#7a2e4a', L:'#ff922b', O:'#e8b400', S:'#40c057', T:'#ff4f8b', Z:'#d6336c'}}
   );
   let profile = loadProfile();
   var noSave = false;
@@ -2055,6 +2227,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
   }
   let noteIdx = 0, nextNoteTime = 0, musicWasPlaying = false, curTrackId = null, previewTrack = null, previewUntil = 0;
   setInterval(() => {
+    if (v9MusicTick(musicOn && soundOn && !document.hidden && view === 'game' && (arc ? arc.st === 'play' : (state === 'play' || state === 'clear')))) { musicWasPlaying = false; npState(false); return; }
     const a = actx; if (!a || a.state !== 'running') { musicWasPlaying = false; npState(null); return; }
     const previewing = previewTrack && a.currentTime < previewUntil;
     if (previewTrack && !previewing) { previewTrack = null; musicWasPlaying = false; document.querySelectorAll('.item-card.playing').forEach(c => c.classList.remove('playing')); }
@@ -2105,7 +2278,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
   let rec = null;
   let state = 'idle', pausedFrom = 'play', view = 'menu', acc = 0, last = 0, clearRows = [], animT = 0, overShown = false, newRecord = false, sprintDone = false, readyN = 0;
   const collide = (m, x, y) => collideOn(grid, m, x, y);
-  function rnd() { if (!bag.length) bagsMade++; if (!bag.length) bag = bagMode === 'crazy' ? v7CrazyBag() : bagMode === 'puzzle' ? makePuzzleBag() : bagMode === 'daily' ? makeDailyBag(dailyRnd) : makeBag(); const pk = bag.pop(); return admCheat('palki') ? 'I' : pk; }
+  function rnd() { if (!bag.length) bagsMade++; if (!bag.length) bag = bagMode === 'crazy' ? v7CrazyBag() : bagMode === 'color' ? v9ColorBag() : bagMode === 'puzzle' ? makePuzzleBag() : bagMode === 'daily' ? makeDailyBag(dailyRnd) : makeBag(); const pk = bag.pop(); return admCheat('palki') ? 'I' : pk; }
   const interval = () => { const base = mode === 'zen' ? 700 : mode === 'tutor' ? 1000 : Math.max(70, 800 * Math.pow(.84, level - 1)); return (slowMs > 0 ? base * 2 : base) * (admCheat('slow') ? 2 : 1) * (R7 && R7.fast > 0 ? .45 : 1); };
   function earnCoins(n) { if (admCheat('x2')) n *= 2; sessionCoins += n; addCoins(n); }
   function focusBoard() { if (view === 'game' && matchMedia('(pointer: fine)').matches) { try { board.focus({preventScroll:true}); } catch (e) {} } }
@@ -2120,7 +2293,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     gameSeed = ''; if (mode === 'marathon' || mode === 'challenge') { gameSeed = mode === 'challenge' && chal ? chal.s : Math.random().toString(36).slice(2, 8); dailyRnd = seeded('chal_' + gameSeed); bagMode = 'daily'; }
     if (mode === 'tutor') setTimeout(() => toast(TUT[0][1]), 400);
     if (mode === 'puzzle') { puzzleRun = startPuzzle(startLevel); bagMode = 'puzzle'; grid = puzzleRun.grid.map(r => r.slice()); }
-    v7New(); v8New(); nextP = piece(rnd()); state = 'play'; last = performance.now(); spawn(); hideOverlay(); hud(); sfx.start(); focusBoard(); persistGame();
+    v7New(); v8New(); v9New(); nextP = piece(rnd()); state = 'play'; last = performance.now(); spawn(); hideOverlay(); hud(); sfx.start(); focusBoard(); persistGame();
   }
   function spawn() {
     cur = nextP; nextP = piece(rnd()); canHold = true;
@@ -2157,7 +2330,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     if (mode !== 'sprint') earnCoins(2); tutEv('lock'); v7Lock(); v8Lock(); S().pieces++; questEvent('pieces', 1); addXp(2);
     if (mode === 'puzzle' && puzzleRun) { puzzleRun.used++; if (puzzleRun.used > puzzleRun.pieces) { recFrame(g0, null); finishPuzzle(false); return; } }
     if (mode === 'bombs' && Math.random() < .14) spawnBomb();
-    const full = []; grid.forEach((row, i) => { if (row.every(Boolean)) full.push(i); }); v8Full(full); hud();
+    const full = []; grid.forEach((row, i) => { if (row.every(Boolean)) full.push(i); }); v8Full(full); v9Full(full); hud();
     if (full.length) { clearRows = full; animT = 0; state = 'clear'; sfx.clear(full.length); recFrame(g0, full); }
     else { sfx.lock(); combo = 0; recFrame(g0, null); spawn(); }
     acc = 0; if (state !== 'over') persistGame();
@@ -2168,7 +2341,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     score += POINTS[n] * level; lines += n; earnCoins(n * 25); tutEv('line', n); vib(n === 4 ? [60, 40, 60, 40, 140] : 25 * n);
     S().lines += n; if (sl) sl.lines += n; questEvent('lines', n); addXp(n * 12);
     if (n === 4) { S().tetrises++; questEvent('tetris', 1); toast('💥 ТЕТРИС!'); v8SayOr('l4', 'Тетрис'); shakeScreen(); fxBanner('ТЕТРИС!', 'gold'); addXp(30); }
-    v7Clear(n); v8Clear(n); if (n >= 2) questEvent('multi', 1);
+    v7Clear(n); v8Clear(n); v9Clear(n); if (n >= 2) questEvent('multi', 1);
     if (n >= 1) { combo++; if (combo >= 2) { toast('🔥 КОМБО ×' + combo + '!'); if (n < 4) fxBanner('КОМБО ×' + combo, 'pink'); v8SayOr('combo', 'Комбо ' + combo, combo); if (combo >= 3) addXp(15); } }
     if (mode === 'bombs') { const ex = chainBombs(); if (ex) { lines += ex; score += POINTS[1] * ex; earnCoins(ex * 25); S().lines += ex; toast('💣 Взрыв! +' + ex + ' линии!'); } }
     if (mode === 'puzzle' && puzzleRun) { puzzleRun.lines += n; if (puzzleRun.lines >= puzzleRun.goal) { finishPuzzle(true); return; } }
@@ -2187,7 +2360,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     const sl = activeSlot(); S().games++; S().skinGames[profile.selected] = (S().skinGames[profile.selected] || 0) + 1;
     questEvent('games', 1); questEvent('score', score, 'max');
     if (sl) { sl.game = null; sl.games++; sl.updated = Date.now(); }
-    v6End(); v8End();
+    v6End(); v8End(); v9End();
   }
   function gameOver() {
     state = 'over'; animT = 0; overShown = false; sprintDone = false; puzzleWin = false;
@@ -2197,7 +2370,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
       if (sl) sl.best = Math.max(sl.best, score);
     }
     if (mode === 'daily') { saveDailyRun(score, lines); S().dailyRuns++; }
-    v7Over(); v8Over();
+    v7Over(); v8Over(); v9Over();
     saveReplay();
     endStats(); saveProfile(); checkAch(); hud(); sfx.over(); speak('Игра окончена');
     if (newRecord) { confetti(); speak('Новый рекорд'); fxBanner('НОВЫЙ РЕКОРД!', 'gold'); }
@@ -2233,7 +2406,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     gameSeed = ''; bagsMade = 0; if ((mode === 'marathon' || mode === 'challenge') && typeof g.seed === 'string' && g.seed) { gameSeed = g.seed; dailyRnd = seeded('chal_' + gameSeed); bagMode = 'daily'; bagsMade = Math.min(5000, Math.max(0, Math.floor(+g.bags || 0))); for (let i = 0; i < bagsMade; i++) makeDailyBag(dailyRnd); }
     if (mode === 'challenge') chal = g.chal && typeof g.chal.s === 'string' ? g.chal : null;
     if (mode === 'puzzle') { puzzleRun = startPuzzle(g.puzzle && Number.isFinite(+g.puzzle.id) ? +g.puzzle.id : 0); if (g.puzzle) { puzzleRun.used = Math.max(0, +g.puzzle.used || 0); puzzleRun.lines = Math.max(0, +g.puzzle.lines || 0); } bagMode = 'puzzle'; }
-    v7Load(g); v8Load();
+    v7Load(g); v8Load(); v9Load();
     const full = []; grid.forEach((r, i) => { if (r.every(Boolean)) full.push(i); });
     if (full.length) { grid = grid.filter((_, i) => !full.includes(i)); while (grid.length < ROWS) grid.unshift(Array(COLS).fill(0)); score += POINTS[Math.min(4, full.length)] * level; lines += full.length; }
     acc = 0; animT = 0; clearRows = []; overShown = false; newRecord = false; sprintDone = false; noteIdx = 0;
@@ -2459,10 +2632,10 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     if (state === 'play') {
       acc += dt; S().timeMs += dt; trackPlay(dt); if (mode === 'sprint') sprintMs += dt;
       if (slowMs > 0) { slowMs = Math.max(0, slowMs - dt); if (slowMs === 0) toast('🐢 Замедление закончилось'); }
-      if (v7Tick(dt)) { draw(); requestAnimationFrame(loop); return; }
+      if (v7Tick(dt) || v9Tick(dt)) { draw(); requestAnimationFrame(loop); return; }
       if (mode === 'garbage') { garbageT += dt; if (garbageT >= 10000) { garbageT = 0; addGarbage(); } }
       if (acc >= interval()) { acc = 0; stepDown(); }
-      if ((mode === 'sprint' || slowMs > 0 || mode === 'garbage' || mode === 'puzzle' || v7HudTick()) && t - lastHud > 100) { lastHud = t; hud(); }
+      if ((mode === 'sprint' || slowMs > 0 || mode === 'garbage' || mode === 'puzzle' || v7HudTick() || mode === 'royale') && t - lastHud > 100) { lastHud = t; hud(); }
     } else if (state === 'clear') { animT += dt; if (mode === 'sprint') sprintMs += dt; if (animT >= 420) finishClear(); }
     else if (state === 'ready') {
       animT += dt; const n = 3 - Math.floor(animT / 550);
@@ -2472,8 +2645,8 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
       animT += dt;
       if (!overShown && animT > ROWS * 35 + 300) {
         overShown = true;
-        if (v7Overlay() || v8Overlay()) {} else if (puzzleWin && puzzleRun) { const st = puzzleRun, stars = st.used <= st.goal + 2 ? 3 : st.used <= st.goal + 5 ? 2 : 1;
-          showOverlay('<h2>ГОЛОВОЛОМКА<br>РЕШЕНА!</h2><p class="big">' + '★'.repeat(stars) + '☆'.repeat(3 - stars) + '</p><p>ФИГУР: ' + st.used + ' · ЛИНИЙ: ' + st.lines + '</p><p>+' + (40 + st.goal * 25) + ' МОНЕТ</p><p>СТАРТ — ЕЩЁ РАЗ</p>'); }
+        if (v7Overlay() || v8Overlay() || v9Overlay()) {} else if (puzzleWin && puzzleRun) { const st = puzzleRun, stars = st.used <= st.goal + 2 ? 3 : st.used <= st.goal + 5 ? 2 : 1;
+          showOverlay('<h2>ГОЛОВОЛОМКА<br>РЕШЕНА!</h2><p class="big">' + '★'.repeat(stars) + '☆'.repeat(3 - stars) + '</p><p>ФИГУР: ' + st.used + ' · ЛИНИЙ: ' + st.lines + '</p><p>' + (st.custom ? (st.pay ? '+30 МОНЕТ' : esc(st.name).toUpperCase()) : '+' + (40 + st.goal * 25) + ' МОНЕТ') + '</p><p>СТАРТ — ЕЩЁ РАЗ</p>'); }
         else if (mode === 'puzzle' && !puzzleWin) showOverlay('<h2>ФИГУРЫ<br>КОНЧИЛИСЬ</h2><p>Попробуй ещё раз!</p><p>СТАРТ — ЕЩЁ РАЗ</p>');
         else if (sprintDone) showOverlay(`<h2>ФИНИШ!</h2><p>ВРЕМЯ</p><p class="big">${fmtTime(sprintMs)}</p>${newRecord ? '<p class="blink">НОВЫЙ РЕКОРД!</p>' : `<p>ЛУЧШЕЕ ${fmtTime(S().sprintBest)}</p>`}<p>+50 МОНЕТ</p><p>СТАРТ — ЕЩЁ РАЗ</p>`);
         else showOverlay('<h2>ИГРА<br>ОКОНЧЕНА</h2><p>ОЧКИ</p><p class="big">' + score + '</p><p>+' + sessionCoins + ' МОНЕТ</p>' + (newRecord ? '<p class="blink">НОВЫЙ РЕКОРД!</p>' : '') + '<p>СТАРТ — ЕЩЁ РАЗ</p>');
@@ -2492,7 +2665,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     $('device').classList.toggle('big', !!profile.settings.big);
     $('collectionCount').textContent = `${profile.owned.length} из ${skinList().length} в коллекции`; $('shopTotal').textContent = ` / ${skinList().length}`;
     const n = profile.slots.length; $('menuSavesSub').textContent = `${n} ${slotWord(n)} · ${n < MAX_SLOTS ? 'НОВОЕ ЗА ' + slotPrice() : 'МАКСИМУМ'}`;
-    const asl = activeSlot(); $('pcAva').textContent = asl ? asl.avatar : '➕'; $('pcName').textContent = asl ? asl.name : 'Создай сохранение';
+    const asl = activeSlot(); $('pcAva').innerHTML = asl ? avaH(asl) : '➕'; $('pcName').textContent = asl ? asl.name : 'Создай сохранение';
     $('nickList').innerHTML = [...new Set(profile.slots.map(x => x.name).concat(['Папа', 'Мама', 'Я']))].map(n => `<option value="${esc(n)}">`).join('');
     $('menuDuelSub').textContent = `СЧЁТ ${profile.duel.p1.toUpperCase()} ${profile.duel.w1} : ${profile.duel.w2} ${profile.duel.p2.toUpperCase()} · ОДНА КЛАВИАТУРА`;
     updateLevelUI();
@@ -2540,7 +2713,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     $('modeBestBombs').textContent = 'Бомбы взрываются, если собрать линию с ними';
     $('modeBestInvisible').textContent = 'Фигура невидима — смотри на следующую';
     $('modeBestGarbage').textContent = 'Каждые 10 секунд снизу лезет мусор';
-    renderPuzzlePick(); v7ModeInfo(); v8ModeInfo();
+    renderPuzzlePick(); v7ModeInfo(); v8ModeInfo(); v9ModeInfo();
     syncModeUI(); $('modeDialog').showModal();
   }
   function syncModeUI() {
@@ -2670,7 +2843,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
         : `<div class="slot-stat gold"><small>РЕКОРД</small><b>${format(sl.best)}</b></div><div class="slot-stat"><small>СЫГРАНО</small><b>${sl.games}</b></div><div class="slot-stat"><small>СПРИНТ</small><b style="font-size:13px">${sl.sprintBest ? fmtTime(sl.sprintBest) : '—'}</b></div><div class="slot-stat"><small>ЛИНИЙ</small><b>${format(sl.lines)}</b></div>`;
       const actions = g ? `<button class="slot-btn primary" data-act="continue" data-id="${sl.id}">▶ ПРОДОЛЖИТЬ</button><button class="slot-btn" data-act="new" data-id="${sl.id}">НОВАЯ ИГРА</button>` : `<button class="slot-btn primary" data-act="new" data-id="${sl.id}">▶ НОВАЯ ИГРА</button>`;
       return `<article class="slot-card${active ? ' active' : ''}"><div class="slot-top"><span class="slot-num">СЛОТ ${String(i + 1).padStart(2, '0')}</span><span style="display:flex;gap:6px;align-items:center;margin-left:auto">${active ? '<span class="slot-badge cur">ТЕКУЩЕЕ</span>' : ''}${g ? '<span class="slot-badge live">ИГРА ИДЁТ</span>' : '<span class="slot-badge">ПУСТО</span>'}</span><button class="slot-edit" data-act="rename" data-id="${sl.id}" aria-label="Сменить ник ${esc(sl.name)}" title="Сменить ник">✎</button><button class="slot-del" data-act="delete" data-id="${sl.id}" aria-label="Удалить сохранение ${esc(sl.name)}" title="Удалить">${TRASH}</button></div>
-        <h2 class="slot-name" data-act="rename" data-id="${sl.id}" title="Нажми, чтобы сменить ник"><span class="ava">${sl.avatar}</span>${esc(sl.name)}</h2><div class="slot-body"><div class="slot-board"><canvas data-slot="${sl.id}" width="60" height="120"></canvas></div><div class="slot-stats">${stats}</div></div><div class="slot-date">Обновлено: ${date}</div><div class="slot-actions">${actions}</div></article>`;
+        <h2 class="slot-name" data-act="rename" data-id="${sl.id}" title="Нажми, чтобы сменить ник"><span class="ava">${avaH(sl)}</span>${esc(sl.name)}${v9BdChip(sl)}</h2><div class="slot-body"><div class="slot-board"><canvas data-slot="${sl.id}" width="60" height="120"></canvas></div><div class="slot-stats">${stats}</div></div><div class="slot-date">Обновлено: ${date}</div><div class="slot-actions">${actions}</div></article>`;
     });
     if (n < MAX_SLOTS) { const price = slotPrice(), short = Math.max(0, price - profile.coins); cards.push(`<button class="slot-card slot-add" data-act="add"><span class="slot-plus">+</span><b>НОВОЕ СОХРАНЕНИЕ</b>${price ? `<span class="slot-price"><span class="coin-icon" aria-hidden="true">✦</span>${price}</span>` : '<span class="slot-price free">БЕСПЛАТНО</span>'}<small class="${short ? 'bad' : ''}">${short ? `Не хватает ${short} ${coinWord(short)}` : 'Нажми, чтобы создать'}</small></button>`); }
     else cards.push(`<div class="slot-card slot-add" style="cursor:default"><span class="slot-plus">✓</span><b>ВСЕ СЛОТЫ ОТКРЫТЫ</b><small>Максимум ${MAX_SLOTS} сохранений</small></div>`);
@@ -2717,11 +2890,11 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
 
   /* ---------- смена ника ---------- */
   let nickSlot = null, nickAva = '🙂';
-  function nickPreview() { $('nickPrevAva').textContent = nickAva; $('nickPrevName').textContent = $('nickName').value.trim() || '…'; $('avaGrid').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.ava === nickAva)); }
+  function nickPreview() { $('nickPrevAva').innerHTML = v9NickAva(); $('nickPrevName').textContent = $('nickName').value.trim() || '…'; $('avaGrid').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.ava === nickAva)); }
   $('avaGrid').innerHTML = AVATARS.map(a => `<button type="button" data-ava="${a}" aria-label="Аватарка ${a}">${a}</button>`).join('');
   function openNick(id) {
     const sl = profile.slots.find(x => x.id === id); if (!sl) { setView('saves'); renderSaves(); toast('Сначала создай сохранение'); return; }
-    nickSlot = id; nickAva = sl.avatar; $('nickName').value = sl.name; nickPreview();
+    nickSlot = id; nickAva = sl.avatar; $('nickName').value = sl.name; v9NickOpen(id); nickPreview();
     $('nickDialog').showModal(); setTimeout(() => { $('nickName').focus(); $('nickName').select(); }, 30);
   }
   $('avaGrid').addEventListener('click', e => { const b = e.target.closest('[data-ava]'); if (!b) return; nickAva = b.dataset.ava; nickPreview(); tone(660, .05); });
@@ -2731,7 +2904,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     const sl = profile.slots.find(x => x.id === nickSlot); if (!sl) { $('nickDialog').close(); return; }
     const name = $('nickName').value.trim().replace(/\s+/g, ' ').slice(0, 18);
     if (!name) { toast('Ник не может быть пустым'); $('nickName').focus(); return; }
-    const old = sl.name; sl.name = name; sl.avatar = nickAva;
+    const old = sl.name; sl.name = name; sl.avatar = nickAva; v9NickSave(sl);
     if (profile.duel.p1 === old) profile.duel.p1 = name.slice(0, 14); if (profile.duel.p2 === old) profile.duel.p2 = name.slice(0, 14);
     saveProfile(); $('nickDialog').close(); toast(`${nickAva} Теперь ты — «${name}»`);
     renderSaves(); hud(); updateProfileUI(); if (view === 'rewards') renderRewards(); if (view === 'duel') renderDuel();
@@ -2762,7 +2935,7 @@ body[data-theme=light] .v8-mecard{border-color:#9bb35a}
     else if (rewardTab === 'records') {
       const rows = profile.slots.slice().sort((a, b) => b.best - a.best || (a.sprintBest || 1e12) - (b.sprintBest || 1e12));
       const medal = i => ['🥇', '🥈', '🥉'][i] || (i + 1);
-      html = rows.length ? `<table class="lb"><thead><tr><th></th><th>ИГРОК / СОХРАНЕНИЕ</th><th>МАРАФОН</th><th>СПРИНТ 40</th><th class="hide-m">ЛИНИЙ</th><th class="hide-m">ИГР</th></tr></thead><tbody>${rows.map((s, i) => `<tr class="${i === 0 && s.best ? 'top1' : ''}"><td>${medal(i)}</td><td><span style="margin-right:7px">${s.avatar}</span>${esc(s.name)}</td><td class="num gold">${format(s.best)}</td><td class="num">${s.sprintBest ? fmtTime(s.sprintBest) : '—'}</td><td class="num hide-m">${format(s.lines)}</td><td class="num hide-m">${s.games}</td></tr>`).join('')}</tbody></table>` : '<div class="lb-empty">Пока нет сохранений</div>';
+      html = rows.length ? `<table class="lb"><thead><tr><th></th><th>ИГРОК / СОХРАНЕНИЕ</th><th>МАРАФОН</th><th>СПРИНТ 40</th><th class="hide-m">ЛИНИЙ</th><th class="hide-m">ИГР</th></tr></thead><tbody>${rows.map((s, i) => `<tr class="${i === 0 && s.best ? 'top1' : ''}"><td>${medal(i)}</td><td><span style="margin-right:7px">${avaH(s)}</span>${esc(s.name)}</td><td class="num gold">${format(s.best)}</td><td class="num">${s.sprintBest ? fmtTime(s.sprintBest) : '—'}</td><td class="num hide-m">${format(s.lines)}</td><td class="num hide-m">${s.games}</td></tr>`).join('')}</tbody></table>` : '<div class="lb-empty">Пока нет сохранений</div>';
       html += `<div class="duel-card"><span style="font-size:30px">⚔️</span><div><b style="font-size:12px;letter-spacing:.08em">ДУЭЛИ</b><br><small>Счёт побед в режиме на двоих</small></div><span class="vs" style="margin-left:auto">${esc(profile.duel.p1)} ${profile.duel.w1} : ${profile.duel.w2} ${esc(profile.duel.p2)}</span></div>`;
       html += '<p class="quest-foot">Совет: заведи отдельные сохранения для каждого члена семьи — и здесь будет честная таблица.</p>';
     } else {
@@ -3040,9 +3213,9 @@ function wheelSay(text, rate) {
   if (!wheelVoiceOn()) return;
   try {
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'ru-RU'; u.rate = rate || 1.08; u.pitch = 1.08;
+    const u = new SpeechSynthesisUtterance(i18nT(text)); u.lang = i18nVoiceLang(); u.rate = rate || 1.08; u.pitch = 1.08;
     u.volume = Math.max(.25, Math.min(1, profile.settings.sfx / 80));
-    const vs = speechSynthesis.getVoices() || []; const ru = vs.find(v => /^ru/i.test(v.lang)) || vs.find(v => /russian/i.test(v.name)); if (ru) u.voice = ru;
+    const vs = speechSynthesis.getVoices() || []; const ru = i18nVoice(vs); if (ru) u.voice = ru;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   } catch (e) {}
 }
@@ -3231,10 +3404,10 @@ function speak(text) {
   if (!profile.settings.voice || !soundOn) return;
   try {
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ru-RU'; u.rate = 1.02; u.pitch = 1.05; u.volume = Math.max(.2, Math.min(1, profile.settings.sfx / 80));
+    const u = new SpeechSynthesisUtterance(i18nT(text));
+    u.lang = i18nVoiceLang(); u.rate = 1.02; u.pitch = 1.05; u.volume = Math.max(.2, Math.min(1, profile.settings.sfx / 80));
     const vs = speechSynthesis.getVoices() || [];
-    const ru = vs.find(v => /^ru/i.test(v.lang)) || vs.find(v => /russian/i.test(v.name));
+    const ru = i18nVoice(vs);
     if (ru) u.voice = ru;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   } catch (e) {}
@@ -3449,6 +3622,7 @@ function makePuzzleBag() {
   return b;
 }
 function startPuzzle(idx) {
+  if (idx === -1) { const c = v9LvRun(); if (c) return c; }
   const p = makePuzzle(Math.max(0, Math.min(PUZZLE_COUNT - 1, idx | 0)));
   p.grid = p.grid.map(r => r.slice());
   return p;
@@ -3460,7 +3634,8 @@ function firstUnfinishedPuzzle() {
 function finishPuzzle(win) {
   state = 'over'; puzzleWin = win; sprintDone = false; animT = 0; overShown = false;
   const st = puzzleRun;
-  if (win && st) {
+  if (win && st && st.custom) v9LvWin(st);
+  else if (win && st) {
     const stars = st.used <= st.goal + 2 ? 3 : st.used <= st.goal + 5 ? 2 : 1;
     const prev = puzzleStars(st.id);
     profile.puzzleStars = profile.puzzleStars || {};
@@ -3883,7 +4058,7 @@ function wireNewFeatures() {
   function arcCrash(a) { if (a.st !== 'play') return; a.st = 'crash'; a.ct = 900; a.lives--; tone(140, .35, .07); tone(90, .3, .06, .12); vib(220); hud(); }
   function arcOver(a) {
     a.st = 'over'; const d = X6(), best = d.arcBest[a.id] || 0, rec = a.score > best && a.score > 0;
-    if (rec) d.arcBest[a.id] = a.score; d.arcGames = (d.arcGames || 0) + 1; v8Ev('arcade', 1); questEvent('games', 1); addXp(10);
+    if (rec) d.arcBest[a.id] = a.score; d.arcGames = (d.arcGames || 0) + 1; v8Ev('arcade', 1); lgAdd(3); questEvent('games', 1); addXp(10);
     petGain(8, 10); if (Math.random() < .6 || rec) setTimeout(() => dropCard(1), 1300);
     saveProfile(); sfx.over(); speak(rec ? 'Новый рекорд' : 'Игра окончена'); if (rec) { confetti(); fxBanner('НОВЫЙ РЕКОРД!', 'gold'); }
     showOverlay(`<h2>ИГРА<br>ОКОНЧЕНА</h2><p>ОЧКИ</p><p class="big">${a.score}</p><p>+${sessionCoins} МОНЕТ</p>${rec ? '<p class="blink">НОВЫЙ РЕКОРД!</p>' : ''}<p>СТАРТ — ЕЩЁ РАЗ</p>`); hud();
@@ -3903,6 +4078,7 @@ function wireNewFeatures() {
   }
   function arcKey(k) {
     const a = arc; if (!a) return;
+    if (a.id === 'pong2' && a.st === 'play' && (k === 'KeyA' || k === 'KeyD')) { ARCK.pong2(a, k === 'KeyA' ? 'L2' : 'R2'); return; }
     const c = {ArrowLeft:'L', KeyA:'L', ArrowRight:'R', KeyD:'R', ArrowUp:'U', KeyW:'U', KeyX:'U', ArrowDown:'D', KeyS:'D', Space:'F', Enter:'P', KeyP:'P', Escape:'P'}[k];
     if (!c) return;
     if (c === 'P') { arcPause(); return; }
@@ -3945,6 +4121,7 @@ function wireNewFeatures() {
     $('gameStatus').textContent = '9999 В 1 · ' + A.n; $('gameTitle').innerHTML = `${A.n}<span>!</span>`; $('gameDescription').textContent = `${A.d} Управление: ${A.c}.`;
     const L = {ready:['СТАРТ', 'НАЧАТЬ ИГРУ', '▶'], play:['ПАУЗА', 'НЕМНОГО ОТДОХНУТЬ', 'Ⅱ'], crash:['ПАУЗА', 'НЕМНОГО ОТДОХНУТЬ', 'Ⅱ'], pause:['ПРОДОЛЖИТЬ', 'ВЕРНУТЬСЯ К ИГРЕ', '▶'], over:['ИГРАТЬ ЕЩЁ', A.n + ' · НОВАЯ ПОПЫТКА', '▶']}[a.st];
     $('gamePauseText').textContent = L[0]; $('gamePauseSub').textContent = L[1]; $('gamePauseIcon').textContent = L[2];
+    v9ArcHud(a);
   }
   function arcRender() {
     const B = X6().arcBest;
@@ -4275,7 +4452,7 @@ function wireNewFeatures() {
   }
   function v6FillSettings() {
     const s = profile.settings; $('setTheme').value = document.body.dataset.theme; $('setCrt').checked = !!s.crt; $('setSplash').checked = s.splash !== false;
-    $('setSnow').checked = s.snow !== false; $('setVib').checked = s.vib !== false; $('setRest').checked = s.rest !== false; v7FillSettings(); v8FillSettings();
+    $('setSnow').checked = s.snow !== false; $('setVib').checked = s.vib !== false; $('setRest').checked = s.rest !== false; v7FillSettings(); v8FillSettings(); v9FillSettings();
     $('padInfo').textContent = padName ? '✅ Подключён: ' + padName : 'Подключи Xbox / PlayStation / USB-геймпад и нажми любую кнопку';
   }
 
@@ -4299,7 +4476,7 @@ function wireNewFeatures() {
     cl.textContent = mode === 'challenge' ? '⚔ Отправить результат другу' : '⚔ Вызвать друга на этот счёт';
     if (mode === 'challenge' && chal && state !== 'idle') { $('hiLbl').textContent = 'ЦЕЛЬ'; $('hi').textContent = String(chal.sc).padStart(6, '0'); }
     const hb = $('hintBtn'); hb.disabled = state !== 'play' || (mode !== 'tutor' && profile.coins < HINT_PRICE); $('hintPrice').textContent = mode === 'tutor' ? 'Бесплатно' : HINT_PRICE + ' монет';
-    tutRender(); v7Hud(); v8Hud();
+    tutRender(); v7Hud(); v8Hud(); v9Hud();
   }
   function updateV6Menu() {
     if (!$('qPetSub')) return; const d = X6(), p = d.pet, m = petMood(p), st = petStage(p);
@@ -4353,8 +4530,10 @@ function wireNewFeatures() {
      V6.1 — день рождения создателя (28 января), календарь событий
      с «машиной времени» и номер версии
      ===================================================================== */
-  var APP_VER = '5.1', previewDate = null, evLastKey = '';
+  var APP_VER = '5.2', previewDate = null, evLastKey = '';
   var VERSIONS = [
+    {v:'5.2', d:'2026-12-05', t:'Лягушка и пинг-понг (можно вдвоём) в «9999 в 1», битва с 9 ботами, лиги недели от Бронзы до Алмаза, конструктор уровней с отправкой другу, ретро-викторина, дни рождения игроков, своё фото вместо смайлика, своя музыка, украинский и английский языки, режим «Цветные линии».'},
+    {v:'5.1.1', d:'2026-12-05', t:'Копилка: кнопки 50, 100, 500, 1 000 и «Все монеты» теперь только вписывают сумму — положить можно только кнопкой «Положить».'},
     {v:'5.1', d:'2026-12-05', t:'Друзья по ссылке и коду, битва дня, сезонный пропуск на 30 уровней, комментатор, графики прогресса, игры «Яйца» и «Космос», новогодний режим «Подарки» с гирляндой, 20 новых головоломок, наряды питомца и забота о глазах.'},
     {v:'5.0', d:'2026-12-07', t:'Большое обновление: путешествие по Украине, босс недели, призрак в спринте, безумные фигуры, блиц, копилка, шлейф LCD, повтор последней игры, открытки, уведомления о версии и установка как приложение.'},
     {v:'4.5', d:'2026-12-07', t:'Исправлен баг: при быстром спуске (пробел) консоль на миг сжималась.'},
@@ -5032,6 +5211,7 @@ function wireNewFeatures() {
   }
   function bankFuture(bal, days, n) { for (let i = 0; i < Math.min(n, 30 - days); i++) bal += Math.max(1, Math.floor(bal * .03)); return bal; }
   function bankRender(msg) {
+    document.querySelectorAll('#v7BankQuick [data-bank]').forEach(x => x.classList.remove('on'));
     const B = X7().bank, d = B.days || 0;
     $('v7BankBal').textContent = format(B.bal); $('v7BankWallet').textContent = format(profile.coins);
     $('v7BankInfo').innerHTML = B.bal > 0 ? (d < 30 ? `Завтра будет <b>${format(bankFuture(B.bal, d, 1))}</b> · через неделю <b>${format(bankFuture(B.bal, d, 7))}</b> · растёт ещё ${30 - d} ${plural(30 - d, 'день', 'дня', 'дней')}` : 'Копилка выросла до максимума (30 дней). Забери монеты или положи ещё — рост начнётся заново.') : 'Пока пусто. Положи монеты — и каждый день они будут расти на 3%!';
@@ -5074,7 +5254,7 @@ function wireNewFeatures() {
     const list = VERSIONS.filter(v => verCmp(v.v, seen) > 0 && verCmp(v.v, APP_VER) <= 0);
     const show = list.length ? list : VERSIONS.slice(0, 1);
     $('v7NewsDialogT').textContent = `🆕 ЧТО НОВОГО В ВЕРСИИ ${APP_VER}`;
-    $('v7NewsBody').innerHTML = v8NewsHtml(show) + (show.some(v => v.v === '5.0') || APP_VER === '5.0' ? `<div class="v7-news">${V7_NEWS.map(([i, t, d]) => `<div><span>${i}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>` : '') +
+    $('v7NewsBody').innerHTML = v9NewsHtml(show) + v8NewsHtml(show) + (show.some(v => v.v === '5.0') || APP_VER === '5.0' ? `<div class="v7-news">${V7_NEWS.map(([i, t, d]) => `<div><span>${i}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>` : '') +
       `<b class="v6-h">ИСТОРИЯ ВЕРСИЙ</b><div class="v7-vlist">${VERSIONS.slice(0, 8).map(v => `<div class="${show.includes(v) ? 'new' : ''}"><b>${v.v}</b><small>${esc(v.t)}</small></div>`).join('')}</div>`;
     $('v7NewsDialog').showModal(); X7().seenVer = APP_VER; saveProfile();
   }
@@ -5150,7 +5330,8 @@ function wireNewFeatures() {
     q('v7TripGo', () => tripPlay(v7Sel)); q('v7BossGo', bossPlay);
     q('v7BankPut', () => bankPut($('v7BankIn').value));
     $('v7BankIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); bankPut($('v7BankIn').value); } });
-    $('v7BankQuick').addEventListener('click', e => { const b = e.target.closest('[data-bank]'); if (!b) return; const v = b.dataset.bank === 'all' ? profile.coins : +b.dataset.bank; $('v7BankIn').value = v; bankPut(v); });
+    $('v7BankQuick').addEventListener('click', e => { const b = e.target.closest('[data-bank]'); if (!b) return; const v = b.dataset.bank === 'all' ? profile.coins : +b.dataset.bank; const inp = $('v7BankIn'); inp.value = Math.max(0, Math.floor(v)); document.querySelectorAll('#v7BankQuick [data-bank]').forEach(x => x.classList.toggle('on', x === b)); tone(660, .04, .04); restartClass(inp, 'bump'); restartClass($('v7BankPut'), 'v7-nudge'); $('v7BankMsg').textContent = `Выбрано ${format(v)} — теперь нажми «🐷 ПОЛОЖИТЬ»`; });
+    $('v7BankIn').addEventListener('input', () => document.querySelectorAll('#v7BankQuick [data-bank]').forEach(x => x.classList.remove('on')));
     q('v7BankTake', bankTake);
     q('v7CardLink', v7CardOpen); q('v7CardShare', v7CardShare); q('v7CardSave', v7CardDl);
     q('v7RpLink', () => v7RpOpen('last'));
@@ -5706,12 +5887,827 @@ function wireNewFeatures() {
     setInterval(() => { v8Garland(); v8Menu(); }, 60000);
   }
 
+  /* =====================================================================
+     V9 (версия 5.2) — «Лягушка» и «Пинг-понг» (и вдвоём) в 9999 в 1,
+     битва с ботами, лиги недели, конструктор уровней, ретро-викторина,
+     дни рождения игроков, своё фото, своя музыка, цветные линии,
+     языки: русский / українська / English
+     ===================================================================== */
+  var R9 = null, v9Pend, v9Ed = null, v9EdTab = 'new', v9Qz = null, v9Aud = null, v9AudId = '', v9AudUrl = '', v9BotsT = 0, v9QzT = 0;
+  MODES.royale = 'БИТВА С БОТАМИ'; MODES.color = 'ЦВЕТНЫЕ ЛИНИИ'; V7_NOREC.push('royale', 'color');
+
+
+  function X9() {
+    const d = X6(); if (!d.v9 || typeof d.v9 !== 'object') d.v9 = {};
+    const v = d.v9;
+    ['league', 'bdays', 'bdGot', 'photos', 'lvStars', 'lvPaid', 'best', 'roy', 'quiz', 'music'].forEach(k => { if (!v[k] || typeof v[k] !== 'object' || Array.isArray(v[k])) v[k] = {}; });
+    if (!Array.isArray(v.lvMine)) v.lvMine = []; if (!Array.isArray(v.lvFr)) v.lvFr = [];
+    if (!Array.isArray(v.music.list)) v.music.list = [];
+    return v;
+  }
+  var BOT_N = ['Саня_77', 'Оля', 'Дима К.', 'Тетрис-мастер', 'Кузя', 'Виталик', 'Марина', 'Бублик', 'Петрович', 'Лена', 'Макс 2000', 'Ирина', 'Гоша', 'Аня', 'Вова Брик', 'Серёга', 'Таня', 'Колян', 'Света', 'Ёжик', 'Рома', 'Батя', 'Маша', 'Юра', 'Катя', 'Олег', 'Наташа', 'Стас', 'Профессор', 'Котик'];
+
+  /* ---------- 1. 9999 в 1: «Лягушка», «Пинг-понг», «Пинг-понг вдвоём» ---------- */
+  Object.assign(ARC, {
+    frog:{n:'ЛЯГУШКА', ico:'🐸', d:'Переведи лягушку через дорогу и реку в 4 домика наверху. На дороге не попади под машину, в реке прыгай только по брёвнам.', c:'стрелки — прыжок'},
+    pong:{n:'ПИНГ-ПОНГ', ico:'🏓', d:'Отбивай мяч ракеткой внизу и обыграй компьютер наверху. Пропустил мяч — минус жизнь.', c:'← → — ракетка, пробел — подача'},
+    pong2:{n:'ПИНГ-ПОНГ ВДВОЁМ', ico:'🏓', d:'Двое на одном экране, до 5 очков. Нижний игрок — стрелки ← →, верхний — клавиши A и D. На телефоне — касайся своей половины экрана.', c:'← → — низ, A D — верх'}
+  });
+  var FROG_HOMES = [0, 3, 6, 9], FROG_RIVER = [1, 2, 3, 4, 5, 6], FROG_ROAD = [9, 10, 11, 12, 14, 15, 16, 17];
+  var frogOcc = (ln, x) => ln.pat[((x - ln.off) % 16 + 16) % 16];
+  function frogLanes(l) {
+    const L = {}, P = 16;
+    FROG_RIVER.forEach((y, i) => {
+      const pat = Array(P).fill(0); let x = Math.floor(Math.random() * 3);
+      while (x < P) { const len = Math.max(2, 3 + Math.floor(Math.random() * 3) - Math.floor(l / 4)); for (let k = 0; k < len && x + k < P; k++) pat[x + k] = 1; x += len + 2 + Math.floor(Math.random() * 2); }
+      L[y] = {pat, off:0, dir:i % 2 ? 1 : -1, spd:Math.max(260, (760 - l * 45) * (.75 + Math.random() * .6)), t:0, river:1};
+    });
+    FROG_ROAD.forEach((y, i) => {
+      const pat = Array(P).fill(0), n = Math.min(4, 2 + Math.floor((l + i % 3) / 3));
+      for (let c = 0; c < n; c++) { const x = Math.floor(c * P / n + Math.random() * 2), len = Math.random() < .25 ? 3 : 2; for (let k = 0; k < len; k++) pat[(x + k) % P] = 1; }
+      L[y] = {pat, off:0, dir:i % 2 ? -1 : 1, spd:Math.max(170, (620 - l * 40) * (.7 + Math.random() * .7)), t:0, river:0};
+    });
+    return L;
+  }
+  function frogCheck(a) {
+    if (a.st !== 'play') return;
+    if (a.fy === 0) {
+      const i = FROG_HOMES.indexOf(a.fx); if (i < 0 || a.homes[i]) { arcCrash(a); return; }
+      a.homes[i] = 1; arcPts(a, 50 * a.lvl, 3); tone(784, .06, .05); tone(1046, .1, .05, .08);
+      if (a.homes.every(Boolean)) { a.homes = [0, 0, 0, 0]; earnCoins(15); toast('🐸 Все домики заняты! +15 монет'); arcLevel(a); a.lanes = frogLanes(a.lvl); a.lnLvl = a.lvl; }
+      a.fx = 4; a.fy = 19; a.maxY = 19; return;
+    }
+    const ln = a.lanes[a.fy]; if (!ln) return;
+    const on = frogOcc(ln, a.fx); if (ln.river ? !on : on) arcCrash(a);
+  }
+  var PONG_W = 3;
+  function pongServe(a, dir) { a.ball = {x:4 + (Math.random() < .5 ? 0 : 1), y:10, dx:Math.random() < .5 ? -1 : 1, dy:dir || (Math.random() < .5 ? 1 : -1)}; a.serveT = 900; a.err = 0; }
+  function pongHit(a, B, px) {
+    const rel = B.x + B.dx - px; if (rel < -1 || rel > PONG_W) return false;
+    B.dy = -B.dy; if (rel <= 0) B.dx = -1; else if (rel >= PONG_W - 1) B.dx = 1; else if (Math.random() < .3) B.dx = -B.dx;
+    if (B.x + B.dx < 0 || B.x + B.dx >= COLS) B.dx = -B.dx; return true;
+  }
+  function pongPoint(a, top) {
+    if (a.two) {
+      if (top) a.s2++; else a.s1++; tone(top ? 330 : 660, .12, .05); vib(60); hud();
+      if (a.s1 >= 5 || a.s2 >= 5) { v9PongEnd(a); return; }
+      pongServe(a, top ? 1 : -1); return;
+    }
+    if (top) { arcCrash(a); return; }
+    a.s1++; arcPts(a, 50 * a.lvl, 3); tone(784, .06, .05); tone(1046, .1, .05, .08);
+    if (a.s1 % 3 === 0) { arcLevel(a); a.spd = Math.max(55, a.spd - 10); }
+    pongServe(a, 1);
+  }
+  function v9PongEnd(a) {
+    a.st = 'over'; const d = X6(); d.arcGames = (d.arcGames || 0) + 1; v8Ev('arcade', 1); v9Arc(a); earnCoins(10); saveProfile();
+    const w = a.s1 > a.s2 ? profile.duel.p1 : profile.duel.p2;
+    sfx.over(); confetti(); speak('Победил ' + w); fxBanner('ПОБЕДА!', 'gold');
+    showOverlay(`<h2>ПОБЕДИЛ</h2><p class="big">${esc(w)}</p><p>СЧЁТ ${a.s1} : ${a.s2}</p><p>НИЗ — ${esc(profile.duel.p1)} · ВЕРХ — ${esc(profile.duel.p2)}</p><p>СТАРТ — ЕЩЁ РАЗ</p>`); hud();
+  }
+  Object.assign(ARCI, {
+    frog(a) { if (!a.lanes || a.lnLvl !== a.lvl) { a.lanes = frogLanes(a.lvl); a.lnLvl = a.lvl; } a.homes = a.homes || [0, 0, 0, 0]; a.fx = 4; a.fy = 19; a.maxY = 19; },
+    pong(a) { a.p1 = Number.isFinite(a.p1) ? a.p1 : 3; a.p2 = Number.isFinite(a.p2) ? a.p2 : 3; a.s1 = a.s1 || 0; a.s2 = a.s2 || 0; a.hits = a.hits || 0; a.spd = a.spd || 130; a.cpuT = 0; a.mvT = 0; pongServe(a, 1); },
+    pong2(a) { if (!a.two) { a.two = true; a.lives = 99; } ARCI.pong(a); a.spd = 115; }
+  });
+  Object.assign(ARCK, {
+    frog(a, c) {
+      const d = {L:[-1, 0], R:[1, 0], U:[0, -1], D:[0, 1], F:[0, -1]}[c]; if (!d) return;
+      const nx = a.fx + d[0], ny = a.fy + d[1]; if (nx < 0 || nx >= COLS || ny < 0 || ny > ROWS - 1) return;
+      if (ny === 0 && !FROG_HOMES.includes(nx)) { tone(200, .04, .03); return; }
+      a.fx = nx; a.fy = ny; tone(d[1] < 0 ? 700 : 560, .03, .03);
+      if (ny < a.maxY) { arcPts(a, 10 * a.lvl, 0); a.maxY = ny; }
+      frogCheck(a);
+    },
+    pong(a, c) {
+      if (c === 'L') a.p1 = Math.max(0, a.p1 - 1); else if (c === 'R') a.p1 = Math.min(COLS - PONG_W, a.p1 + 1);
+      else if (c === 'L2') a.p2 = Math.max(0, a.p2 - 1); else if (c === 'R2') a.p2 = Math.min(COLS - PONG_W, a.p2 + 1);
+      else if ((c === 'F' || c === 'U') && a.serveT > 0) a.serveT = 0;
+    }
+  });
+  ARCK.pong2 = ARCK.pong;
+  Object.assign(ARCT, {
+    frog(a, dt) {
+      for (const y in a.lanes) {
+        const ln = a.lanes[y]; ln.t += dt; if (ln.t < ln.spd) continue; ln.t = 0; ln.off += ln.dir;
+        if (+y === a.fy) {
+          if (ln.river) { a.fx += ln.dir; if (a.fx < 0 || a.fx >= COLS) { a.fx = Math.max(0, Math.min(COLS - 1, a.fx)); arcCrash(a); return; } }
+          frogCheck(a); if (a.st !== 'play') return;
+        }
+      }
+    },
+    pong(a, dt) {
+      a.mvT += dt;
+      if (a.mvT >= 55) {
+        a.mvT = 0; const st = (k, t) => { if (t == null) return; const g = Math.max(0, Math.min(COLS - PONG_W, t)); if (a[k] < g) a[k]++; else if (a[k] > g) a[k]--; };
+        st('p1', a.tx1); if (a.two) st('p2', a.tx2);
+      }
+      const B = a.ball;
+      if (!a.two) {
+        a.cpuT += dt; const cs = Math.max(65, 190 - a.lvl * 14);
+        if (a.cpuT >= cs) {
+          a.cpuT = 0;
+          if (B.dy < 0) { if (!a.err && B.y > 14) a.err = Math.random() < Math.max(.12, .45 - a.lvl * .05) ? (Math.random() < .5 ? -2 : 2) : 9; const t = B.x - 1 + (a.err === 9 ? 0 : a.err); if (a.p2 < t) a.p2++; else if (a.p2 > t) a.p2--; a.p2 = Math.max(0, Math.min(COLS - PONG_W, a.p2)); }
+          else { a.err = 0; if (a.p2 < 3) a.p2++; else if (a.p2 > 4) a.p2--; }
+        }
+      }
+      if (a.serveT > 0) { a.serveT -= dt; return; }
+      a.acc += dt; if (a.acc < a.spd) return; a.acc = 0;
+      if (B.x + B.dx < 0 || B.x + B.dx >= COLS) { B.dx = -B.dx; tone(300, .02, .02); }
+      if (B.dy > 0 && B.y === ROWS - 2 && pongHit(a, B, a.p1)) { tone(440, .03, .04); if (!a.two) { a.hits++; arcPts(a, 5 * a.lvl, a.hits % 5 === 0 ? 1 : 0); } }
+      else if (B.dy < 0 && B.y === 1 && pongHit(a, B, a.p2)) tone(520, .03, .04);
+      B.x += B.dx; B.y += B.dy;
+      if (B.y >= ROWS - 1) pongPoint(a, true); else if (B.y <= 0) pongPoint(a, false);
+    }
+  });
+  ARCT.pong2 = ARCT.pong;
+  Object.assign(V8ARC, {
+    frog(a, put, spr, blink, cb) {
+      for (let x = 0; x < COLS; x++) if (!FROG_HOMES.includes(x)) put(x, 0, 'S');
+      FROG_HOMES.forEach((x, i) => { if (a.homes[i]) put(x, 0, 'O'); });
+      for (const y in a.lanes) { const ln = a.lanes[y]; for (let x = 0; x < COLS; x++) if (frogOcc(ln, x)) put(x, +y, ln.river ? 'L' : ln.dir > 0 ? 'Z' : 'J'); }
+      const onLog = a.lanes[a.fy] && a.lanes[a.fy].river;
+      if (!cb && (!onLog || blink)) put(a.fx, a.fy, 'T');
+    },
+    pong(a, put, spr, blink, cb) {
+      for (let i = 0; i < PONG_W; i++) { put(a.p1 + i, ROWS - 1, 'I'); put(a.p2 + i, 0, a.two ? 'L' : 'Z'); }
+      for (let x = 0; x < COLS; x += 3) put(x, 10, 'G');
+      if (!cb && (a.serveT <= 0 || blink)) put(a.ball.x, a.ball.y, 'T');
+    }
+  });
+  V8ARC.pong2 = V8ARC.pong;
+  function v9ArcHud(a) {
+    if (a.id !== 'pong2') return;
+    const t = `${a.s1}:${a.s2}`; $('lines').textContent = t; $('runLines').textContent = t;
+    $('lines').previousElementSibling.textContent = 'СЧЁТ'; $('runLines').previousElementSibling.textContent = 'СЧЁТ';
+    $('hi').textContent = '—'; $('mobileScoreLbl').firstChild.textContent = 'СЧЁТ '; $('mobileScore').textContent = t;
+  }
+  function v9Arc(a) { lgAdd(3); }
+  function v9BoardPtr(e) {
+    const a = arc; if (!a || (a.id !== 'pong' && a.id !== 'pong2') || view !== 'game') return;
+    const r = board.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * COLS) - 1, top = (e.clientY - r.top) < r.height / 2;
+    if (e.type === 'pointerup' || e.type === 'pointercancel' || e.type === 'pointerleave') { if (top) a.tx2 = null; else a.tx1 = null; return; }
+    if (e.type === 'pointermove' && !e.buttons && e.pointerType === 'mouse') return;
+    if (top && a.two) a.tx2 = x; else if (!top) a.tx1 = x;
+    if (e.type === 'pointerdown' && a.st === 'play' && a.serveT > 0) a.serveT = 0;
+  }
+
+  /* ---------- 2. Битва с ботами ---------- */
+  function royaleInit() {
+    const names = BOT_N.slice().sort(() => Math.random() - .5).slice(0, 9);
+    return {bots:names.map(n => ({n, a:AVATARS[Math.floor(Math.random() * 20)], h:1 + Math.random() * 3, sk:.45 + Math.random() * .9, t:600 + Math.random() * 2000, alive:1})), inc:0, incT:0, ko:0, sent:0, recv:0, msg:'', res:null};
+  }
+  var royAlive = () => R9.bots.filter(b => b.alive).length;
+  function royKo(b, byMe) {
+    b.alive = 0; b.h = 20;
+    if (byMe) { R9.ko++; earnCoins(15); fxBanner('НОКАУТ!', 'gold'); toast(`💥 Нокаут! ${b.n} выбывает · +15 монет`); tone(523, .06, .05); tone(784, .1, .05, .08); vib([30, 30, 60]); }
+    R9.msg = `☠️ ${b.n} выбыл · осталось ${royAlive() + 1}`;
+  }
+  function royGarbage(n) {
+    const hole = Math.floor(Math.random() * COLS); let over = false;
+    for (let i = 0; i < n; i++) { if (grid[0].some(Boolean)) over = true; grid.shift(); grid.push(Array.from({length:COLS}, (_, x) => x === hole ? 0 : 'G')); }
+    sfx.garbage(); shakeScreen(); vib([40, 30, 40]); R9.msg = `🗑️ Прилетело рядов мусора: ${n}`;
+    if (cur) { let k = 0; while (k < 4 && collide(cur.m, cur.x, cur.y)) { cur.y--; k++; } }
+    if (over || (cur && collide(cur.m, cur.x, cur.y))) gameOver();
+  }
+  function royWin() {
+    v7Finish(); R9.res = {place:1, coins:150}; earnCoins(150); addXp(150);
+    fxBanner('ПОБЕДА!', 'gold'); confetti(90); speak('Победа! Ты последний выживший'); toast('🏆 Ты победил всех ботов! +150 монет'); v7End();
+  }
+  function v9Tick(dt) {
+    if (!R9 || mode !== 'royale' || !R9.bots || state !== 'play') return false;
+    R9.t += dt; const press = Math.min(1.6, R9.t / 90000);
+    for (const b of R9.bots) {
+      if (!b.alive) continue; b.t -= dt; if (b.t > 0) continue;
+      b.t = 900 + Math.random() * 1500;
+      const d = Math.random() * 1.7 - .95 + press * .6 - b.sk * .22;
+      if (d < -.55 && Math.random() < .6) {
+        const n = Math.random() < .12 ? 4 : Math.random() < .35 ? 2 : 1, g = [0, Math.random() < .5 ? 1 : 0, 1, 2, 4][n];
+        if (g) { const al = R9.bots.filter(x => x.alive && x !== b); if (!al.length || Math.random() < 1.6 / (al.length + 1)) { R9.inc = Math.min(12, R9.inc + g); R9.recv += g; tone(180, .08, .05); } else al[Math.floor(Math.random() * al.length)].h += g; }
+      }
+      b.h = Math.max(0, b.h + d);
+    }
+    R9.bots.forEach(b => { if (b.alive && b.h >= 20) royKo(b, false); });
+    if (!royAlive()) { royWin(); return true; }
+    if (R9.inc > 0) { R9.incT += dt; if (R9.incT >= 3500) { const n = Math.min(4, R9.inc); R9.inc -= n; R9.incT = 0; royGarbage(n); if (state !== 'play') return true; } } else R9.incT = 0;
+    return false;
+  }
+
+  /* ---------- 10. Цветные линии ---------- */
+  function v9ColorBag() { const T = 'IJLOSTZ'.split('').sort(() => Math.random() - .5).slice(0, 3), out = []; T.forEach(k => { const r = 2 + Math.floor(Math.random() * 2); for (let i = 0; i < r; i++) out.push(k); }); return out; }
+  function v9Full(full) {
+    if (mode !== 'color' || !R9 || !full || !full.length) return;
+    let mono = 0, al = 0;
+    full.forEach(y => { const c = {}; grid[y].forEach(v => { if (v && v !== 'G') c[v] = (c[v] || 0) + 1; }); const m = Math.max(0, ...Object.values(c)); if (m >= COLS) mono++; else if (m >= 7) al++; });
+    R9.mono = mono; R9.almost = al;
+  }
+  function v9Clear(n) {
+    if (!R9) return;
+    if (mode === 'color' && (R9.mono || R9.almost)) {
+      const base = POINTS[n] * level / n, bonus = Math.round(base * (R9.mono * 4 + R9.almost));
+      score += bonus; earnCoins(R9.mono * 10 + R9.almost * 2); R9.monoT += R9.mono;
+      if (R9.mono) { fxBanner('ОДИН ЦВЕТ ×5!', 'gold'); toast(`🌈 Одноцветная линия! +${format(bonus)} очков`); speak('Один цвет!'); tone(1046, .06, .05); tone(1318, .08, .05, .08); }
+      else toast(`🎨 Почти одного цвета ×2 · +${format(bonus)} очков`);
+      R9.mono = R9.almost = 0; hud();
+    }
+    if (mode === 'royale' && R9.bots) {
+      const atk = [0, 0, 1, 2, 4][n] + (combo >= 2 ? 1 : 0), c = Math.min(R9.inc, Math.max(atk, 1)), send = Math.max(0, atk - c);
+      R9.inc -= c; if (!R9.inc) R9.incT = 0;
+      if (c) R9.msg = `🛡 Отбито рядов мусора: ${c}`;
+      if (send) {
+        const al = R9.bots.filter(b => b.alive).sort((a, b) => b.h - a.h), t = al[0];
+        if (t) { t.h += send * 1.25; R9.sent += send; R9.msg = `➡️ ${t.n} получает рядов мусора: ${send}`; tone(880, .05, .04); if (t.h >= 20) royKo(t, true); }
+      }
+    }
+  }
+
+  /* ---------- общие хуки игры ---------- */
+  function v9New() {
+    R9 = {mono:0, almost:0, monoT:0, t:0};
+    if (mode === 'color') { bagMode = 'color'; setTimeout(() => toast('🌈 Собирай линии из кубиков одного цвета — очки ×5!'), 400); }
+    if (mode === 'royale') { Object.assign(R9, royaleInit()); setTimeout(() => { fxBanner('БИТВА!', 'pink'); toast('🤖 Ты и 9 ботов. Собирай по 2+ линии — отправляй им мусор!'); }, 300); }
+  }
+  function v9Load() {
+    R9 = {mono:0, almost:0, monoT:0, t:0};
+    if (mode === 'color') bagMode = 'color';
+    if (mode === 'royale') Object.assign(R9, royaleInit());
+  }
+  function v9Over() {
+    if (!R9) return;
+    if (mode === 'royale' && R9.bots && !R9.res) {
+      const place = royAlive() + 1, c = [0, 150, 80, 60, 45, 35, 25, 20, 15, 10, 10][place] || 10;
+      R9.res = {place, coins:c}; earnCoins(c); addXp(20 + (11 - place) * 8);
+      setTimeout(() => toast(`🤖 Ты на ${place} месте из 10 · +${c} монет`), 900);
+    }
+    if (mode === 'color') { const B = X9().best; newRecord = score > (B.color || 0) && score > 0; if (newRecord) B.color = score; }
+  }
+  function v9End() {
+    if (!R9 || R9.ended || mode === 'tutor') return; R9.ended = 1;
+    lgAdd(lines + (R7 ? R7.tet * 3 : 0) + 5);
+    if (mode === 'royale' && R9.res) { const S9 = X9().roy; S9.games = (S9.games || 0) + 1; S9.kos = (S9.kos || 0) + R9.ko; if (R9.res.place === 1) S9.wins = (S9.wins || 0) + 1; S9.best = Math.min(S9.best || 99, R9.res.place); }
+  }
+  function v9Overlay() {
+    if (!R9) return false; const again = '<p>СТАРТ — ЕЩЁ РАЗ</p>';
+    if (mode === 'royale' && R9.res) { const p = R9.res.place; showOverlay(`<h2>${p === 1 ? 'ПОБЕДА!' : 'ТЫ<br>ВЫБЫЛ'}</h2><p>МЕСТО</p><p class="big">${p === 1 ? '🏆 1' : p} / 10</p><p>НОКАУТОВ: ${R9.ko}</p><p>+${R9.res.coins + R9.ko * 15} МОНЕТ</p>${again}`); return true; }
+    if (mode === 'color') { showOverlay(`<h2>ИГРА<br>ОКОНЧЕНА</h2><p>ОЧКИ</p><p class="big">${score}</p><p>🌈 ОДНОЦВЕТНЫХ ЛИНИЙ: ${R9.monoT}</p>${newRecord ? '<p class="blink">НОВЫЙ РЕКОРД!</p>' : `<p>РЕКОРД ${X9().best.color || 0}</p>`}${again}`); return true; }
+    return false;
+  }
+  function v9Hud() {
+    const bt = $('v9Bots'); if (!bt) return;
+    const inGame = view === 'game' && !arc && state !== 'idle', roy = inGame && mode === 'royale' && R9 && R9.bots;
+    bt.hidden = !roy;
+    if (!(inGame && R9 && (mode === 'royale' || mode === 'color'))) return;
+    const pn = $('v7Panel'), mob = $('v7Mob'); pn.hidden = false; mob.hidden = false;
+    const P = (ico, title, right, pct, sub, mobTxt, cls) => { $('v7pIco').textContent = ico; $('v7pTitle').textContent = title; $('v7pRight').textContent = right; $('v7pBar').style.width = Math.max(0, Math.min(100, pct)) + '%'; $('v7pSub').textContent = sub; mob.textContent = mobTxt; pn.dataset.kind = cls; };
+    const T = (h, d) => { $('gameTitle').innerHTML = h; $('gameDescription').textContent = d; };
+    if (roy) {
+      const al = royAlive();
+      P('🤖', `Осталось игроков: ${al + 1} из 10`, `💥 ${R9.ko}`, (9 - al) / 9 * 100, R9.inc ? `⚠️ Летит мусор: ${R9.inc} — собери линию, чтобы отбить!` : (R9.msg || 'Собирай 2+ линии — мусор полетит соперникам'), `🤖 ${al + 1}/10 💥${R9.ko}${R9.inc ? ' ⚠️' + R9.inc : ''}`, R9.inc ? 'boss' : 'royale');
+      pn.classList.toggle('charge', R9.inc > 0 && R9.incT > 2000);
+      $('icoMode').textContent = 'БОТЫ ' + (al + 1);
+      const now = performance.now();
+      if (now - v9BotsT > 250 || state === 'over') { v9BotsT = now; bt.innerHTML = R9.bots.map(b => `<div class="${b.alive ? (b.h > 14 ? 'hot' : '') : 'ko'}" title="${esc(b.n)}"><span>${b.alive ? b.a : '☠️'}</span><i><b style="height:${Math.min(100, b.h / 20 * 100)}%"></b></i><small>${esc(b.n)}</small></div>`).join(''); }
+      $('gameStatus').textContent = 'БИТВА С БОТАМИ';
+      if (state === 'over' && R9.res) T(R9.res.place === 1 ? 'ПОБЕДА<span>!</span>' : `${R9.res.place} МЕСТО<span>!</span>`, R9.res.place === 1 ? `Ты последний выживший! Нокаутов: ${R9.ko}. +${R9.res.coins + R9.ko * 15} монет.` : `Ты выбыл на ${R9.res.place} месте из 10. Нокаутов: ${R9.ko}. Попробуй ещё — собирай тетрисы, они бьют сильнее всего.`);
+      else if (state !== 'pause') T('БИТВА<span>!</span>', 'Ты и 9 ботов. 2 линии отправляют сопернику 1 ряд мусора, 3 линии — 2, тетрис — 4. Входящий мусор можно отбить, если быстро собрать линию.');
+    } else {
+      P('🌈', `Одноцветных линий: ${R9.monoT}`, `рекорд ${format(X9().best.color || 0)}`, Math.min(100, R9.monoT * 10), 'Линия одного цвета — очки ×5, почти одного (7+) — ×2', `🌈 ${R9.monoT}`, 'color');
+      $('icoMode').textContent = 'ЦВЕТ';
+      if (state !== 'over' && state !== 'pause') T('ЦВЕТНЫЕ <span>ЛИНИИ!</span>', 'Фигуры падают сериями по 2–3 одинаковых. Собери линию из кубиков одного цвета — очки ×5 и +10 монет.');
+    }
+  }
+  function v9ModeInfo() {
+    const S9 = X9().roy, r = $('modeBestRoyale'), c = $('modeBestColor');
+    if (r) r.textContent = S9.games ? `Побед: ${S9.wins || 0} из ${S9.games} · лучшее место: ${S9.best || '—'} · нокаутов: ${S9.kos || 0}` : 'Ещё не играл — попробуй!';
+    if (c) c.textContent = X9().best.color ? `Рекорд: ${format(X9().best.color)} очков` : 'Рекорда пока нет';
+  }
+
+  /* ---------- 3. Лиги недели ---------- */
+  var LG = [['bronze', 'Бронза', '🥉'], ['silver', 'Серебро', '🥈'], ['gold', 'Золото', '🥇'], ['sapphire', 'Сапфир', '💎'], ['ruby', 'Рубин', '🔴'], ['diamond', 'Алмаз', '💠']];
+  var LG_T = [[150, 900], [400, 1600], [800, 2600], [1300, 3600], [2000, 5000], [3000, 7000]];
+  var LG_PRIZE = [300, 200, 150, 80, 80, 40, 40, 40, 40, 40, 20, 20, 20, 20, 20];
+  function lgBots(wk, tier) {
+    const r = seeded('league_' + wk + '_' + tier), names = BOT_N.slice();
+    for (let i = names.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; }
+    const [lo, hi] = LG_T[tier] || LG_T[0];
+    return names.slice(0, 14).map(n => ({n, a:AVATARS[Math.floor(r() * 20)], tg:lo + (hi - lo) * Math.pow(r(), 1.25), ex:.7 + r() * .7}));
+  }
+  function lgRows(wk, tier, pts, fin) {
+    const f = fin ? 1 : Math.max(0, Math.min(1, (Date.now() - new Date(wk + 'T00:00:00').getTime()) / (7 * DAY_MS)));
+    const sl = activeSlot() || {name:'Ты', avatar:'🙂'};
+    const rows = lgBots(wk, tier).map(b => ({n:b.n, a:b.a, p:Math.round(b.tg * Math.pow(Math.floor(f * 84) / 84, b.ex))}));
+    rows.push({n:sl.name, a:sl.avatar, p:pts, me:1, sl});
+    return rows.sort((a, b) => b.p - a.p || (a.me ? -1 : b.me ? 1 : 0));
+  }
+  function lgState() {
+    const L = X9().league, wk = weekKey();
+    if (!L.wk) { L.wk = wk; L.tier = 0; L.pts = 0; }
+    if (L.wk !== wk) {
+      const rows = lgRows(L.wk, L.tier, L.pts, 1), place = rows.findIndex(r => r.me) + 1, from = L.tier; let to = from;
+      if (place <= 3 && from < LG.length - 1) to++; else if (place >= 13 && from > 0) to--;
+      L.last = {wk:L.wk, place, from, to, coins:LG_PRIZE[place - 1] || 20, got:0}; L.tier = to; L.wk = wk; L.pts = 0; saveProfile();
+    }
+    return L;
+  }
+  function lgAdd(n) { if (n > 0) { lgState().pts += Math.round(n); } }
+  function lgPlace() { const L = lgState(); return lgRows(L.wk, L.tier, L.pts).findIndex(r => r.me) + 1; }
+  function lgRender() {
+    const L = lgState(), T = LG[L.tier], rows = lgRows(L.wk, L.tier, L.pts), me = rows.findIndex(r => r.me) + 1;
+    const end = new Date(L.wk + 'T00:00:00'); end.setDate(end.getDate() + 7); const left = Math.max(0, end - Date.now()), dd = Math.floor(left / DAY_MS), hh = Math.floor(left / 3600000) % 24;
+    let h = '';
+    if (L.last && !L.last.got) {
+      const up = L.last.to > L.last.from, dn = L.last.to < L.last.from, nm = LG[L.last.to][1];
+      h += `<div class="chal-res ${dn ? 'bad' : 'good'} v9-lglast"><span class="cr-ico">${up ? '⬆️' : dn ? '⬇️' : '🏅'}</span><div><b>Прошлая неделя: ${L.last.place} место</b><small>${up ? `Повышение! Теперь ты в лиге «${nm}».` : dn ? `Понижение до лиги «${nm}». На этой неделе отыграешься!` : `Остаёшься в лиге «${nm}».`}</small></div><button class="v6-btn pri" id="v9LgClaim">ЗАБРАТЬ +${L.last.coins}</button></div>`;
+    }
+    h += `<div class="v9-lghero" data-t="${L.tier}"><div class="lg-ico">${T[2]}</div><div><small>ЛИГА НЕДЕЛИ</small><b>${T[1].toUpperCase()}</b><em>Ты на <b>${me}</b> месте · очков: <b>${format(L.pts)}</b></em><span>⏳ До конца недели: ${dd} дн ${hh} ч</span></div></div>`;
+    h += `<div class="v9-lgsteps">${LG.map((t, i) => `<span class="${i === L.tier ? 'on' : i < L.tier ? 'done' : ''}">${t[2]}<small>${t[1]}</small></span>`).join('')}</div>`;
+    h += `<div class="v8-frlist v9-lgtab">${rows.map((o, i) => `<div class="${o.me ? 'me' : ''}${i < 3 && L.tier < LG.length - 1 ? ' up' : ''}${i >= 12 && L.tier > 0 ? ' down' : ''}"><em>${i + 1}</em><span class="ava">${o.me ? avaH(o.sl) : o.a}</span><b>${esc(o.n)}${o.me ? ' <i>это ты</i>' : ''}</b><strong>${format(o.p)}</strong></div>`).join('')}</div>`;
+    h += '<p class="quest-foot">⬆️ Первые 3 места переходят в лигу выше, ⬇️ последние 3 — опускаются. Очки лиги: 1 за линию, +3 за тетрис, +5 за каждую партию в тетрис, +3 за игру в «9999 в 1». Награда в конце недели: 1 место — 300 монет, 2 — 200, 3 — 150, остальным — от 20 до 80.</p>';
+    $('v9LgBox').innerHTML = h;
+  }
+  function lgOpen() { lgRender(); $('v9LgDialog').showModal(); }
+
+  /* ---------- 4. Конструктор уровней ---------- */
+  var EDC = {I:'#3bc9db', J:'#4263eb', L:'#ff922b', O:'#fcc419', S:'#51cf66', T:'#cc5de8', Z:'#ff6b6b', G:'#868e96'};
+  function lvEnc(g) {
+    let s = '', prev = null, n = 0;
+    const flat = g.flat().map(v => v ? ('IJLOSTZ'.includes(v) ? v : 'G') : '.');
+    for (const c of flat.concat([null])) { if (c === prev) n++; else { if (prev !== null) s += prev + (n > 1 ? n : ''); prev = c; n = 1; } }
+    return s;
+  }
+  function lvDec(s) {
+    const g = emptyGrid(), flat = [], re = /([.IJLOSTZG])(\d*)/g; let m;
+    while ((m = re.exec(String(s || ''))) && flat.length < 200) { const k = m[2] ? Math.min(200, +m[2]) : 1; for (let i = 0; i < k; i++) flat.push(m[1] === '.' ? 0 : m[1]); }
+    for (let i = 0; i < 200 && i < flat.length; i++) g[Math.floor(i / COLS)][i % COLS] = flat[i];
+    return g;
+  }
+  function lvCheck(g) {
+    let n = 0;
+    for (let y = 0; y < ROWS; y++) { let c = 0; for (let x = 0; x < COLS; x++) if (g[y][x]) { c++; if (y < 4) return 'Верхние 4 ряда должны быть пустыми — там появляются фигуры.'; } if (c === COLS) return `Ряд ${ROWS - y} снизу заполнен целиком — оставь в нём хотя бы одну дырку.`; n += c; }
+    return n ? '' : 'Поставь хотя бы один кубик.';
+  }
+  function lvPack(L) { const b = btoa(unescape(encodeURIComponent(JSON.stringify({v:1, id:L.id, n:L.n, g:L.g, p:L.p, c:L.c, a:L.a})))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); return b + '-' + hash3(b); }
+  function lvUnpack(txt) {
+    const m = String(txt || '').replace(/\s+/g, '').match(/(?:BRICKL-|level=)([A-Za-z0-9_-]+)-([0-9A-Z]{3})(?![A-Za-z0-9_-])/); if (!m || hash3(m[1]) !== m[2]) return null;
+    try {
+      const o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))))); if (!o || o.v !== 1) return null;
+      const L = {id:String(o.id || '').slice(0, 40) || ('x' + Date.now().toString(36)), n:String(o.n || 'Уровень').slice(0, 20), g:Math.max(1, Math.min(8, o.g | 0)), p:Math.max(3, Math.min(60, o.p | 0)), c:String(o.c || '').slice(0, 600), a:String(o.a || 'Друг').slice(0, 18)};
+      return lvCheck(lvDec(L.c)) ? null : L;
+    } catch (e) { return null; }
+  }
+  var lvLink = L => (location.protocol === 'https:' ? location.origin + location.pathname : SITE8) + '#level=' + lvPack(L);
+  function lvShare(L) {
+    const link = lvLink(L), txt = `Пройди мой уровень «${L.n}» в Brick Club! 🎯 Собери ${L.g} ${plural(L.g, 'линию', 'линии', 'линий')} за ${L.p} фигур. Открой ссылку:`;
+    if (navigator.share) navigator.share({title:'Brick Club — уровень от друга', text:txt, url:link}).catch(() => {}); else copyText(txt + ' ' + link);
+  }
+  function v9LvRun() {
+    const L = X9().lvCur; if (!L) return null;
+    return {id:-1, custom:1, own:!!L.own, lid:L.id, name:L.n, rows:L.g, w:0, col:0, goal:L.g, pieces:L.p, grid:lvDec(L.c), used:0, lines:0};
+  }
+  function v9LvWin(st) {
+    const stars = st.used <= st.goal + 2 ? 3 : st.used <= st.goal + 5 ? 2 : 1, V = X9();
+    V.lvStars[st.lid] = Math.max(V.lvStars[st.lid] || 0, stars);
+    st.pay = 0; if (!st.own && !V.lvPaid[st.lid]) { V.lvPaid[st.lid] = 1; st.pay = 30; earnCoins(30); }
+    addXp(30); toast(`✏️ Уровень «${st.name}» пройден! ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}${st.pay ? ' +30 монет' : ''}`); speak('Уровень пройден'); confetti();
+  }
+  function lvPlay(L, own) {
+    const sl = activeSlot(); if (!sl) { setView('saves'); toast('Сначала создай сохранение'); return; }
+    X9().lvCur = {id:L.id, n:L.n, g:L.g, p:L.p, c:L.c, a:L.a, own:own ? 1 : 0}; saveProfile();
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    playSlot(sl.id, true, 'puzzle', -1);
+    setTimeout(() => toast(`✏️ «${L.n}»: собери ${L.g} ${plural(L.g, 'линию', 'линии', 'линий')} за ${L.p} фигур`), 400);
+  }
+  function edNew() { v9Ed = {g:emptyGrid(), col:'L', erase:false, name:'', goal:2, pieces:15, id:null}; }
+  function edFromLevel(L) { v9Ed = {g:lvDec(L.c), col:'L', erase:false, name:L.n, goal:L.g, pieces:L.p, id:L.id}; }
+  function edLevel() { const sl = activeSlot(); return {id:v9Ed.id || 'draft', n:($('v9EdName') ? $('v9EdName').value.trim() : v9Ed.name) || 'Мой уровень', g:v9Ed.goal, p:v9Ed.pieces, c:lvEnc(v9Ed.g), a:sl ? sl.name : 'Игрок'}; }
+  function edDraw() {
+    const c = $('v9EdCan'); if (!c) return; const x = c.getContext('2d'), S = c.width / COLS;
+    x.fillStyle = '#10141c'; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = 'rgba(255,107,107,.10)'; x.fillRect(0, 0, c.width, S * 4);
+    for (let r = 0; r < ROWS; r++) for (let q = 0; q < COLS; q++) {
+      const v = v9Ed.g[r][q]; x.strokeStyle = 'rgba(255,255,255,.07)'; x.strokeRect(q * S + .5, r * S + .5, S - 1, S - 1);
+      if (v) { x.fillStyle = EDC[v] || EDC.G; x.fillRect(q * S + 1.5, r * S + 1.5, S - 3, S - 3); x.fillStyle = 'rgba(255,255,255,.25)'; x.fillRect(q * S + 1.5, r * S + 1.5, S - 3, 3); }
+    }
+    x.strokeStyle = 'rgba(255,107,107,.5)'; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(0, S * 4 + .5); x.lineTo(c.width, S * 4 + .5); x.stroke(); x.setLineDash([]);
+  }
+  function edPtr(e) {
+    const c = $('v9EdCan'); if (!c || !v9Ed) return;
+    if (e.type === 'pointerup' || e.type === 'pointercancel') { v9Ed.drag = null; return; }
+    if (e.type === 'pointermove' && !v9Ed.drag) return;
+    e.preventDefault();
+    const r = c.getBoundingClientRect(), q = Math.floor((e.clientX - r.left) / r.width * COLS), y = Math.floor((e.clientY - r.top) / r.height * ROWS);
+    if (q < 0 || q >= COLS || y < 0 || y >= ROWS) return;
+    if (y < 4) { if (e.type === 'pointerdown') edMsg('Верхние 4 ряда — для падающих фигур, здесь рисовать нельзя.', 1); return; }
+    if (e.type === 'pointerdown') { try { c.setPointerCapture(e.pointerId); } catch (_) {} v9Ed.drag = (v9Ed.erase || v9Ed.g[y][q] === v9Ed.col) ? 'erase' : 'paint'; }
+    const nv = v9Ed.drag === 'erase' ? 0 : v9Ed.col; if (v9Ed.g[y][q] === nv) return;
+    v9Ed.g[y][q] = nv; tone(nv ? 620 : 380, .02, .02); edDraw();
+    if (v9Ed.g[y].every(Boolean)) edMsg(`Ряд ${ROWS - y} заполнен целиком — оставь в нём дырку, иначе уровень не сохранится.`, 1); else edMsg('');
+  }
+  function edMsg(t, bad) { const m = $('v9EdMsg'); if (m) m.innerHTML = t ? `<div class="chal-res ${bad ? 'bad' : 'good'}"><div><b>${t}</b></div></div>` : ''; }
+  function edRandom() {
+    const g = emptyGrid(), rows = 2 + Math.floor(Math.random() * 4), K = 'IJLOSTZ';
+    for (let r = 0; r < rows; r++) { const y = ROWS - 1 - r, holes = new Set([Math.floor(Math.random() * COLS)]); if (Math.random() < .35) holes.add(Math.floor(Math.random() * COLS)); const k = K[Math.floor(Math.random() * 7)]; for (let x = 0; x < COLS; x++) if (!holes.has(x)) g[y][x] = k; }
+    for (let i = 0; i < 4; i++) { const x = Math.floor(Math.random() * COLS), y = ROWS - rows - 1; if (Math.random() < .6) g[y][x] = 'G'; }
+    v9Ed.g = g; v9Ed.goal = Math.min(8, rows); v9Ed.pieces = 6 + rows * 4; edRender();
+  }
+  function edRender() {
+    const V = X9(); document.querySelectorAll('#v9EdTabs [data-ed]').forEach(b => b.classList.toggle('on', b.dataset.ed === v9EdTab));
+    if (!v9Ed) edNew(); let h = '';
+    if (v9EdTab === 'new') {
+      h = `<div class="v9-ed"><div class="v9-edcan"><canvas id="v9EdCan" width="220" height="440"></canvas></div><div class="v9-edside">
+        <label class="field-label" for="v9EdName">НАЗВАНИЕ УРОВНЯ</label><input class="text-input" id="v9EdName" maxlength="20" autocomplete="off" placeholder="Например: Хитрая яма" value="${esc(v9Ed.name)}">
+        <label class="field-label">КРАСКА</label><div class="v9-pal" id="v9EdPal">${'IJLOSTZG'.split('').map(k => `<button data-k="${k}" style="--c:${EDC[k]}" class="${!v9Ed.erase && k === v9Ed.col ? 'on' : ''}" aria-label="Цвет ${k}"></button>`).join('')}<button data-k="0" class="er${v9Ed.erase ? ' on' : ''}" aria-label="Ластик">🧽</button></div>
+        <div class="v9-edrow"><label>🎯 Собрать линий<select class="set-select" id="v9EdGoal">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option value="${n}"${n === v9Ed.goal ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+        <label>🧱 Фигур в запасе<select class="set-select" id="v9EdPcs">${[5, 8, 10, 12, 15, 20, 25, 30, 40].map(n => `<option value="${n}"${n === v9Ed.pieces ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
+        <div class="v6-row"><button class="v6-btn" id="v9EdRand">🎲 СЛУЧАЙНЫЙ</button><button class="v6-btn" id="v9EdClear">🗑 ОЧИСТИТЬ</button>${v9Ed.id ? '<button class="v6-btn" id="v9EdNew">✨ НОВЫЙ</button>' : ''}</div>
+        <div class="v6-row"><button class="v6-btn pri" id="v9EdPlay">▶ ИГРАТЬ</button><button class="v6-btn" id="v9EdSave">💾 ${v9Ed.id ? 'СОХРАНИТЬ ИЗМЕНЕНИЯ' : 'СОХРАНИТЬ'}</button><button class="v6-btn" id="v9EdShare">📤 ОТПРАВИТЬ</button></div>
+        <div id="v9EdMsg"></div>
+        <p class="quest-foot">Рисуй кубики пальцем или мышкой. Нажми на кубик того же цвета — он сотрётся. Верхние 4 ряда оставь пустыми — там появляются фигуры. Друг получит уровень по ссылке и сможет его пройти.</p></div></div>`;
+    } else if (v9EdTab === 'mine') {
+      h = V.lvMine.length ? `<div class="v9-lvlist">${V.lvMine.map(L => lvCard(L, 'mine')).join('')}</div>` : '<div class="lb-empty">✏️ Своих уровней пока нет. Открой вкладку «Создать», нарисуй поле и нажми «Сохранить».</div>';
+    } else {
+      h = `<p class="dlg-sub">Вставь <b>код</b> (начинается с BRICKL-) или <b>ссылку</b> на уровень, которую прислал друг.</p><textarea class="code-area" id="v9LvIn" rows="2" placeholder="BRICKL-... или https://...#level=..."></textarea><div class="v6-row"><button class="v6-btn pri" id="v9LvAdd">➕ ДОБАВИТЬ УРОВЕНЬ</button></div><div id="v9LvMsg"></div>`;
+      h += V.lvFr.length ? `<div class="v9-lvlist">${V.lvFr.map(L => lvCard(L, 'fr')).join('')}</div>` : '<div class="lb-empty">👥 Уровней от друзей пока нет. Попроси друга нарисовать уровень и прислать ссылку. За первое прохождение каждого — +30 монет!</div>';
+    }
+    $('v9EdBody').innerHTML = h;
+    if (v9EdTab === 'new') edDraw();
+    $('qEditorSub').textContent = V.lvMine.length ? `${V.lvMine.length} ${plural(V.lvMine.length, 'уровень', 'уровня', 'уровней')}` : 'свои уровни';
+  }
+  function lvCard(L, kind) {
+    const st = X9().lvStars[L.id] || 0, g = lvDec(L.c);
+    const mini = g.slice(4).map(r => r.map(v => `<i${v ? ` style="background:${EDC[v] || EDC.G}"` : ''}></i>`).join('')).join('');
+    return `<div class="v9-lvcard"><div class="v9-lvmini">${mini}</div><div class="lv-txt"><b>${esc(L.n)}</b><small>🎯 ${L.g} ${plural(L.g, 'линия', 'линии', 'линий')} · 🧱 ${L.p} фигур${kind === 'fr' ? ` · автор: ${esc(L.a)}` : ''}</small><em>${st ? '★'.repeat(st) + '☆'.repeat(3 - st) : 'ещё не пройден'}${kind === 'fr' && !X9().lvPaid[L.id] ? ' · 🪙 +30 за первое прохождение' : ''}</em></div>
+      <div class="lv-btns"><button class="v6-btn pri" data-lvp="${esc(L.id)}" data-k="${kind}">▶</button>${kind === 'mine' ? `<button class="v6-btn" data-lve="${esc(L.id)}" aria-label="Изменить">✏️</button><button class="v6-btn" data-lvs="${esc(L.id)}" aria-label="Отправить">📤</button>` : ''}<button class="v6-btn" data-lvd="${esc(L.id)}" data-k="${kind}" aria-label="Удалить">🗑</button></div></div>`;
+  }
+  function edSave() {
+    const err = lvCheck(v9Ed.g); if (err) { edMsg(err, 1); return null; }
+    const V = X9(), L = edLevel();
+    if (v9Ed.id) { const i = V.lvMine.findIndex(x => x.id === v9Ed.id); if (i >= 0) { V.lvMine[i] = Object.assign(V.lvMine[i], L, {ts:Date.now()}); saveProfile(); edMsg('💾 Изменения сохранены!'); return V.lvMine[i]; } }
+    if (V.lvMine.length >= 30) { edMsg('Уровней уже 30 — удали какой-нибудь в «Моих уровнях».', 1); return null; }
+    L.id = X8().uid + '.' + Date.now().toString(36); L.ts = Date.now(); V.lvMine.unshift(L); v9Ed.id = L.id; saveProfile();
+    edMsg('💾 Уровень сохранён! Его можно найти в «Моих уровнях».'); tone(784, .06, .05); tone(1046, .1, .05, .08); return L;
+  }
+  function lvAddFrom(txt, quiet) {
+    const L = lvUnpack(txt), F = X9().lvFr;
+    if (!L) { if (!quiet) { const m = $('v9LvMsg'); if (m) m.innerHTML = '<div class="chal-res bad"><div><b>🤔 Код уровня не распознан. Скопируй его целиком (начинается с BRICKL-) или вставь ссылку.</b></div></div>'; } return null; }
+    if (X9().lvMine.some(x => x.id === L.id)) { toast('🙂 Это твой собственный уровень — он уже есть в «Моих уровнях»'); return null; }
+    const i = F.findIndex(x => x.id === L.id); if (i >= 0) F.splice(i, 1);
+    F.unshift(Object.assign(L, {ts:Date.now()})); if (F.length > 40) F.length = 40; saveProfile();
+    if (!quiet) { toast(`✏️ Уровень «${L.n}» от ${L.a} добавлен!`); v9EdTab = 'fr'; edRender(); }
+    return L;
+  }
+  function edOpen(tab) { if (tab) v9EdTab = tab; if (!v9Ed) edNew(); edRender(); if (!$('v9EdDialog').open) $('v9EdDialog').showModal(); }
+  function v9LinkCheck() {
+    const m = location.hash.match(/level=([A-Za-z0-9_-]+-[0-9A-Z]{3})/); if (!m) return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    const L = lvUnpack('level=' + m[1]); if (!L) { setTimeout(() => toast('🤔 Ссылка на уровень повреждена — попроси прислать ещё раз'), 3000); return; }
+    let tries = 0; const t = setInterval(() => {
+      tries++; if (tries > 90) { clearInterval(t); return; } if (document.querySelector('dialog[open]') || $('splash')) return; clearInterval(t);
+      if (X9().lvMine.some(x => x.id === L.id)) { toast('🙂 Это твой собственный уровень — отправь ссылку другу!'); return; }
+      const saved = lvAddFrom('level=' + m[1], true) || L;
+      askConfirm('УРОВЕНЬ ОТ ДРУГА', `«${saved.n}» — автор ${saved.a}. Цель: собрать ${saved.g} ${plural(saved.g, 'линию', 'линии', 'линий')} за ${saved.p} фигур. Уровень сохранён в «Конструкторе» → «От друзей».`, '▶ ИГРАТЬ', () => lvPlay(saved, false));
+    }, 1000);
+  }
+
+  /* ---------- 5. Ретро-викторина ---------- */
+  var QZ = [
+    [['Кто в «Ну, погоди!» гонялся за Зайцем?', 'Хто в «Ну, постривай!» ганявся за Зайцем?', 'Who chased the Hare in "Nu, Pogodi!"?'], ['Волк', 'Вовк', 'The Wolf'], ['Лиса', 'Лисиця', 'The Fox'], ['Медведь', 'Ведмідь', 'The Bear'], ['Кот', 'Кіт', 'The Cat']],
+    [['В каком году вышла первая серия «Ну, погоди!»?', 'У якому році вийшла перша серія «Ну, постривай!»?', 'When was the first "Nu, Pogodi!" episode released?'], '1969', '1975', '1961', '1982'],
+    [['Кто придумал тетрис?', 'Хто придумав тетріс?', 'Who invented Tetris?'], ['Алексей Пажитнов', 'Олексій Пажитнов', 'Alexey Pajitnov'], ['Билл Гейтс', 'Білл Гейтс', 'Bill Gates'], ['Стив Джобс', 'Стів Джобс', 'Steve Jobs'], ['Сигэру Миямото', 'Сігеру Міямото', 'Shigeru Miyamoto']],
+    [['В каком году появился тетрис?', 'У якому році з’явився тетріс?', 'In what year was Tetris created?'], '1984', '1979', '1991', '1995'],
+    [['Сколько клеток в ширину стакан классического тетриса?', 'Скільки клітинок завширшки склянка класичного тетрісу?', 'How many cells wide is the classic Tetris well?'], '10', '8', '12', '15'],
+    [['Какую фигуру ждут, чтобы сделать тетрис — 4 линии сразу?', 'Яку фігуру чекають, щоб зробити тетріс — 4 лінії одразу?', 'Which piece do you wait for to score a Tetris (4 lines)?'], ['Палку', 'Палицю', 'The I-bar'], ['Квадрат', 'Квадрат', 'The square'], ['Зигзаг', 'Зигзаг', 'The zigzag'], ['Букву Т', 'Літеру Т', 'The T-piece']],
+    [['Как назывался карманный автомат, где Волк ловит яйца?', 'Як називався кишеньковий автомат, де Вовк ловить яйця?', 'What was the handheld game where the Wolf catches eggs?'], ['«Электроника»', '«Електроніка»', '"Elektronika"'], ['«Денди»', '«Денді»', '"Dendy"'], ['«Тамагочи»', '«Тамагочі»', '"Tamagotchi"'], ['«Спектрум»', '«Спектрум»', '"Spectrum"']],
+    [['Сколько разбитых яиц заканчивали игру в «Электронике»?', 'Скільки розбитих яєць закінчували гру в «Електроніці»?', 'How many broken eggs ended the game on "Elektronika"?'], '3', '5', '1', '10'],
+    [['Приставка «Денди» — это копия какой приставки?', 'Приставка «Денді» — це копія якої приставки?', 'The "Dendy" console was a clone of which console?'], ['Nintendo (Famicom)', 'Nintendo (Famicom)', 'Nintendo (Famicom)'], ['Sega Mega Drive', 'Sega Mega Drive', 'Sega Mega Drive'], ['Atari 2600', 'Atari 2600', 'Atari 2600'], ['PlayStation', 'PlayStation', 'PlayStation']],
+    [['Как зовут брата Марио?', 'Як звати брата Маріо?', 'What is the name of Mario’s brother?'], ['Луиджи', 'Луїджі', 'Luigi'], ['Варио', 'Варіо', 'Wario'], ['Тоад', 'Тоад', 'Toad'], ['Боузер', 'Боузер', 'Bowser']],
+    [['Как зовут синего ёжика из игр Sega?', 'Як звати синього їжачка з ігор Sega?', 'What is the name of Sega’s blue hedgehog?'], ['Соник', 'Сонік', 'Sonic'], ['Тейлз', 'Тейлз', 'Tails'], ['Наклз', 'Наклз', 'Knuckles'], ['Крэш', 'Креш', 'Crash']],
+    [['В какой игре на «Денди» стреляли световым пистолетом по уткам?', 'У якій грі на «Денді» стріляли світловим пістолетом по качках?', 'Which Dendy/NES game had you shoot ducks with a light gun?'], 'Duck Hunt', 'Contra', 'Battletoads', 'Tetris'],
+    [['Как называлась игра про танчики на «Денди»?', 'Як називалася гра про танчики на «Денді»?', 'What was the tank game on Dendy/NES called?'], 'Battle City', 'Road Fighter', 'Pac-Man', 'Contra'],
+    [['Что давал код «вверх, вверх, вниз, вниз, влево, вправо, влево, вправо, B, A» в Contra?', 'Що давав код «вгору, вгору, вниз, вниз, вліво, вправо, вліво, вправо, B, A» у Contra?', 'What did the code "up, up, down, down, left, right, left, right, B, A" give in Contra?'], ['30 жизней', '30 життів', '30 lives'], ['Вертолёт', 'Гелікоптер', 'A helicopter'], ['Бесконечные патроны', 'Нескінченні набої', 'Infinite ammo'], ['Нового героя', 'Нового героя', 'A new hero']],
+    [['Что ест Pac-Man?', 'Що їсть Pac-Man?', 'What does Pac-Man eat?'], ['Точки', 'Крапки', 'Dots'], ['Яблоки', 'Яблука', 'Apples'], ['Монеты', 'Монети', 'Coins'], ['Звёзды', 'Зірки', 'Stars']],
+    [['Как звали червяка-героя игры на Sega?', 'Як звали черв’яка-героя гри на Sega?', 'What was the name of the earthworm hero on Sega?'], ['Джим', 'Джим', 'Jim'], ['Боб', 'Боб', 'Bob'], ['Сэм', 'Сем', 'Sam'], ['Том', 'Том', 'Tom']],
+    [['Тамагочи — это…', 'Тамагочі — це…', 'A Tamagotchi is…'], ['Виртуальный питомец', 'Віртуальний улюбленець', 'A virtual pet'], ['Часы-калькулятор', 'Годинник-калькулятор', 'A calculator watch'], ['Плеер', 'Плеєр', 'A music player'], ['Пейджер', 'Пейджер', 'A pager']],
+    [['Из какой страны пришёл тамагочи?', 'З якої країни прийшов тамагочі?', 'Which country did the Tamagotchi come from?'], ['Япония', 'Японія', 'Japan'], ['США', 'США', 'USA'], ['Китай', 'Китай', 'China'], ['Германия', 'Німеччина', 'Germany']],
+    [['Какая фирма выпускала плеер Walkman?', 'Яка фірма випускала плеєр Walkman?', 'Which company made the Walkman?'], 'Sony', 'Nokia', 'Apple', 'Samsung'],
+    [['На телефонах какой фирмы прославилась игра «Змейка»?', 'На телефонах якої фірми прославилася гра «Змійка»?', 'Which phone brand made the game "Snake" famous?'], 'Nokia', 'Motorola', 'Siemens', 'Ericsson'],
+    [['Какой телефон называли «неубиваемым»?', 'Який телефон називали «невбиваним»?', 'Which phone was called "indestructible"?'], 'Nokia 3310', 'iPhone 4', 'Galaxy S', 'Motorola Razr'],
+    [['Чем перематывали магнитофонную кассету без магнитофона?', 'Чим перемотували магнітофонну касету без магнітофона?', 'What did people use to rewind a cassette without a player?'], ['Карандашом', 'Олівцем', 'A pencil'], ['Ложкой', 'Ложкою', 'A spoon'], ['Ключом', 'Ключем', 'A key'], ['Монеткой', 'Монеткою', 'A coin']],
+    [['Сколько цветов у классического кубика Рубика?', 'Скільки кольорів у класичного кубика Рубіка?', 'How many colours does a classic Rubik’s Cube have?'], '6', '4', '8', '9'],
+    [['Как в «Утиных историях» зовут богатого дядю?', 'Як у «Качиних історіях» звати багатого дядька?', 'What is the rich uncle’s name in "DuckTales"?'], ['Скрудж Макдак', 'Скрудж Макдак', 'Scrooge McDuck'], ['Дональд Дак', 'Дональд Дак', 'Donald Duck'], ['Гуфи', 'Гуфі', 'Goofy'], ['Микки Маус', 'Міккі Маус', 'Mickey Mouse']],
+    [['Кто такие Чип и Дейл?', 'Хто такі Чіп і Дейл?', 'What kind of animals are Chip and Dale?'], ['Бурундуки', 'Бурундуки', 'Chipmunks'], ['Белки', 'Білки', 'Squirrels'], ['Мыши', 'Миші', 'Mice'], ['Ежи', 'Їжаки', 'Hedgehogs']],
+    [['Как зовут мышку-изобретательницу из «Чипа и Дейла»?', 'Як звати мишку-винахідницю з «Чіпа і Дейла»?', 'What is the inventor mouse called in "Rescue Rangers"?'], ['Гаечка', 'Гаєчка', 'Gadget'], ['Ромашка', 'Ромашка', 'Daisy'], ['Кнопка', 'Кнопка', 'Button'], ['Пчёлка', 'Бджілка', 'Bee']],
+    [['Кто пел «Пусть бегут неуклюже пешеходы по лужам»?', 'Хто співав «Хай біжать незграбно пішоходи калюжами»?', 'Who sang "Let the pedestrians run clumsily through the puddles"?'], ['Крокодил Гена', 'Крокодил Гена', 'Gena the Crocodile'], ['Чебурашка', 'Чебурашка', 'Cheburashka'], ['Винни-Пух', 'Вінні-Пух', 'Winnie-the-Pooh'], ['Карлсон', 'Карлсон', 'Karlsson']],
+    [['Как звали кота из Простоквашино?', 'Як звали кота з Простоквашино?', 'What was the cat’s name in Prostokvashino?'], ['Матроскин', 'Матроскін', 'Matroskin'], ['Леопольд', 'Леопольд', 'Leopold'], ['Васька', 'Васька', 'Vaska'], ['Барсик', 'Барсик', 'Barsik']],
+    [['Как звали собаку из Простоквашино?', 'Як звали собаку з Простоквашино?', 'What was the dog’s name in Prostokvashino?'], ['Шарик', 'Шарик', 'Sharik'], ['Тузик', 'Тузик', 'Tuzik'], ['Бобик', 'Бобик', 'Bobik'], ['Полкан', 'Полкан', 'Polkan']],
+    [['Кто говорил: «Ребята, давайте жить дружно!»?', 'Хто казав: «Хлопці, давайте жити дружно!»?', 'Who said "Guys, let’s live in peace!"?'], ['Кот Леопольд', 'Кіт Леопольд', 'Leopold the Cat'], ['Кот Матроскин', 'Кіт Матроскін', 'Matroskin the Cat'], ['Волк', 'Вовк', 'The Wolf'], ['Чебурашка', 'Чебурашка', 'Cheburashka']],
+    [['Кого искал Ёжик в мультфильме «Ёжик в тумане»?', 'Кого шукав Їжачок у мультфільмі «Їжачок у тумані»?', 'Whom was the Hedgehog going to in "Hedgehog in the Fog"?'], ['Медвежонка', 'Ведмежа', 'The Bear Cub'], ['Зайца', 'Зайця', 'The Hare'], ['Белку', 'Білку', 'The Squirrel'], ['Лошадь', 'Коня', 'The Horse']],
+    [['Какая киевская студия сняла «Остров сокровищ» и «Как казаки…»?', 'Яка київська студія зняла «Острів скарбів» і «Як козаки…»?', 'Which Kyiv studio made "Treasure Island" and "How the Cossacks…"?'], ['«Киевнаучфильм»', '«Київнаукфільм»', 'Kievnauchfilm'], ['«Союзмультфильм»', '«Союзмультфільм»', 'Soyuzmultfilm'], ['Pixar', 'Pixar', 'Pixar'], ['Disney', 'Disney', 'Disney']],
+    [['Сколько казаков было в мультфильмах «Как казаки…»?', 'Скільки козаків було в мультфільмах «Як козаки…»?', 'How many Cossacks were in the "How the Cossacks…" cartoons?'], ['Три', 'Три', 'Three'], ['Два', 'Два', 'Two'], ['Пять', 'П’ять', 'Five'], ['Семь', 'Сім', 'Seven']],
+    [['Как называлась яхта капитана Врунгеля?', 'Як називалася яхта капітана Врунгеля?', 'What was Captain Vrungel’s yacht called?'], ['«Беда»', '«Біда»', '"Trouble"'], ['«Победа»', '«Перемога»', '"Victory"'], ['«Чайка»', '«Чайка»', '"Seagull"'], ['«Надежда»', '«Надія»', '"Hope"']],
+    [['Кто из этих зверей НЕ был среди Бременских музыкантов?', 'Хто з цих звірів НЕ був серед Бременських музикантів?', 'Which animal was NOT one of the Bremen Town Musicians?'], ['Корова', 'Корова', 'A cow'], ['Осёл', 'Віслюк', 'A donkey'], ['Пёс', 'Пес', 'A dog'], ['Петух', 'Півень', 'A rooster']],
+    [['Кто жил на крыше в известном мультфильме?', 'Хто жив на даху у відомому мультфільмі?', 'Who lived on the roof in the famous cartoon?'], ['Карлсон', 'Карлсон', 'Karlsson'], ['Домовёнок Кузя', 'Домовичок Кузя', 'Kuzya the house elf'], ['Винни-Пух', 'Вінні-Пух', 'Winnie-the-Pooh'], ['Чебурашка', 'Чебурашка', 'Cheburashka']],
+    [['Что показывали вкладыши из жвачки «Turbo»?', 'Що показували вкладиші з жуйки «Turbo»?', 'What did the "Turbo" gum wrappers show?'], ['Машины', 'Машини', 'Cars'], ['Влюблённых', 'Закоханих', 'Couples in love'], ['Футболистов', 'Футболістів', 'Footballers'], ['Динозавров', 'Динозаврів', 'Dinosaurs']],
+    [['Кого рисовали на вкладышах «Love is…»?', 'Кого малювали на вкладишах «Love is…»?', 'Who was drawn on the "Love is…" wrappers?'], ['Влюблённую парочку', 'Закохану парочку', 'A couple in love'], ['Утят', 'Каченят', 'Ducklings'], ['Гонщиков', 'Гонщиків', 'Racers'], ['Супергероев', 'Супергероїв', 'Superheroes']],
+    [['Сколько стоил стакан газировки с сиропом в автомате?', 'Скільки коштувала склянка газованої води з сиропом в автоматі?', 'How much did a glass of soda with syrup cost in a vending machine?'], ['3 копейки', '3 копійки', '3 kopecks'], ['1 копейку', '1 копійку', '1 kopeck'], ['5 копеек', '5 копійок', '5 kopecks'], ['10 копеек', '10 копійок', '10 kopecks']],
+    [['На какой машине путешествовали во времени в «Назад в будущее»?', 'На якій машині подорожували в часі у «Назад у майбутнє»?', 'Which car travelled in time in "Back to the Future"?'], 'DeLorean', 'Ferrari', 'Mustang', 'Lada'],
+    [['Чей это знаменитый танцевальный шаг — «лунная походка»?', 'Чий це знаменитий танцювальний крок — «місячна хода»?', 'Whose famous dance move is the "moonwalk"?'], ['Майкла Джексона', 'Майкла Джексона', 'Michael Jackson'], ['Элвиса Пресли', 'Елвіса Преслі', 'Elvis Presley'], ['Мадонны', 'Мадонни', 'Madonna'], ['Фредди Меркьюри', 'Фредді Мерк’юрі', 'Freddie Mercury']],
+    [['Кто сказал знаменитое «I’ll be back»?', 'Хто сказав знамените «I’ll be back»?', 'Who said the famous "I’ll be back"?'], ['Терминатор', 'Термінатор', 'The Terminator'], ['Рэмбо', 'Рембо', 'Rambo'], ['Рокки', 'Роккі', 'Rocky'], ['Бэтмен', 'Бетмен', 'Batman']],
+    [['Как назывался домашний компьютер, игры на который грузили с кассеты?', 'Як називався домашній комп’ютер, ігри на який вантажили з касети?', 'Which home computer loaded games from cassette tapes?'], 'ZX Spectrum', 'iMac', 'Game Boy', 'PlayStation'],
+    [['Как в народе называли «Запорожец» ЗАЗ-965?', 'Як у народі називали «Запорожець» ЗАЗ-965?', 'What was the nickname of the ZAZ-965 "Zaporozhets"?'], ['«Горбатый»', '«Горбатий»', '"Hunchback"'], ['«Копейка»', '«Копійка»', '"Kopeck"'], ['«Буханка»', '«Буханка»', '"Loaf"'], ['«Девятка»', '«Дев’ятка»', '"Nine"']],
+    [['Как называли микроавтобус УАЗ-452?', 'Як називали мікроавтобус УАЗ-452?', 'What was the nickname of the UAZ-452 van?'], ['«Буханка»', '«Буханка»', '"Loaf"'], ['«Батон»', '«Батон»', '"Baguette"'], ['«Сухарь»', '«Сухар»', '"Rusk"'], ['«Каравай»', '«Коровай»', '"Round loaf"']],
+    [['В каком городе выпускали «Запорожцы»?', 'У якому місті випускали «Запорожці»?', 'In which city were "Zaporozhets" cars made?'], ['Запорожье', 'Запоріжжя', 'Zaporizhzhia'], ['Харьков', 'Харків', 'Kharkiv'], ['Луцк', 'Луцьк', 'Lutsk'], ['Кременчуг', 'Кременчук', 'Kremenchuk']]
+  ];
+  var LI = () => LANG === 'uk' ? 1 : LANG === 'en' ? 2 : 0;
+  var qzTxt = v => Array.isArray(v) ? (v[LI()] || v[0]) : String(v);
+  function qzState() { const Q = X9().quiz; if (Q.day !== dateKey()) { Q.day = dateKey(); Q.n = 0; } return Q; }
+  function qzRender() {
+    const Q = qzState(), B = $('v9QuizBox'); clearTimeout(v9QzT);
+    if (!v9Qz || v9Qz.st === 'home') {
+      B.innerHTML = `<div class="v9-qzhero"><div class="qz-ico">🧠</div><div><b>РЕТРО-ВИКТОРИНА</b><small>10 вопросов про мультики, приставки, машины и игры 80-х и 90-х. На каждый вопрос — 15 секунд.</small></div></div>
+        <div class="v9-qzstats"><span>Сегодня с наградой: <b>${Math.min(3, Q.n || 0)} из 3</b></span><span>Лучший результат: <b>${Q.best || 0} из 10</b></span><span>Всего правильных: <b>${format(Q.right || 0)}</b></span></div>
+        <p class="dlg-sub">За каждый правильный ответ — +5 монет, за 10 из 10 — ещё +50. Награда даётся за первые 3 игры в день, дальше можно играть просто так.</p>
+        <div class="v6-row"><button class="v6-btn pri" id="v9QzGo">▶ НАЧАТЬ</button></div>`;
+      return;
+    }
+    if (v9Qz.st === 'end') {
+      const r = v9Qz.right; B.innerHTML = `<div class="v9-qzend"><div class="qz-big">${r === 10 ? '🏆' : r >= 7 ? '🥳' : r >= 4 ? '🙂' : '🤓'}</div><b>${r} из 10</b><p>${r === 10 ? 'Идеально! Настоящий знаток 90-х!' : r >= 7 ? 'Отлично! Почти всё помнишь.' : r >= 4 ? 'Неплохо! Есть что вспомнить.' : 'Ничего, в следующий раз получится лучше!'}</p>${v9Qz.coins ? `<p class="gold">+${v9Qz.coins} монет</p>` : '<p>Эта игра — без награды (3 игры за день уже были).</p>'}</div><div class="v6-row"><button class="v6-btn pri" id="v9QzGo">🔁 ЕЩЁ РАЗ</button></div>`;
+      return;
+    }
+    const q = v9Qz.list[v9Qz.i];
+    B.innerHTML = `<div class="v9-qzhead"><span>Вопрос ${v9Qz.i + 1} из 10</span><span>✅ ${v9Qz.right}</span></div><div class="v9-qzbar"><i></i></div>
+      <h3 class="v9-qzq">${esc(qzTxt(q.q))}</h3><div class="v9-qzans">${q.o.map((o, j) => `<button data-qa="${j}">${esc(qzTxt(o))}</button>`).join('')}</div>`;
+    v9QzT = setTimeout(() => qzAnswer(-1), 15000);
+  }
+  function qzStart() {
+    const Q = qzState(), pool = QZ.slice().sort(() => Math.random() - .5).slice(0, 10);
+    v9Qz = {st:'q', i:0, right:0, paid:(Q.n || 0) < 3, list:pool.map(x => { const o = x.slice(1).map((v, j) => ({v, ok:j === 0})).sort(() => Math.random() - .5); return {q:x[0], o:o.map(z => z.v), ok:o.findIndex(z => z.ok)}; })};
+    Q.n = (Q.n || 0) + 1; saveProfile(); tone(660, .05, .04); qzRender();
+  }
+  function qzAnswer(j) {
+    if (!v9Qz || v9Qz.st !== 'q' || v9Qz.lock) return; v9Qz.lock = 1; clearTimeout(v9QzT);
+    const q = v9Qz.list[v9Qz.i], ok = j === q.ok;
+    document.querySelectorAll('#v9QuizBox [data-qa]').forEach(b => { const k = +b.dataset.qa; b.disabled = true; if (k === q.ok) b.classList.add('ok'); else if (k === j) b.classList.add('bad'); });
+    const bar = document.querySelector('#v9QuizBox .v9-qzbar'); if (bar) bar.classList.add('stop');
+    if (ok) { v9Qz.right++; tone(880, .06, .05); tone(1175, .08, .05, .07); } else { tone(220, .18, .05); vib(60); if (j < 0) toast('⏰ Время вышло!'); }
+    setTimeout(() => {
+      v9Qz.lock = 0; v9Qz.i++;
+      if (v9Qz.i >= v9Qz.list.length) {
+        const Q = qzState(), r = v9Qz.right; v9Qz.st = 'end'; v9Qz.coins = v9Qz.paid ? r * 5 + (r === 10 ? 50 : 0) : 0;
+        if (v9Qz.coins) { addCoins(v9Qz.coins); fxWallet(); } Q.best = Math.max(Q.best || 0, r); Q.right = (Q.right || 0) + r; Q.games = (Q.games || 0) + 1; lgAdd(r); saveProfile();
+        if (r === 10) { confetti(80); speak('Идеально! Десять из десяти'); } else if (r >= 7) confetti(30); sfx.level();
+      }
+      qzRender();
+    }, 1200);
+  }
+  function qzOpen() { v9Qz = {st:'home'}; qzRender(); $('v9QuizDialog').showModal(); }
+
+  /* ---------- 6. Дни рождения игроков ---------- */
+  var MON_G = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  function bdOf(sl) { const b = sl && X9().bdays[sl.id]; return /^\d\d-\d\d$/.test(b || '') ? b : ''; }
+  function bdTxt(b) { const [m, d] = b.split('-').map(Number); return d + ' ' + MON_G[m - 1]; }
+  function bdDays(b) { const now = evDate(); now.setHours(0, 0, 0, 0); const [m, d] = b.split('-').map(Number); let t = new Date(now.getFullYear(), m - 1, d); if (t < now) t = new Date(now.getFullYear() + 1, m - 1, d); return Math.round((t - now) / DAY_MS); }
+  function v9BdChip(sl) { const b = bdOf(sl); if (!b) return ''; const n = bdDays(b); return `<span class="v9-bdchip${n === 0 ? ' today' : ''}" title="День рождения">🎂 ${n === 0 ? 'сегодня!' : bdTxt(b)}</span>`; }
+  function v9BdCheck() {
+    const sl = activeSlot(), b = bdOf(sl), today = !!b && bdDays(b) === 0;
+    document.body.classList.toggle('v9-mybday', today);
+    if (!today) return;
+    const y = evDate().getFullYear(), G = X9().bdGot; if (G[sl.id] === y) return;
+    if (document.querySelector('dialog[open]') || $('splash')) { setTimeout(v9BdCheck, 3000); return; }
+    G[sl.id] = y; let gift = '+500 монет';
+    if (!profile.owned.includes('cake')) { profile.owned.push('cake'); try { applySkinStyles(); } catch (e) {} gift += ' и скин «Праздничный торт»'; } else { addCoins(250); gift = '+750 монет'; }
+    addCoins(500); saveProfile(); updateProfileUI();
+    $('v9BdText').innerHTML = `С днём рождения, <b>${esc(sl.name)}</b>! 🎉<br>Подарок от Brick Club: <b>${gift}</b>.`;
+    $('v9BdDialog').showModal(); confetti(120); fxBanner('С ДНЁМ РОЖДЕНИЯ!', 'gold');
+    [[392, .18], [392, .18], [440, .36], [392, .36], [523, .36], [494, .7]].reduce((t, [f, d]) => { tone(f, d, .05, t); return t + d + .04; }, 0);
+    setTimeout(() => speak(`С днём рождения, ${sl.name}!`), 2600);
+  }
+  function v9Cake() {
+    const dv = $('device'); if (!dv || dv.querySelector('.v9-cake')) return;
+    const c = document.createElement('div'); c.className = 'v9-cake'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<span>🎂</span><i></i><i></i><i></i>'; dv.appendChild(c);
+  }
+
+  /* ---------- 7. Своё фото ---------- */
+  var PH_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+  function avaH(sl) { const p = sl && sl.id && X9().photos[sl.id]; return p && PH_RE.test(p) ? `<img class="ava-img" src="${p}" alt="">` : esc(sl ? sl.avatar : '🙂'); }
+  function v9NickAva() { const p = v9Pend !== undefined ? v9Pend : X9().photos[nickSlot]; return p && PH_RE.test(p) ? `<img class="ava-img" src="${p}" alt="">` : esc(nickAva); }
+  function v9NickOpen(id) {
+    v9Pend = undefined; const b = X9().bdays[id] || '';
+    $('v9BdD').value = b ? String(+b.slice(3)) : ''; $('v9BdM').value = b ? String(+b.slice(0, 2)) : '';
+    $('v9PhotoDel').hidden = !X9().photos[id];
+  }
+  function v9NickSave(sl) {
+    const V = X9();
+    if (v9Pend !== undefined) { if (v9Pend) V.photos[sl.id] = v9Pend; else delete V.photos[sl.id]; v9Pend = undefined; }
+    const d = +$('v9BdD').value, m = +$('v9BdM').value;
+    if (d && m) { const max = new Date(2024, m, 0).getDate(), b = String(m).padStart(2, '0') + '-' + String(Math.min(d, max)).padStart(2, '0'); if (V.bdays[sl.id] !== b) { V.bdays[sl.id] = b; setTimeout(() => toast(`🎂 День рождения: ${bdTxt(b)}. В этот день будет праздник и подарок!`), 1600); } }
+    else delete V.bdays[sl.id];
+    setTimeout(v9BdCheck, 1200);
+  }
+  function v9PhotoLoad(file) {
+    if (!file || !/^image\//.test(file.type || 'image/')) { toast('Выбери картинку'); return; }
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'), S = 128; c.width = c.height = S; const k = Math.min(img.width, img.height);
+      c.getContext('2d').drawImage(img, (img.width - k) / 2, (img.height - k) / 2, k, k, 0, 0, S, S); URL.revokeObjectURL(url);
+      v9Pend = c.toDataURL('image/jpeg', .82); $('v9PhotoDel').hidden = false; nickPreview(); tone(784, .05, .04); toast('📷 Фото готово — нажми «Сохранить»');
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); toast('Не получилось открыть это фото'); };
+    img.src = url;
+  }
+
+  /* ---------- 8. Своя музыка ---------- */
+  var V9DB = null;
+  function mdb() { return new Promise((res, rej) => { if (V9DB) return res(V9DB); if (!window.indexedDB) return rej(new Error('no idb')); const r = indexedDB.open('brick_club_music', 1); r.onupgradeneeded = () => r.result.createObjectStore('t', {keyPath:'id'}); r.onsuccess = () => { V9DB = r.result; res(V9DB); }; r.onerror = () => rej(r.error); }); }
+  function mReq(mode2, fn) { return mdb().then(db => new Promise((res, rej) => { const tx = db.transaction('t', mode2), rq = fn(tx.objectStore('t')); tx.oncomplete = () => res(rq && rq.result); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); })); }
+  function mAdd(files) {
+    const M = X9().music; let chain = Promise.resolve(), n = 0;
+    [...files].forEach(f => {
+      chain = chain.then(() => {
+        if (M.list.length >= 8) { toast('🎧 Можно хранить до 8 песен — удали какую-нибудь'); return; }
+        if (f.size > 40 * 1048576) { toast(`«${f.name}» больше 40 МБ — выбери файл поменьше`); return; }
+        const id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name = f.name.replace(/\.[a-z0-9]+$/i, '').slice(0, 60);
+        return mReq('readwrite', st => st.put({id, name, blob:f})).then(() => { M.list.push({id, name, size:f.size}); if (!M.sel) M.sel = id; M.on = true; n++; });
+      });
+    });
+    chain.then(() => { saveProfile(); mRender(); if (n) { toast(`🎧 Загружено песен: ${n}. Включится в игре вместо мелодии приставки`); tone(784, .06, .05); } }).catch(() => toast('Не получилось сохранить песню — возможно, мало места в браузере'));
+  }
+  function mDel(id) { const M = X9().music; M.list = M.list.filter(t => t.id !== id); if (M.sel === id) M.sel = M.list[0] ? M.list[0].id : ''; if (v9AudId === id) { v9AudId = ''; if (v9Aud) v9Aud.pause(); } saveProfile(); mRender(); mReq('readwrite', st => st.delete(id)).catch(() => {}); }
+  function mRender() {
+    const M = X9().music, L = $('v9MusicList'); if (!L) return;
+    $('setMyMusic').checked = !!M.on;
+    $('v9MusicInfo').textContent = M.list.length ? `песен: ${M.list.length} · выбрана та, что с 🔊` : 'загрузи mp3 с телефона или компьютера';
+    L.innerHTML = M.list.map(t => `<div class="${t.id === M.sel ? 'on' : ''}"><button class="v6-btn" data-msel="${t.id}" aria-label="Выбрать">${t.id === M.sel ? '🔊' : '▶'}</button><span>${esc(t.name)}<small>${(t.size / 1048576).toFixed(1)} МБ</small></span><button class="v6-btn" data-mdel="${t.id}" aria-label="Удалить">🗑</button></div>`).join('');
+  }
+  function v9MusicTick(gameMusic) {
+    const M = X9().music, want = gameMusic && M.on && M.sel && M.list.some(t => t.id === M.sel);
+    if (!want) { if (v9Aud && !v9Aud.paused) v9Aud.pause(); return false; }
+    if (!v9Aud) { v9Aud = new Audio(); v9Aud.loop = true; }
+    if (v9AudId !== M.sel) {
+      v9AudId = M.sel; const id = M.sel; v9Aud.pause();
+      mReq('readonly', st => st.get(id)).then(r => { if (!r || v9AudId !== id) return; if (v9AudUrl) URL.revokeObjectURL(v9AudUrl); v9AudUrl = URL.createObjectURL(r.blob); v9Aud.src = v9AudUrl; v9Aud.play().catch(() => {}); }).catch(() => {});
+    }
+    v9Aud.volume = Math.max(0, Math.min(1, profile.settings.music / 100));
+    if (v9Aud.paused && v9Aud.src) v9Aud.play().catch(() => {});
+    return true;
+  }
+
+  /* ---------- 9. Языки ---------- */
+  var LANG = 'ru', I18 = null, I18L = null, I18P = [], I18_DONE = new WeakMap(), I18_CACHE = new Map(), I18_RE = /[А-Яа-яЁё]/, I18_LET = 'A-Za-zА-Яа-яЁёІіЇїЄєҐґ';
+  var I18N_DATA = {"d":{"Главная":["Головна","Home"],"Сохранения":["Збереження","Saves"],"Награды":["Нагороди","Rewards"],"Дуэль":["Дуель","Duel"],"Магазин":["Магазин","Shop"],"Настройки":["Налаштування","Settings"],"Как играть":["Як грати","How to play"],"Ежедневный бонус":["Щоденний бонус","Daily bonus"],"Выключить звук":["Вимкнути звук","Mute sound"],"Включить звук":["Увімкнути звук","Turn sound on"],"Открыть магазин":["Відкрити магазин","Open shop"],"Монеты":["Монети","Coins"],"Монеты: 0. Открыть магазин":["Монети: 0. Відкрити магазин","Coins: 0. Open shop"],"Главная навигация":["Головна навігація","Main navigation"],"Брик-клуб, в главное меню":["Брік-клуб, у головне меню","Brick Club, to main menu"],"Твоя игровая комната":["Твоя ігрова кімната","Your game room"],"Админ-панель":["Адмін-панель","Admin panel"],"Язык":["Мова","Language"],"Аркада, которая всегда с тобой":["Аркада, яка завжди з тобою","The arcade that's always with you"],"Играй":["Грай","Play"],"Игры.":["Ігри.","games."],"Тетрис":["Тетріс","Tetris"],"Та самая игра из детства. Собирай линии, выполняй задания, соревнуйся всей семьёй и открывай скины для своей консоли.":["Та сама гра з дитинства. Збирай лінії, виконуй завдання, змагайся всією родиною та відкривай скіни для своєї консолі.","The game from your childhood. Clear lines, complete quests, compete with the whole family and unlock skins for your console."],"Готов к игре?":["Готовий до гри?","Ready to play?"],"Новая игра":["Нова гра","New game"],"Продолжить":["Продовжити","Continue"],"Играет":["Грає","Playing"],"Сменить ник":["Змінити нік","Change nickname"],"Сменить":["Змінити","Change"],"Уровень игрока":["Рівень гравця","Player level"],"Новичок":["Новачок","Beginner"],"Твой уровень и опыт":["Твій рівень і досвід","Your level and XP"],"Твой скин":["Твій скін","Your skin"],"Испытание дня":["Випробування дня","Daily challenge"],"Испытание":["Випробування","Challenge"],"Особые режимы":["Особливі режими","Special modes"],"те же фигуры":["ті самі фігури","same pieces"],"те же самые фигуры":["ті самі фігури","the very same pieces"],"одни и те же фигуры":["одні й ті самі фігури","the same pieces for everyone"],"Головоломки":["Головоломки","Puzzles"],"Головоломка":["Головоломка","Puzzle"],"50 уровней":["50 рівнів","50 levels"],"уровней":["рівнів","levels"],"Сундуки":["Скрині","Chests"],"внутри — случайный скин":["всередині — випадковий скін","a random skin inside"],"Задания":["Завдання","quests"],"3 новых задания и бонус за вход":["3 нових завдання і бонус за вхід","3 new quests and a login bonus"],"Рекорды":["Рекорди","Records"],"Рекорд":["Рекорд","Best"],"Колесо удачи":["Колесо удачі","Wheel of fortune"],"спин каждый день":["спін щодня","a spin every day"],"Крутить":["Крутити","Spin"],"Питомец":["Улюбленець","Pet"],"тамагочи":["тамагочі","tamagotchi"],"Вырастить питомца":["Виростити улюбленця","Raise a pet"],"9999 в 1":["9999 в 1","9999 in 1"],"змейка, гонки, танки":["змійка, перегони, танчики","snake, racing, tanks"],"Альбом «Турбо»":["Альбом «Турбо»","\"Turbo\" album"],"1 из 16 в коллекции":["1 з 16 у колекції","1 of 16 collected"],"Турнир":["Турнір","Tournament"],"кубок недели":["кубок тижня","weekly cup"],"Адвент":["Адвент","Advent"],"окошко дня":["віконце дня","today's window"],"Адвент-календарь":["Адвент-календар","Advent calendar"],"Праздники":["Свята","Holidays"],"Праздник":["Свято","Holiday"],"Что нового":["Що нового","What's new"],"Путешествие":["Подорож","Journey"],"Путешествие по Украине":["Подорож Україною","Journey across Ukraine"],"16 городов":["16 міст","16 cities"],"Босс недели":["Бос тижня","Boss of the week"],"Копилка":["Скарбничка","Piggy bank"],"+3% в день":["+3% на день","+3% a day"],"Друзья":["Друзі","Friends"],"добавь по ссылке":["додай за посиланням","add via link"],"Сезон":["Сезон","Season"],"пропуск":["перепустка","pass"],"Прогресс":["Прогрес","Progress"],"графики и рост":["графіки та зростання","charts and growth"],"Приложение":["Застосунок","App"],"иконка на экран":["іконка на екран","icon on home screen"],"Приложение на телефон":["Застосунок на телефон","App for your phone"],"Открытка":["Листівка","Postcard"],"Вызов другу":["Виклик другу","Challenge a friend"],"Твой вызов":["Твій виклик","Your challenge"],"Битва дня":["Битва дня","Battle of the day"],"Обучение":["Навчання","Tutorial"],"Сделано с":["Зроблено з","Made with"],"© 1994 BRICK CLUB · Телевизионная игровая приставка":["© 1994 BRICK CLUB · Телевізійна ігрова приставка","© 1994 BRICK CLUB · TV game console"],"Игровая консоль":["Ігрова консоль","Game console"],"Игровое поле Тетриса":["Ігрове поле Тетрісу","Tetris playfield"],"Нажми любую кнопку":["Натисни будь-яку кнопку","Press any button"],"Сейчас играет":["Зараз грає","Now playing"],"Нажми где угодно — заиграет":["Натисни будь-де — заграє","Tap anywhere to play music"],"Звук выключен":["Звук вимкнено","Sound off"],"Музыка в меню выкл":["Музика в меню вимк.","Menu music off"],"Выключить музыку в меню":["Вимкнути музику в меню","Turn off menu music"],"Включить музыку в меню":["Увімкнути музику в меню","Turn on menu music"],"Очки":["Очки","Score"],"Очков":["Очок","points"],"Лин.":["Лін.","Lines"],"Линии":["Лінії","Lines"],"Ур.":["Рів.","Lvl"],"Уровень":["Рівень","Level"],"След.":["Наст.","Next"],"Холд":["Холд","Hold"],"Монет":["Монет","coins"],"За игру":["За гру","This game"],"Пауза":["Пауза","Pause"],"Старт":["Старт","Start"],"Пробел":["Пробіл","Space"],"Поворот":["Поворот","Rotate"],"вниз":["вниз","down"],"ход":["хід","move"],"быстрее":["швидше","faster"],"движение":["рух","move"],"Игра идёт":["Гра йде","Game on"],"Игра окончена":["Гра закінчена","Game over"],"Поехали":["Поїхали","Let's go"],"Собирай линии и побей свой рекорд.":["Збирай лінії та побий свій рекорд.","Clear lines and beat your record."],"В главное меню":["У головне меню","To main menu"],"← Меню":["← Меню","← Menu"],"Меню":["Меню","Menu"],"В меню":["У меню","To menu"],"Начать заново":["Почати заново","Restart"],"Начать заново?":["Почати заново?","Restart?"],"Начать игру заново":["Почати гру заново","Restart the game"],"Очки этой игры сбросятся, а все заработанные монеты останутся с тобой.":["Очки цієї гри скинуться, а всі зароблені монети залишаться з тобою.","This game's score will reset, but all coins you earned stay with you."],"Немного отдохнуть":["Трохи відпочити","Take a short break"],"Вернуться к игре":["Повернутися до гри","Back to the game"],"Начать игру":["Почати гру","Start game"],"Играть ещё":["Грати ще","Play again"],"Ещё раз":["Ще раз","Again"],"Старт — ещё раз":["Старт — ще раз","Start — play again"],"Новый рекорд!":["Новий рекорд!","New record!"],"Новый рекорд":["Новий рекорд","New record"],"Продолжаем":["Продовжуємо","Resuming"],"Финиш":["Фініш","Finish"],"Время":["Час","Time"],"Жизни":["Життя","Lives"],"Цель":["Ціль","Goal"],"Осталось":["Залишилось","Left"],"Бонусы":["Бонуси","Boosts"],"бонусы":["бонуси","boosts"],"Молоток":["Молоток","Hammer"],"Замедление":["Уповільнення","Slow-mo"],"Замена":["Заміна","Swap"],"Подсказка":["Підказка","Hint"],"Медленно":["Повільно","Slow"],"Убрать линию":["Прибрати лінію","Remove a line"],"Другая фигура":["Інша фігура","Another piece"],"Убрать нижнюю линию (клавиша 1)":["Прибрати нижню лінію (клавіша 1)","Remove bottom line (key 1)"],"Замедлить на 30 секунд (клавиша 2)":["Уповільнити на 30 секунд (клавіша 2)","Slow down for 30 seconds (key 2)"],"Заменить фигуру (клавиша 3)":["Замінити фігуру (клавіша 3)","Swap the piece (key 3)"],"Подсказка: лучшее место для фигуры (клавиша H)":["Підказка: найкраще місце для фігури (клавіша H)","Hint: best spot for the piece (key H)"],"Следующая фигура":["Наступна фігура","Next piece"],"Отложенная фигура":["Відкладена фігура","Held piece"],"Отложить фигуру":["Відкласти фігуру","Hold piece"],"Отложить фигуру (холд)":["Відкласти фігуру (холд)","Hold piece"],"Повернуть":["Повернути","Rotate"],"Повернуть фигуру":["Повернути фігуру","Rotate piece"],"Двигать влево":["Рухати вліво","Move left"],"Двигать вправо":["Рухати вправо","Move right"],"Двигать фигуру":["Рухати фігуру","Move piece"],"Ускорить падение":["Прискорити падіння","Soft drop"],"Сбросить фигуру":["Скинути фігуру","Hard drop"],"Сбросить сразу":["Скинути одразу","Drop instantly"],"Старт или пауза":["Старт або пауза","Start or pause"],"Идёт мусор":["Іде сміття","Garbage incoming"],"Монеты ×2":["Монети ×2","Coins ×2"],"Только палки":["Лише палиці","Only I-pieces"],"Тетрис!":["Тетріс!","Tetris!"],"Комбо":["Комбо","Combo"],"Выбери режим":["Обери режим","Choose a mode"],"Марафон":["Марафон","Marathon"],"Классика: скорость растёт с каждым уровнем. Играй на рекорд.":["Класика: швидкість зростає з кожним рівнем. Грай на рекорд.","Classic: speed grows each level. Play for a record."],"Спринт · 40 линий":["Спринт · 40 ліній","Sprint · 40 lines"],"Собери 40 линий как можно быстрее. Партия на 3–5 минут.":["Збери 40 ліній якомога швидше. Партія на 3–5 хвилин.","Clear 40 lines as fast as you can. A 3–5 minute game."],"Зен":["Дзен","Zen"],"Спокойная скорость и нельзя проиграть. Просто отдыхай.":["Спокійна швидкість, програти неможливо. Просто відпочивай.","Calm speed and you can't lose. Just relax."],"Без рекордов и нервов":["Без рекордів і нервів","No records, no stress"],"Одинаковые фигуры и поле для всей семьи. Кто больше наберёт?":["Однакові фігури й поле для всієї родини. Хто набере більше?","Same pieces and board for the whole family. Who scores more?"],"Готовые поля с «карманом». Залей его и очисти линии.":["Готові поля з «кишенею». Заповни її та очисти лінії.","Ready-made boards with a \"pocket\". Fill it and clear lines."],"Бомбы":["Бомби","Bombs"],"В поле падают бомбы — линия с бомбой взрывается.":["На поле падають бомби — лінія з бомбою вибухає.","Bombs fall onto the board — a line with a bomb explodes."],"Невидимка":["Невидимка","Invisible"],"Падающая фигура не видна. Только следующая.":["Фігуру, що падає, не видно. Лише наступну.","The falling piece is invisible. Only the next one shows."],"Мусор снизу":["Сміття знизу","Rising garbage"],"Каждые 10 секунд снизу поднимается новый ряд.":["Кожні 10 секунд знизу піднімається новий ряд.","Every 10 seconds a new row rises from below."],"Бей босса линиями и уворачивайся от его атак.":["Бий боса лініями й ухиляйся від його атак.","Hit the boss with lines and dodge his attacks."],"16 городов от Одессы до Львова, в каждом своё задание.":["16 міст від Одеси до Львова, у кожному своє завдання.","16 cities from Odesa to Lviv, each with its own task."],"16 городов от Одессы до Львова. В каждом своё задание. Пройди город — откроется следующий. Чем быстрее, тем больше звёзд.":["16 міст від Одеси до Львова. У кожному своє завдання. Пройди місто — відкриється наступне. Що швидше, то більше зірок.","16 cities from Odesa to Lviv, each with its own task. Finish a city to unlock the next. The faster, the more stars."],"Блиц · 2 минуты":["Бліц · 2 хвилини","Blitz · 2 minutes"],"Ровно 2 минуты — набери как можно больше очков.":["Рівно 2 хвилини — набери якомога більше очок.","Exactly 2 minutes — score as much as you can."],"Безумные фигуры":["Божевільні фігури","Crazy pieces"],"Кроме обычных падают странные: крестик, буква П, точка, молния…":["Крім звичайних падають дивні: хрестик, літера П, крапка, блискавка…","Besides normal pieces, strange ones fall: a cross, a U, a dot, a bolt…"],"Новогодние подарки":["Новорічні подарунки","New Year gifts"],"Некоторые кубики — подарки. Собери с ними линию: +10 монет. За 50 подарков — скин «Снеговик».":["Деякі кубики — подарунки. Збери з ними лінію: +10 монет. За 50 подарунків — скін «Сніговик».","Some blocks are gifts. Clear a line with them: +10 coins. 50 gifts unlock the \"Snowman\" skin."],"Пошаговые советы для новичков. Мигающая рамка показывает, куда лучше ставить фигуру.":["Покрокові поради для новачків. Блимаюча рамка показує, куди краще ставити фігуру.","Step-by-step tips for beginners. A blinking frame shows the best place for the piece."],"Нельзя проиграть · +100 монет за прохождение":["Програти неможливо · +100 монет за проходження","You can't lose · +100 coins for finishing"],"Стартовый уровень":["Стартовий рівень","Starting level"],"Выбери головоломку":["Обери головоломку","Choose a puzzle"],"Битва с ботами":["Битва з ботами","Bot battle"],"Ты и 9 ботов играете одновременно. Твои линии отправляют им мусор, их — тебе. Последний выживший побеждает.":["Ти і 9 ботів граєте одночасно. Твої лінії надсилають їм сміття, їхні — тобі. Останній, хто вижив, перемагає.","You and 9 bots play at the same time. Your lines send them garbage, theirs come to you. Last one standing wins."],"Цветные линии":["Кольорові лінії","Color lines"],"Фигуры падают сериями одного цвета. Собери линию из кубиков одного цвета — очки ×5!":["Фігури падають серіями одного кольору. Збери лінію з кубиків одного кольору — очки ×5!","Pieces fall in same-color series. Clear a line of one color — points ×5!"],"Сохранение":["Збереження","Save"],"Сохранение 1":["Збереження 1","Save 1"],"Выбери игру или создай новую":["Обери гру або створи нову","Pick a game or create a new one"],"Новое сохранение":["Нове збереження","New save"],"Создай новое сохранение и начни игру с нуля.":["Створи нове збереження й почни гру з нуля.","Create a new save and start from scratch."],"Как работают сохранения?":["Як працюють збереження?","How do saves work?"],"В каждом сохранении своя игра: режим, поле, очки и уровень. Первое сохранение бесплатное, каждое следующее стоит 50 монет.":["У кожному збереженні своя гра: режим, поле, очки й рівень. Перше збереження безкоштовне, кожне наступне коштує 50 монет.","Each save has its own game: mode, board, score and level. The first save is free, each next one costs 50 coins."],"Игра сохраняется сама после каждой фигуры, на паузе и при выходе в меню. Заведи отдельные сохранения для папы и для себя — и сравнивайте рекорды в «Наградах».":["Гра зберігається сама після кожної фігури, на паузі й при виході в меню. Заведи окремі збереження для тата й для себе — і порівнюйте рекорди в «Нагородах».","The game saves itself after every piece, on pause and when you go to the menu. Make separate saves for dad and yourself — and compare records in \"Rewards\"."],"Игра сохраняется автоматически":["Гра зберігається автоматично","The game saves automatically"],"Игра сохранится":["Гра збережеться","The game will be saved"],"Слоты":["Слоти","Slots"],"Слот":["Слот","slot"],"Цена сохранения":["Ціна збереження","Save price"],"Название сохранения":["Назва збереження","Save name"],"Создать":["Створити","Create"],"Создать бесплатно":["Створити безкоштовно","Create for free"],"Первое сохранение — бесплатно!":["Перше збереження — безкоштовно!","The first save is free!"],"Нажми, чтобы создать":["Натисни, щоб створити","Tap to create"],"Нажми, чтобы сменить ник":["Натисни, щоб змінити нік","Tap to change nickname"],"Удалить":["Видалити","Delete"],"Удалить?":["Видалити?","Delete?"],"Новая игра?":["Нова гра?","New game?"],"Да, выбрать режим":["Так, обрати режим","Yes, choose a mode"],"Создай сохранение":["Створи збереження","Create a save"],"Сначала создай сохранение":["Спершу створи збереження","Create a save first"],"Пока нет сохранений":["Поки немає збережень","No saves yet"],"Последняя игра":["Остання гра","Last game"],"Ник":["Нік","Nickname"],"Аватарка":["Аватарка","Avatar"],"Ник видно в рекордах семьи, в сохранениях и в меню. Можно менять сколько угодно раз — бесплатно.":["Нік видно в рекордах родини, у збереженнях і в меню. Можна змінювати скільки завгодно разів — безкоштовно.","Your nickname shows in family records, saves and the menu. Change it as often as you like — free."],"Например: Папа":["Наприклад: Тато","For example: Dad"],"Ник не может быть пустым":["Нік не може бути порожнім","Nickname can't be empty"],"Сохранить":["Зберегти","Save"],"Отмена":["Скасувати","Cancel"],"Закрыть":["Закрити","Close"],"Готово":["Готово","Done"],"Да":["Так","Yes"],"Точно?":["Точно?","Are you sure?"],"Понятно":["Зрозуміло","Got it"],"Понятно!":["Зрозуміло!","Got it!"],"Позже":["Пізніше","Later"],"Круто!":["Круто!","Cool!"],"Обновить":["Оновити","Update"],"Показать":["Показати","Show"],"Убрать":["Прибрати","Remove"],"Купить":["Купити","Buy"],"Купить?":["Купити?","Buy?"],"Забрать":["Забрати","Claim"],"Забрать всё":["Забрати все","Claim all"],"Начать":["Почати","Start"],"Войти":["Увійти","Log in"],"Играть":["Грати","Play"],"Добавить":["Додати","Add"],"Отправить":["Надіслати","Send"],"Скачать":["Завантажити","Download"],"Поставить":["Поставити","Apply"],"Выбрать":["Обрати","Select"],"Выбрано":["Обрано","Selected"],"Бесплатно":["Безкоштовно","Free"],"Куплено":["Куплено","Owned"],"Подарок":["Подарунок","Gift"],"Сброс":["Скинути","Drop"],"Сбросить":["Скинути","Reset"],"Ещё 5 минут":["Ще 5 хвилин","5 more minutes"],"К играм":["До ігор","To games"],"В игру →":["У гру →","To the game →"],"В путь!":["У дорогу!","Let's go!"],"В бой!":["У бій!","To battle!"],"Поехали!":["Поїхали!","Let's go!"],"Задания и рекорды":["Завдання та рекорди","Quests and records"],"Задания дня, достижения, рекорды семьи и вся статистика в одном месте.":["Завдання дня, досягнення, рекорди родини та вся статистика в одному місці.","Daily quests, achievements, family records and all stats in one place."],"Задания каждый день":["Завдання щодня","Quests every day"],"Достижения":["Досягнення","Achievements"],"Статистика":["Статистика","Statistics"],"Рекорды семьи":["Рекорди родини","Family records"],"Время игры":["Час гри","Play time"],"Сегодня":["Сьогодні","Today"],"Завтра":["Завтра","Tomorrow"],"Пока нет":["Поки немає","None yet"],"Игрок / сохранение":["Гравець / збереження","Player / save"],"Спринт 40":["Спринт 40","Sprint 40"],"Линий":["Ліній","Lines"],"Игр":["Ігор","Games"],"Повтор лучшей игры":["Повтор найкращої гри","Best game replay"],"Повтор этой игры":["Повтор цієї гри","Replay this game"],"Назад на 10 фигур":["Назад на 10 фігур","Back 10 pieces"],"Вперёд на 10 фигур":["Вперед на 10 фігур","Forward 10 pieces"],"Календарь событий":["Календар подій","Event calendar"],"Все события года":["Усі події року","All events of the year"],"Календарь событий: выбери любую дату":["Календар подій: обери будь-яку дату","Event calendar: pick any date"],"Выбрать дату":["Обрати дату","Pick a date"],"Дата дд.мм.гггг":["Дата дд.мм.рррр","Date dd.mm.yyyy"],"дд.мм.гггг":["дд.мм.рррр","dd.mm.yyyy"],"Предыдущий день":["Попередній день","Previous day"],"Следующий день":["Наступний день","Next day"],"В сегодня":["До сьогодні","Back to today"],"Просмотр дня":["Перегляд дня","Preview the day"],"Выбери любую дату — прошлую или будущую — и узнай, какой праздник и какое обновление было или будет в этот день. Можно даже посмотреть, как будет выглядеть игра.":["Обери будь-яку дату — минулу чи майбутню — і дізнайся, яке свято та яке оновлення було або буде цього дня. Можна навіть подивитися, як виглядатиме гра.","Pick any date — past or future — and see which holiday and update happened or will happen that day. You can even preview how the game will look."],"Версия":["Версія","Version"],"версия":["версія","version"],"Вышла версия":["Вийшла версія","New version out"],"История версий":["Історія версій","Version history"],"Подарки праздников":["Подарунки свят","Holiday gifts"],"Дуэль на двоих":["Дуель на двох","Two-player duel"],"Кто лучший: папа или ты?":["Хто кращий: тато чи ти?","Who's better: dad or you?"],"Два поля на одной клавиатуре":["Два поля на одній клавіатурі","Two boards on one keyboard"],"Игрок 1 против игрока 2 · одна клавиатура":["Гравець 1 проти гравця 2 · одна клавіатура","Player 1 vs player 2 · one keyboard"],"Собранные линии превращаются в мусор у соперника: 2 линии → 1 ряд, 3 → 2, тетрис → 4. Кто первым упрётся в потолок — проиграл. Победитель получает 30 монет, проигравший — 10.":["Зібрані лінії перетворюються на сміття в суперника: 2 лінії → 1 ряд, 3 → 2, тетріс → 4. Хто першим упреться в стелю — програв. Переможець отримує 30 монет, переможений — 10.","Cleared lines turn into garbage for your rival: 2 lines → 1 row, 3 → 2, tetris → 4. Whoever hits the ceiling first loses. The winner gets 30 coins, the loser 10."],"Для дуэли нужна клавиатура — лучше играть на компьютере.":["Для дуелі потрібна клавіатура — краще грати на комп'ютері.","A duel needs a keyboard — best played on a computer."],"Ник игрока 1":["Нік гравця 1","Player 1 nickname"],"Ник игрока 2":["Нік гравця 2","Player 2 nickname"],"Игрок 1":["Гравець 1","Player 1"],"Игрок 2":["Гравець 2","Player 2"],"Игрок":["Гравець","Player"],"Счёт побед":["Рахунок перемог","Win count"],"Сбросить счёт":["Скинути рахунок","Reset score"],"Сбросить счёт?":["Скинути рахунок?","Reset score?"],"Счёт побед в дуэли обнулится.":["Рахунок перемог у дуелі обнулиться.","The duel win count will be reset."],"Победы.":["Перемоги.","wins."],"Ничья!":["Нічия!","Draw!"],"Управление":["Керування","Controls"],"Кого?":["Кого?","Whom?"],"Кто":["Хто","Who"],"Скины, музыка, бонусы":["Скіни, музика, бонуси","Skins, music, boosts"],"Скины для консоли, музыка, звуки и бонусы-помощники. Играй, копи монеты и открывай новое!":["Скіни для консолі, музика, звуки й бонуси-помічники. Грай, збирай монети та відкривай нове!","Console skins, music, sounds and helper boosts. Play, save up coins and unlock new stuff!"],"Твой баланс":["Твій баланс","Your balance"],"В кошельке:":["У гаманці:","In your wallet:"],"Как получить монеты?":["Як отримати монети?","How to get coins?"],"2 монеты за фигуру, 25 за линию, награды за задания дня, достижения, ежедневный бонус, колесо удачи, сундуки и победы в дуэли.":["2 монети за фігуру, 25 за лінію, нагороди за завдання дня, досягнення, щоденний бонус, колесо удачі, скрині та перемоги в дуелі.","2 coins per piece, 25 per line, rewards for daily quests, achievements, daily bonus, wheel of fortune, chests and duel wins."],"Скины":["Скіни","Skins"],"Мои скины":["Мої скіни","My skins"],"Все скины":["Усі скіни","All skins"],"Не куплены":["Не куплені","Not owned"],"Музыка":["Музика","Music"],"Звуки":["Звуки","Sounds"],"Звук":["Звук","Sound"],"Мои":["Мої","Mine"],"Все":["Усі","All"],"Твои":["Твої","Yours"],"Цена":["Ціна","Price"],"Хватает монет":["Вистачає монет","Enough coins"],"Не хватает монет":["Не вистачає монет","Not enough coins"],"Монет достаточно!":["Монет достатньо!","You have enough coins!"],"Свой скин":["Свій скін","Custom skin"],"Конструктор корпуса":["Конструктор корпусу","Case designer"],"Сделай консоль своей":["Зроби консоль своєю","Make the console yours"],"Название скина":["Назва скіна","Skin name"],"Например: Бабушкин корпус":["Наприклад: Бабусин корпус","For example: Grandma's case"],"Цвета корпуса":["Кольори корпусу","Case colors"],"Цвет фигур":["Колір фігур","Piece colors"],"Сохранить скин":["Зберегти скін","Save skin"],"Эксклюзивные скины":["Ексклюзивні скіни","Exclusive skins"],"выпадают только из сундуков":["випадають лише зі скринь","drop only from chests"],"Сундуки со скинами":["Скрині зі скінами","Skin chests"],"Купить скин?":["Купити скін?","Buy skin?"],"Купить мелодию?":["Купити мелодію?","Buy tune?"],"Купить звуки?":["Купити звуки?","Buy sounds?"],"Купить бонус?":["Купити бонус?","Buy boost?"],"Бонусы-помощники":["Бонуси-помічники","Helper boosts"],"Наборы звуков":["Набори звуків","Sound packs"],"Классика":["Класика","Classic"],"Стандартный":["Стандартний","Standard"],"Обычный":["Звичайний","Common"],"Редкий":["Рідкісний","Rare"],"Эпический":["Епічний","Epic"],"Легендарный":["Легендарний","Legendary"],"Скин":["Скін","skin"],"Скина":["Скіна","skins"],"Скинов":["Скінів","skins"],"Новый скин!":["Новий скін!","New skin!"],"Новый скин":["Новий скін","New skin"],"Скин выбран":["Скін обрано","Skin selected"],"Уже на твоей консоли":["Уже на твоїй консолі","Already on your console"],"Скин в твоей коллекции":["Скін у твоїй колекції","Skin in your collection"],"Громкость звуков":["Гучність звуків","Sound volume"],"Громкость музыки":["Гучність музики","Music volume"],"Музыка в меню":["Музика в меню","Menu music"],"играет в меню, магазине, сохранениях и наградах":["грає в меню, магазині, збереженнях і нагородах","plays in the menu, shop, saves and rewards"],"Мелодия в меню":["Мелодія в меню","Menu tune"],"можно выбрать отдельно от игры (из купленных)":["можна обрати окремо від гри (з куплених)","can differ from the game tune (from owned ones)"],"Тень фигуры":["Тінь фігури","Ghost piece"],"показывает, куда упадёт фигура":["показує, куди впаде фігура","shows where the piece will land"],"Голосовые подсказки":["Голосові підказки","Voice prompts"],"«Тетрис!», «Комбо!», новый рекорд":["«Тетріс!», «Комбо!», новий рекорд","\"Tetris!\", \"Combo!\", new record"],"Анимации":["Анімації","Animations"],"плавные переходы, монетки, конфетти":["плавні переходи, монетки, конфеті","smooth transitions, coins, confetti"],"Тема сайта":["Тема сайту","Site theme"],"оформление меню, магазина и наград":["оформлення меню, магазину та нагород","look of the menu, shop and rewards"],"Тёмная":["Темна","Dark"],"Светлая":["Світла","Light"],"Неон":["Неон","Neon"],"Деревянный телевизор":["Дерев'яний телевізор","Wooden TV"],"Эффект старого экрана":["Ефект старого екрана","Old screen effect"],"полоски развёртки и свечение кинескопа":["смуги розгортки та світіння кінескопа","scanlines and CRT glow"],"Заставка «Денди»":["Заставка «Денді»","\"Dendy\" splash screen"],"при запуске игры":["під час запуску гри","on game start"],"Снег в меню":["Сніг у меню","Snow in menu"],"в декабре и до середины января":["у грудні й до середини січня","in December until mid-January"],"Вибрация":["Вібрація","Vibration"],"на телефоне и геймпаде":["на телефоні та геймпаді","on phone and gamepad"],"Крупная консоль":["Велика консоль","Large console"],"удобнее, если плохо видно":["зручніше, якщо погано видно","easier if you can't see well"],"Напоминать про глаза":["Нагадувати про очі","Eye break reminders"],"напоминание и разминка во время долгой игры":["нагадування та розминка під час довгої гри","reminder and exercise during long sessions"],"Призрак в спринте":["Привид у спринті","Sprint ghost"],"полупрозрачно показывает твой лучший забег":["напівпрозоро показує твій найкращий забіг","shows your best run semi-transparent"],"Шлейф старого LCD":["Шлейф старого LCD","Old LCD trail"],"фигуры оставляют тающий след, как на тетриске из 90-х":["фігури лишають слід, що тане, як на тетрісі з 90-х","pieces leave a fading trail like a 90s handheld"],"Сообщать о новой версии":["Повідомляти про нову версію","Notify about new versions"],"когда на сайте выйдет обновление":["коли на сайті вийде оновлення","when an update is released"],"Комментатор":["Коментатор","Commentator"],"голос и подсказки на экране во время игры":["голос і підказки на екрані під час гри","voice and on-screen tips while playing"],"Весёлый":["Веселий","Cheerful"],"Спокойный":["Спокійний","Calm"],"Выключен":["Вимкнено","Off"],"«Дай глазам отдохнуть»":["«Дай очам відпочити»","\"Rest your eyes\""],"каждые 20 минут":["кожні 20 хвилин","every 20 minutes"],"каждые 30 минут":["кожні 30 хвилин","every 30 minutes"],"каждые 45 минут":["кожні 45 хвилин","every 45 minutes"],"каждый час":["щогодини","every hour"],"Контрастный экран":["Контрастний екран","High-contrast screen"],"чёткие чёрные кубики — легче для глаз":["чіткі чорні кубики — легше для очей","crisp black blocks — easier on the eyes"],"Тёплый ночной фильтр":["Теплий нічний фільтр","Warm night filter"],"убирает синий свет вечером":["прибирає синє світло ввечері","removes blue light in the evening"],"Гирлянда на консоли":["Гірлянда на консолі","Garland on the console"],"с 1 декабря по 14 января":["з 1 грудня по 14 січня","from 1 December to 14 January"],"Геймпад":["Геймпад","Gamepad"],"Подключи Xbox / PlayStation / USB-геймпад":["Підключи Xbox / PlayStation / USB-геймпад","Connect an Xbox / PlayStation / USB gamepad"],"Подключи Xbox / PlayStation / USB-геймпад и нажми любую кнопку":["Підключи Xbox / PlayStation / USB-геймпад і натисни будь-яку кнопку","Connect an Xbox / PlayStation / USB gamepad and press any button"],"Перенос прогресса":["Перенесення прогресу","Progress transfer"],"Скопируй код или файл на одном устройстве и вставь на другом — монеты, скины и рекорды переедут.":["Скопіюй код або файл на одному пристрої та встав на іншому — монети, скіни й рекорди переїдуть.","Copy a code or file on one device and paste it on another — coins, skins and records will move over."],"Скопировать код":["Скопіювати код","Copy code"],"Скачать файл":["Завантажити файл","Download file"],"Вставить код":["Вставити код","Paste code"],"Файл с устройства":["Файл із пристрою","File from device"],"Опасная зона":["Небезпечна зона","Danger zone"],"Сбросить весь прогресс":["Скинути весь прогрес","Reset all progress"],"Впиши СБРОС, чтобы стереть ВСЁ":["Впиши СБРОС, щоб стерти ВСЕ","Type СБРОС to erase EVERYTHING"],"Стереть всё":["Стерти все","Erase everything"],"Как приложение:":["Як застосунок:","As an app:"],"открой игру в браузере телефона → меню «Поделиться» / «⋮» → «На экран Домой». Игра работает без интернета, прогресс хранится на устройстве.":["відкрий гру в браузері телефона → меню «Поділитися» / «⋮» → «На екран Додому». Гра працює без інтернету, прогрес зберігається на пристрої.","open the game in your phone browser → \"Share\" / \"⋮\" menu → \"Add to Home Screen\". It works offline and progress stays on the device."],"Перевод может быть неполным — часть редких надписей останется на русском.":["Переклад може бути неповним — частина рідкісних написів залишиться російською.","The translation may be incomplete — some rare labels will stay in Russian."],"перевод интерфейса":["переклад інтерфейсу","interface translation"],"Своя музыка":["Своя музика","Your own music"],"загрузи mp3 с телефона или компьютера":["завантаж mp3 з телефона або комп'ютера","upload an mp3 from your phone or computer"],"Играть свою музыку в игре":["Грати свою музику в грі","Play your music in game"],"вместо мелодии приставки":["замість мелодії приставки","instead of the console tune"],"Загрузить песню":["Завантажити пісню","Upload a song"],"Песни хранятся только в этом браузере. Громкость — ползунок «Громкость музыки».":["Пісні зберігаються лише в цьому браузері. Гучність — повзунок «Гучність музики».","Songs are stored only in this browser. Volume — the \"Music volume\" slider."],"Ежедневный бонус готов!":["Щоденний бонус готовий!","Daily bonus is ready!"],"Заходи каждый день подряд — награда растёт!":["Заходь щодня поспіль — нагорода зростає!","Come back every day in a row — the reward grows!"],"День 1 · забери монеты":["День 1 · забери монети","Day 1 · claim your coins"],"Питомец растёт, когда ты играешь, и живёт на экране консоли. Если долго не заходить — он проголодается и заскучает.":["Улюбленець росте, коли ти граєш, і живе на екрані консолі. Якщо довго не заходити — він зголодніє й засумує.","Your pet grows while you play and lives on the console screen. If you stay away too long, it gets hungry and bored."],"Имя питомца":["Ім'я улюбленця","Pet name"],"Сытость":["Ситість","Fullness"],"Радость":["Радість","Happiness"],"Рост":["Ріст","Growth"],"Накормить питомца":["Нагодувати улюбленця","Feed the pet"],"Наряды для питомца":["Вбрання для улюбленця","Pet outfits"],"Нажми на приз — диктор назовёт его шанс. Чем шире сектор на колесе, тем чаще он выпадает. Во время вращения диктор называет сектора, а в конце объявляет приз.":["Натисни на приз — диктор назве його шанс. Що ширший сектор на колесі, то частіше він випадає. Під час обертання диктор називає сектори, а в кінці оголошує приз.","Tap a prize and the announcer will say its odds. The wider the sector, the more often it lands. While spinning, the announcer names the sectors and then the prize."],"Шансы выпадения":["Шанси випадіння","Drop chances"],"Прочитать все шансы вслух":["Прочитати всі шанси вголос","Read all chances aloud"],"Озвучка: вкл":["Озвучка: увімк.","Voice: on"],"Озвучка: выкл":["Озвучка: вимк.","Voice: off"],"Крутить бесплатно":["Крутити безкоштовно","Spin for free"],"Ещё спин — 100 ✦":["Ще спін — 100 ✦","One more spin — 100 ✦"],"Спинов больше нет":["Спінів більше немає","No spins left"],"Сундук":["Скриня","Chest"],"Деревянный сундук":["Дерев'яна скриня","Wooden chest"],"Хрустальный сундук":["Кришталева скриня","Crystal chest"],"Открыть сундук?":["Відкрити скриню?","Open chest?"],"Сундук открыт!":["Скриню відкрито!","Chest opened!"],"Как вкладыши из жвачки: после каждой игры может выпасть машинка. Обычный дубль — 10 монет, редкий — 25, легендарный — 75.":["Як вкладиші з жуйки: після кожної гри може випасти машинка. Звичайний дубль — 10 монет, рідкісний — 25, легендарний — 75.","Like gum wrapper inserts: a car may drop after every game. Common duplicate — 10 coins, rare — 25, legendary — 75."],"Обменять дубли":["Обміняти дублі","Trade duplicates"],"Собрать альбом":["Зібрати альбом","Complete the album"],"Другие игры той самой консоли — как на настоящей «Brick Game 9999 in 1». За очки тоже дают монеты!":["Інші ігри тієї самої консолі — як на справжній «Brick Game 9999 in 1». За очки теж дають монети!","Other games of that very console — like a real \"Brick Game 9999 in 1\". Points earn coins too!"],"9999 в 1 · новая реальность":["9999 в 1 · нова реальність","9999 in 1 · a new reality"],"Большие окошки 7, 19 и 31 декабря — новогодние скины Снегурочка, Ёлка и Дед Мороз!":["Великі віконця 7, 19 і 31 грудня — новорічні скіни Снігуронька, Ялинка й Дід Мороз!","Big windows on 7, 19 and 31 December — New Year skins Snow Maiden, Fir Tree and Father Frost!"],"Сыграй, отправь код — друг получит":["Зіграй, надішли код — друг отримає","Play, send the code — your friend gets"],"и попробует набрать больше. Его результат вернётся к тебе тоже кодом.":["і спробує набрати більше. Його результат повернеться до тебе теж кодом.","and tries to beat it. Their result comes back to you as a code too."],"Вставь сюда вызов или ответ — игра сама поймёт, что это.":["Встав сюди виклик або відповідь — гра сама зрозуміє, що це.","Paste a challenge or reply here — the game will figure it out."],"Здесь появится код. Вставь чужой код и нажми «ВСТАВИТЬ КОД».":["Тут з'явиться код. Встав чужий код і натисни «ВСТАВИТИ КОД».","The code will appear here. Paste someone else's code and press \"PASTE CODE\"."],"Код от друга":["Код від друга","Code from a friend"],"Проверить код":["Перевірити код","Check code"],"Вызвать друга на этот счёт":["Викликати друга на цей рахунок","Challenge a friend to beat this score"],"Отправить результат другу":["Надіслати результат другу","Send result to a friend"],"Открытка с результатом":["Листівка з результатом","Result postcard"],"Рисую открытку…":["Малюю листівку…","Drawing the postcard…"],"Отправь её папе или друзьям: пусть попробуют побить!":["Надішли її татові або друзям: хай спробують побити!","Send it to dad or friends: let them try to beat it!"],"Обменяйтесь ссылками или кодами, и рекорды друзей появятся здесь. Сервер не нужен: просто отправь ссылку в Telegram или Viber. Новый рекорд? Отправьте ссылку ещё раз, и цифры обновятся.":["Обміняйтеся посиланнями або кодами, і рекорди друзів з'являться тут. Сервер не потрібен: просто надішли посилання в Telegram або Viber. Новий рекорд? Надішліть посилання ще раз, і цифри оновляться.","Exchange links or codes and your friends' records will appear here. No server needed: just send the link via Telegram or Viber. New record? Send the link again and the numbers update."],"Сравнить с друзьями":["Порівняти з друзями","Compare with friends"],"Сезонный пропуск":["Сезонна перепустка","Season pass"],"Пора дать глазам отдохнуть":["Час дати очам відпочити","Time to rest your eyes"],"Ты играешь уже 30 минут подряд. Посмотри в окно или на что-нибудь вдалеке 20 секунд, поморгай и потянись. Игра на паузе и подождёт.":["Ти граєш уже 30 хвилин поспіль. Подивись у вікно або на щось удалині 20 секунд, покліпай і потягнися. Гра на паузі й зачекає.","You've been playing for 30 minutes straight. Look out the window or at something far away for 20 seconds, blink and stretch. The game is paused and will wait."],"Разминка для глаз":["Розминка для очей","Eye exercise"],"Следи глазами за точкой":["Стеж очима за крапкою","Follow the dot with your eyes"],"20 секунд прямо сейчас":["20 секунд просто зараз","20 seconds right now"],"разминка на 20 секунд, за неё +10 монет":["розминка на 20 секунд, за неї +10 монет","a 20-second exercise, +10 coins for it"],"Отдохнул":["Відпочив","Rested"],"Подарок в день рождения создателя":["Подарунок у день народження творця","Gift on the creator's birthday"],"С днём рождения, создатель!":["З днем народження, творцю!","Happy birthday, creator!"],"Лига недели":["Ліга тижня","Weekly league"],"Викторина":["Вікторина","Quiz"],"про 80-е и 90-е":["про 80-ті й 90-ті","about the 80s and 90s"],"Конструктор":["Конструктор","Editor"],"свои уровни":["свої рівні","your levels"],"10 игроков":["10 гравців","10 players"],"Конструктор уровней":["Конструктор рівнів","Level editor"],"Ретро-викторина":["Ретро-вікторина","Retro quiz"],"С днём рождения!":["З днем народження!","Happy birthday!"],"Спасибо!":["Дякую!","Thank you!"],"Своё фото":["Своє фото","Own photo"],"Убрать фото":["Прибрати фото","Remove photo"],"Фото хранится только на этом устройстве и никуда не отправляется.":["Фото зберігається лише на цьому пристрої й нікуди не надсилається.","The photo is stored only on this device and is never sent anywhere."],"День рождения":["День народження","Birthday"],"В этот день будет праздник, торт на консоли и подарок. Можно не указывать.":["Цього дня буде свято, торт на консолі й подарунок. Можна не вказувати.","On that day there'll be a party, a cake on the console and a gift. Optional."],"день":["день","day"],"месяц":["місяць","month"],"Мои уровни":["Мої рівні","My levels"],"От друзей":["Від друзів","From friends"],"Название уровня":["Назва рівня","Level name"],"Например: Хитрая яма":["Наприклад: Хитра яма","For example: Tricky pit"],"Краска":["Фарба","Paint"],"Собрать линий":["Зібрати ліній","Lines to clear"],"Фигур в запасе":["Фігур у запасі","Pieces available"],"Случайный":["Випадковий","Random"],"Очистить":["Очистити","Clear"],"Новый":["Новий","New"],"Сохранить изменения":["Зберегти зміни","Save changes"],"Рисуй кубики пальцем или мышкой. Нажми на кубик того же цвета — он сотрётся. Верхние 4 ряда оставь пустыми — там появляются фигуры. Друг получит уровень по ссылке и сможет его пройти.":["Малюй кубики пальцем або мишкою. Натисни на кубик того самого кольору — він зітреться. Верхні 4 ряди залиш порожніми — там з'являються фігури. Друг отримає рівень за посиланням і зможе його пройти.","Draw blocks with your finger or mouse. Tap a block of the same color to erase it. Keep the top 4 rows empty — pieces spawn there. Your friend gets the level via link and can play it."],"Верхние 4 ряда — для падающих фигур, здесь рисовать нельзя.":["Верхні 4 ряди — для фігур, що падають, тут малювати не можна.","The top 4 rows are for falling pieces — you can't draw there."],"Верхние 4 ряда должны быть пустыми — там появляются фигуры.":["Верхні 4 ряди мають бути порожніми — там з'являються фігури.","The top 4 rows must be empty — pieces spawn there."],"Поставь хотя бы один кубик.":["Постав хоча б один кубик.","Place at least one block."],"Уровень сохранён! Его можно найти в «Моих уровнях».":["Рівень збережено! Його можна знайти в «Моїх рівнях».","Level saved! Find it in \"My levels\"."],"Изменения сохранены!":["Зміни збережено!","Changes saved!"],"Своих уровней пока нет. Открой вкладку «Создать», нарисуй поле и нажми «Сохранить».":["Своїх рівнів поки немає. Відкрий вкладку «Створити», намалюй поле й натисни «Зберегти».","No levels of your own yet. Open the \"Create\" tab, draw a board and press \"Save\"."],"Уровней от друзей пока нет. Попроси друга нарисовать уровень и прислать ссылку. За первое прохождение каждого — +30 монет!":["Рівнів від друзів поки немає. Попроси друга намалювати рівень і надіслати посилання. За перше проходження кожного — +30 монет!","No levels from friends yet. Ask a friend to draw one and send the link. +30 coins for the first clear of each!"],"Добавить уровень":["Додати рівень","Add level"],"Код уровня не распознан. Скопируй его целиком (начинается с BRICKL-) или вставь ссылку.":["Код рівня не розпізнано. Скопіюй його повністю (починається з BRICKL-) або встав посилання.","Level code not recognized. Copy it whole (it starts with BRICKL-) or paste the link."],"ещё не пройден":["ще не пройдено","not cleared yet"],"Изменить":["Змінити","Edit"],"Удалить уровень?":["Видалити рівень?","Delete level?"],"Уровень от друга":["Рівень від друга","Level from a friend"],"Уровень пройден":["Рівень пройдено","Level cleared"],"Прошлая неделя":["Минулий тиждень","Last week"],"До конца недели":["До кінця тижня","Until the end of the week"],"Бронза":["Бронза","Bronze"],"Серебро":["Срібло","Silver"],"Золото":["Золото","Gold"],"Сапфир":["Сапфір","Sapphire"],"Рубин":["Рубін","Ruby"],"Алмаз":["Діамант","Diamond"],"это ты":["це ти","you"],"забери награду!":["забери нагороду!","claim your reward!"],"Битва!":["Битва!","Battle!"],"Победа!":["Перемога!","Victory!"],"Ты выбыл":["Ти вибув","You're out"],"Место":["Місце","Place"],"Нокаутов":["Нокаутів","Knockouts"],"Нокаут!":["Нокаут!","Knockout!"],"Боты":["Боти","Bots"],"Ты и 9 ботов. 2 линии отправляют сопернику 1 ряд мусора, 3 линии — 2, тетрис — 4. Входящий мусор можно отбить, если быстро собрать линию.":["Ти і 9 ботів. 2 лінії надсилають супернику 1 ряд сміття, 3 лінії — 2, тетріс — 4. Вхідне сміття можна відбити, якщо швидко зібрати лінію.","You and 9 bots. 2 lines send a rival 1 garbage row, 3 lines — 2, a tetris — 4. You can cancel incoming garbage by clearing a line quickly."],"Собирай 2+ линии — мусор полетит соперникам":["Збирай 2+ лінії — сміття полетить суперникам","Clear 2+ lines to send garbage to rivals"],"Одноцветных линий":["Одноколірних ліній","One-color lines"],"Линия одного цвета — очки ×5, почти одного (7+) — ×2":["Лінія одного кольору — очки ×5, майже одного (7+) — ×2","One-color line — points ×5, nearly one color (7+) — ×2"],"Фигуры падают сериями по 2–3 одинаковых. Собери линию из кубиков одного цвета — очки ×5 и +10 монет.":["Фігури падають серіями по 2–3 однакові. Збери лінію з кубиків одного кольору — очки ×5 і +10 монет.","Pieces fall in series of 2–3 identical ones. Clear a line of one color — points ×5 and +10 coins."],"Один цвет ×5!":["Один колір ×5!","One color ×5!"],"Цвет":["Колір","Color"],"Рекорда пока нет":["Рекорду поки немає","No record yet"],"Ещё не играл — попробуй!":["Ще не грав — спробуй!","Haven't played yet — give it a try!"],"Лягушка":["Жабка","Frog"],"Пинг-понг":["Пінг-понг","Ping-pong"],"Пинг-понг вдвоём":["Пінг-понг удвох","Two-player ping-pong"],"Переведи лягушку через дорогу и реку в 4 домика наверху. На дороге не попади под машину, в реке прыгай только по брёвнам.":["Переведи жабку через дорогу й річку в 4 будиночки нагорі. На дорозі не потрап під машину, у річці стрибай лише по колодах.","Guide the frog across the road and river into the 4 homes at the top. Avoid cars on the road, and hop only on logs in the river."],"Отбивай мяч ракеткой внизу и обыграй компьютер наверху. Пропустил мяч — минус жизнь.":["Відбивай м'яч ракеткою внизу й обіграй комп'ютер нагорі. Пропустив м'яч — мінус життя.","Hit the ball with the bottom paddle and beat the computer at the top. Miss the ball — lose a life."],"Двое на одном экране, до 5 очков. Нижний игрок — стрелки ← →, верхний — клавиши A и D. На телефоне — касайся своей половины экрана.":["Двоє на одному екрані, до 5 очок. Нижній гравець — стрілки ← →, верхній — клавіші A і D. На телефоні — торкайся своєї половини екрана.","Two players on one screen, first to 5. Bottom player — arrows ← →, top player — keys A and D. On a phone, touch your half of the screen."],"стрелки — прыжок":["стрілки — стрибок","arrows — hop"],"Победил":["Переміг","Winner"],"Счёт":["Рахунок","Score"],"Вопрос":["Питання","Question"],"Время вышло!":["Час вийшов!","Time's up!"],"Идеально! Настоящий знаток 90-х!":["Ідеально! Справжній знавець 90-х!","Perfect! A true 90s expert!"],"Отлично! Почти всё помнишь.":["Чудово! Майже все пам'ятаєш.","Great! You remember almost everything."],"Неплохо! Есть что вспомнить.":["Непогано! Є що згадати.","Not bad! Plenty to remember."],"Ничего, в следующий раз получится лучше!":["Нічого, наступного разу вийде краще!","No worries, next time will be better!"],"Эта игра — без награды (3 игры за день уже были).":["Ця гра — без нагороди (3 гри за день уже були).","This game has no reward (3 games already played today)."],"За каждый правильный ответ — +5 монет, за 10 из 10 — ещё +50. Награда даётся за первые 3 игры в день, дальше можно играть просто так.":["За кожну правильну відповідь — +5 монет, за 10 з 10 — ще +50. Нагорода дається за перші 3 гри на день, далі можна грати просто так.","Each correct answer gives +5 coins, 10 out of 10 gives +50 more. Rewards are for the first 3 games a day; after that just play for fun."],"10 вопросов про мультики, приставки, машины и игры 80-х и 90-х. На каждый вопрос — 15 секунд.":["10 питань про мультики, приставки, машини та ігри 80-х і 90-х. На кожне питання — 15 секунд.","10 questions about cartoons, consoles, cars and games of the 80s and 90s. 15 seconds per question."],"монета":["монета","coin"],"монеты":["монети","coins"],"монет":["монет","coins"],"линия":["лінія","line"],"линии":["лінії","lines"],"линий":["ліній","lines"],"линию":["лінію","line"],"дня":["дні","days"],"дней":["днів","days"],"игры":["гри","games"],"игр":["ігор","games"],"раз":["раз","times"],"ряд":["ряд","row"],"ряда":["ряди","rows"],"рядов":["рядів","rows"],"из":["з","of"],"вкл":["увімк.","on"],"выкл":["вимк.","off"],"Включены":["Увімкнені","On"],"Выключены":["Вимкнені","Off"],"Включить":["Увімкнути","Turn on"],"Выключить":["Вимкнути","Turn off"],"Голодный":["Голодний","Hungry"],"Скучает":["Сумує","Bored"],"Счастлив":["Щасливий","Happy"],"В порядке":["У порядку","Fine"],"Яйцо":["Яйце","Egg"],"Птенчик":["Пташеня","Chick"],"Малыш":["Малюк","Baby"],"Подросток":["Підліток","Teen"],"Взрослый":["Дорослий","Adult"],"Легенда":["Легенда","Legend"],"Питомец вырос!":["Улюбленець виріс!","Your pet grew!"],"Код скопирован в буфер":["Код скопійовано в буфер","Code copied to clipboard"],"Ученик":["Учень","Apprentice"],"Блокист":["Блокіст","Blocker"],"Мастер":["Майстер","Master"],"Эксперт":["Експерт","Expert"],"Бог тетриса":["Бог тетрісу","Tetris god"],"Абсолют":["Абсолют","Absolute"],"Подарки":["Подарунки","Gifts"],"Безумные":["Божевільні","Crazy"],"Блиц":["Бліц","Blitz"],"Босс":["Бос","Boss"],"Вызов":["Виклик","Challenge"],"Спринт":["Спринт","Sprint"],"Мусор":["Сміття","Garbage"],"Задание":["Завдання","quest"],"Заданий":["Завдань","quests"],"Все задания выполнены ✓":["Усі завдання виконано ✓","All quests done ✓"],"Игр сыграно":["Ігор зіграно","Games played"],"Линий собрано":["Ліній зібрано","Lines cleared"],"Фигур поставлено":["Фігур поставлено","Pieces placed"],"Тетрисов":["Тетрісів","Tetrises"],"Лучший счёт":["Найкращий рахунок","Best score"],"Макс. уровень":["Макс. рівень","Max level"],"Лучший спринт":["Найкращий спринт","Best sprint"],"Время в игре":["Час у грі","Time played"],"Монет заработано":["Монет зароблено","Coins earned"],"Заданий выполнено":["Завдань виконано","Quests done"],"Дней подряд (макс.)":["Днів поспіль (макс.)","Days in a row (max)"],"Любимый скин":["Улюблений скін","Favorite skin"],"Испытаний дня":["Випробувань дня","Daily challenges"],"Спинов колеса":["Обертань колеса","Wheel spins"],"Сундуков":["Скринь","Chests"],"Холдов":["Холдів","Holds"],"Бонусов использовано":["Бонусів використано","Boosts used"],"Дуэлей":["Дуелей","Duels"],"Линий в зен":["Ліній у дзен","Zen lines"],"Первая игра":["Перша гра","First game"],"Ещё не пройден":["Ще не пройдено","Not cleared yet"],"Головоломка решена":["Головоломку розв'язано","Puzzle solved"],"Попробуй ещё раз":["Спробуй ще раз","Try again"],"Фигуры кончились":["Фігури скінчилися","Out of pieces"],"Повержен!":["Переможений!","Defeated!"],"Босс победил…":["Бос переміг…","The boss won…"],"Босс повержен!":["Боса переможено!","Boss defeated!"],"Время вышло":["Час вийшов","Time's up"],"Поле заполнено":["Поле заповнене","Board full"],"Этап пройден!":["Етап пройдено!","Stage cleared!"],"Этап":["Етап","Stage"],"Одесса":["Одеса","Odesa"],"Николаев":["Миколаїв","Mykolaiv"],"Херсон":["Херсон","Kherson"],"Запорожье":["Запоріжжя","Zaporizhzhia"],"Днепр":["Дніпро","Dnipro"],"Харьков":["Харків","Kharkiv"],"Полтава":["Полтава","Poltava"],"Чернигов":["Чернігів","Chernihiv"],"Киев":["Київ","Kyiv"],"Житомир":["Житомир","Zhytomyr"],"Винница":["Вінниця","Vinnytsia"],"Хмельницкий":["Хмельницький","Khmelnytskyi"],"Тернополь":["Тернопіль","Ternopil"],"Ивано-Франковск":["Івано-Франківськ","Ivano-Frankivsk"],"Карпаты":["Карпати","Carpathians"],"Львов":["Львів","Lviv"],"Воскресенье":["Неділя","Sunday"],"Понедельник":["Понеділок","Monday"],"Вторник":["Вівторок","Tuesday"],"Среда":["Середа","Wednesday"],"Четверг":["Четвер","Thursday"],"Пятница":["П'ятниця","Friday"],"Суббота":["Субота","Saturday"],"Пн":["Пн","Mo"],"Вт":["Вт","Tu"],"Ср":["Ср","We"],"Чт":["Чт","Th"],"Пт":["Пт","Fr"],"Сб":["Сб","Sa"],"Вс":["Нд","Su"],"Новый год":["Новий рік","New Year"],"Рождество":["Різдво","Christmas"],"С праздником!":["Зі святом!","Happy holidays!"],"Змейка":["Змійка","Snake"],"Гонки":["Перегони","Racing"],"Танчики":["Танчики","Tanks"],"Арканоид":["Арканоїд","Arkanoid"],"Яйца":["Яйця","Eggs"],"Космос":["Космос","Space"],"Ежедневно":["Щодня","Daily"],"ЗАБРАТЬ +":["ЗАБРАТИ +","CLAIM +"],"На все":["На всі","For all"],"времена":["часи","time"],"Старт — продолжить":["Старт — продовжити","Start — continue"],"За каждую линию":["За кожну лінію","Per line"],"Ну, погнали!":["Ну, погнали!","Here we go!"],"января":["січня","January"],"февраля":["лютого","February"],"марта":["березня","March"],"апреля":["квітня","April"],"мая":["травня","May"],"июня":["червня","June"],"июля":["липня","July"],"августа":["серпня","August"],"сентября":["вересня","September"],"октября":["жовтня","October"],"ноября":["листопада","November"],"декабря":["грудня","December"],"сегодня!":["сьогодні!","today!"],"Коробейники":["Коробейники","Korobeiniki"],"Максимум":["Максимум","Max"],"слота":["слоти","slots"],"слотов":["слотів","slots"],"секунд":["секунд","seconds"],"Собирай линии и побей свой рекорд. Каждый 10 линий — новый уровень.":["Збирай лінії та побий свій рекорд. Кожні 10 ліній — новий рівень.","Clear lines and beat your record. Every 10 lines is a new level."]},"p":[["Ты на (\\d+) месте","Ти на $1 місці","You're in place $1"],["Осталось игроков: (\\d+) из 10","Залишилось гравців: $1 з 10","Players left: $1 of 10"],["Рекорд: (.+)","Рекорд: $1","Best: $1"],["Уровень (\\d+)!?","Рівень $1","Level $1"],["УРОВЕНЬ (\\d+)!","РІВЕНЬ $1!","LEVEL $1!"],["Вопрос (\\d+) из 10","Питання $1 з 10","Question $1 of 10"],["(\\d+) из 10","$1 з 10","$1 of 10"],["(\\d+) из (\\d+)","$1 з $2","$1 of $2"],["\\+(\\d+) монет","+$1 монет","+$1 coins"],["(\\d+) монет","$1 монет","$1 coins"],["(\\d+) монеты","$1 монети","$1 coins"],["(\\d+) монета","$1 монета","$1 coin"],["Комбо ×(\\d+)!?","Комбо ×$1!","Combo ×$1!"],["КОМБО ×(\\d+)!?","КОМБО ×$1!","COMBO ×$1!"],["Сегодня с наградой: (\\d+) из 3","Сьогодні з нагородою: $1 з 3","Rewarded today: $1 of 3"],["Лучший результат: (\\d+) из 10","Найкращий результат: $1 з 10","Best result: $1 of 10"],["Всего правильных: (.+)","Усього правильних: $1","Total correct: $1"],["с наградой: (\\d+) из 3","з нагородою: $1 з 3","rewarded: $1 of 3"],["лучший: (\\d+) из 10","найкращий: $1 з 10","best: $1 of 10"],["побед: (\\d+) из (\\d+)","перемог: $1 з $2","wins: $1 of $2"],["(.+) · (\\d+) место","$1 · $2 місце","$1 · place $2"],["Одноцветных линий: (\\d+)","Одноколірних ліній: $1","One-color lines: $1"],["рекорд (.+)","рекорд $1","best $1"],["Нокаутов: (\\d+)","Нокаутів: $1","Knockouts: $1"],["До конца недели: (\\d+) дн (\\d+) ч","До кінця тижня: $1 дн $2 год","Until week ends: $1 d $2 h"],["Ты на (\\d+) месте · очков: (.+)","Ти на $1 місці · очок: $2","You're in place $1 · points: $2"],["Версия (.+)","Версія $1","Version $1"],["ВЕРСИЯ (.+)","ВЕРСІЯ $1","VERSION $1"],["(\\d+) уровней","$1 рівнів","$1 levels"],["уровень (\\d+) из (\\d+)","рівень $1 з $2","level $1 of $2"],["Теперь ты — «(.+)»","Тепер ти — «$1»","You are now \"$1\""],["ЗАБРАТЬ \\+(\\d+)","ЗАБРАТИ +$1","CLAIM +$1"],["Линий: (\\d+)","Ліній: $1","Lines: $1"],["Цель: (.+)","Ціль: $1","Goal: $1"],["Сохранение (\\d+)","Збереження $1","Save $1"],["День (\\d+) из (\\d+) · \\+(\\d+) монет","День $1 з $2 · +$3 монет","Day $1 of $2 · +$3 coins"],["(\\d+) слот · новое за (\\d+)","$1 слот · нове за $2","$1 slot · new for $2"],["(\\d+) слота · новое за (\\d+)","$1 слоти · нове за $2","$1 slots · new for $2"],["(\\d+) слотов · новое за (\\d+)","$1 слотів · нове за $2","$1 slots · new for $2"],["(\\d+) задани[яей] на сегодня","$1 завдань на сьогодні","$1 quests for today"],["(\\d+) задание на сегодня","$1 завдання на сьогодні","$1 quest for today"],["«(.+)» · (.+)","«$1» · $2","\"$1\" · $2"],["(\\d+) (января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)","$1 $2","$2 $1"],["Счёт (.+) (\\d+) : (\\d+) (.+) · одна клавиатура","Рахунок $1 $2 : $3 $4 · одна клавіатура","Score $1 $2 : $3 $4 · one keyboard"],["(\\d+) (слот|слота|слотов) · новое за (\\d+)","$1 $2 · нове за $3","$1 $2 · new for $3"],["(\\d+) (слот|слота|слотов) · максимум","$1 $2 · максимум","$1 $2 · max"],["(.+) · игра идёт · (.+)","$1 · гра йде · $2","$1 · game on · $2"],["Пауза · (.+)","Пауза · $1","Pause · $1"]]};
+  function i18nCase(t) {
+    const v = I18L.get(t.toLowerCase()); if (v == null) return null;
+    const up = s => s === s.toUpperCase() && s !== s.toLowerCase();
+    if (up(t)) return v.toUpperCase();
+    const r = up(v) && v.length > 1 ? v.toLowerCase() : v, f = t[0] !== t[0].toLowerCase();
+    return (f ? r[0].toUpperCase() : r[0]) + r.slice(1);
+  }
+  function i18nCore(t, deep) {
+    if (!t) return t; deep = deep || 0;
+    let v = I18.get(t); if (v != null) return v;
+    v = i18nCase(t); if (v != null) return v;
+    for (const [re, tr] of I18P) { const m = t.match(re); if (m) { const o = tr.replace(/\$(\d)/g, (_, i) => { const g = m[+i] || ''; if (deep > 2 || !I18_RE.test(g)) return g; const c = i18nCore(g, deep + 1); return c == null ? g : c; }); return t === t.toUpperCase() && t !== t.toLowerCase() ? o.toUpperCase() : o; } }
+    const p = t.match(new RegExp('^([^' + I18_LET + ']*)([\\s\\S]*?)([^' + I18_LET + ']*)$'));
+    if (p && p[2] && p[2] !== t) { const c = i18nCore(p[2], deep); if (c != null) return p[1] + c + p[3]; }
+    return null;
+  }
+  function i18nT(s) {
+    if (LANG === 'ru' || !I18 || !s || !I18_RE.test(s)) return s;
+    const hit = I18_CACHE.get(s); if (hit !== undefined) return hit;
+    const m = String(s).match(/^(\s*)([\s\S]*?)(\s*)$/), r = i18nCore(m[2]), out = r == null ? s : m[1] + r + m[3];
+    if (I18_CACHE.size > 6000) I18_CACHE.clear(); I18_CACHE.set(s, out); return out;
+  }
+  function i18nText(n) {
+    const s = n.data; if (!s || I18_DONE.get(n) === s || !I18_RE.test(s)) return;
+    const p = n.parentNode; if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || p.nodeName === 'TEXTAREA' || (p.closest && p.closest('[translate="no"]'))) return;
+    const out = i18nT(s); I18_DONE.set(n, out); if (out !== s) n.data = out;
+  }
+  var I18_ATTR = new WeakMap();
+  function i18nAttr(el, a) { const s = el.getAttribute(a); if (!s || !I18_RE.test(s) || (el.closest && el.closest('[translate="no"]'))) return; const m = I18_ATTR.get(el) || {}; if (m[a] === s) return; const out = i18nT(s); m[a] = out; I18_ATTR.set(el, m); if (out !== s) el.setAttribute(a, out); }
+  function i18nWalk(root) {
+    if (!root || root.nodeType !== 1 || root.nodeName === 'SCRIPT' || root.nodeName === 'STYLE') return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L = []; let n; while ((n = w.nextNode())) L.push(n); L.forEach(i18nText);
+    ['placeholder', 'title', 'aria-label'].forEach(a => { if (root.hasAttribute(a)) i18nAttr(root, a); root.querySelectorAll('[' + a + ']').forEach(e => i18nAttr(e, a)); });
+  }
+  function i18nVoiceLang() { return LANG === 'uk' ? 'uk-UA' : LANG === 'en' ? 'en-US' : 'ru-RU'; }
+  function i18nVoice(vs) { const re = LANG === 'uk' ? /^uk/i : LANG === 'en' ? /^en/i : /^ru/i; return vs.find(v => re.test(v.lang)) || (LANG === 'ru' ? vs.find(v => /russian/i.test(v.name)) : null); }
+  function i18nInit() {
+    LANG = ['uk', 'en'].includes(profile.settings.lang) ? profile.settings.lang : 'ru';
+    const btn = $('v9LangBtn'); if (btn) btn.textContent = {ru:'RU', uk:'UA', en:'EN'}[LANG];
+    document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+    if (LANG === 'ru') return;
+    document.documentElement.lang = LANG;
+    const li = LANG === 'uk' ? 0 : 1, D = I18N_DATA; I18 = new Map(); I18L = new Map();
+    for (const k in D.d) { const v = D.d[k][li]; if (v) { I18.set(k, v); if (!I18L.has(k.toLowerCase())) I18L.set(k.toLowerCase(), v); } }
+    I18P = D.p.map(x => { try { return [new RegExp('^' + x[0] + '$', 'i'), x[1 + li]]; } catch (e) { return null; } }).filter(x => x && x[1]);
+    i18nWalk(document.body); document.title = i18nT(document.title);
+    new MutationObserver(ms => {
+      for (const m of ms) {
+        if (m.type === 'characterData') i18nText(m.target);
+        else if (m.type === 'attributes') i18nAttr(m.target, m.attributeName);
+        else m.addedNodes.forEach(n => { if (n.nodeType === 3) i18nText(n); else if (n.nodeType === 1) i18nWalk(n); });
+      }
+    }).observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['placeholder', 'title', 'aria-label']});
+  }
+  function langSet(l) {
+    if (!['ru', 'uk', 'en'].includes(l)) return;
+    if (l === (profile.settings.lang || 'ru')) { $('v9LangDialog').close(); return; }
+    profile.settings.lang = l; try { if (state === 'play' || state === 'clear') pauseGame(); persistGame(); } catch (e) {} saveProfile();
+    toast({ru:'🌐 Язык: русский', uk:'🌐 Мова: українська', en:'🌐 Language: English'}[l]);
+    setTimeout(() => location.reload(), 350);
+  }
+
+  /* ---------- меню, новости, настройки ---------- */
+  var V9_NEWS = [
+    ['🐸', 'Лягушка и пинг-понг', 'В «9999 в 1» две новые игры: «Лягушка» (через дорогу и реку) и «Пинг-понг» — против компьютера или вдвоём на одном экране.'],
+    ['🤖', 'Битва с ботами', 'Ты и 9 ботов играете одновременно: линии отправляют соперникам мусор, а их линии — тебе. Выживи последним!'],
+    ['🏅', 'Лиги недели', 'Бронза → Серебро → Золото → Сапфир → Рубин → Алмаз. Лучшие 3 за неделю поднимаются выше.'],
+    ['✏️', 'Конструктор уровней', 'Нарисуй своё поле, задай цель и отправь другу ссылку: «пройди мой уровень!».'],
+    ['🧠', 'Ретро-викторина', '45 вопросов про мультики, приставки и машины 80-х и 90-х. За ответы — монеты.'],
+    ['🎂', 'Дни рождения', 'Укажи день рождения в нике сохранения — в этот день будет праздник, торт на консоли и подарок.'],
+    ['📷', 'Своё фото', 'Вместо смайлика можно поставить фотографию — она хранится только на устройстве.'],
+    ['🎧', 'Своя музыка', 'Загрузи любимые песни в настройках — они будут играть во время игры.'],
+    ['🌐', 'Українська та English', 'Переключатель языка — кнопка RU в шапке или в настройках.'],
+    ['🌈', 'Цветные линии', 'Новый режим: линия одного цвета даёт очки ×5.']
+  ];
+  function v9NewsHtml(show) {
+    if (!(show.some(v => v.v === '5.2') || APP_VER === '5.2')) return '';
+    return `<b class="v6-h" style="margin-top:0">ВЕРСИЯ 5.2</b><div class="v7-news">${V9_NEWS.map(([i, t, d]) => `<div><span>${i}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>`;
+  }
+  function v9Menu() {
+    if (!$('qLeagueSub')) return;
+    const L = lgState(), T = LG[L.tier], rd = L.last && !L.last.got;
+    $('qLeagueIco').textContent = T[2]; $('qLeagueSub').textContent = rd ? 'забери награду!' : `${T[1]} · ${lgPlace()} место`;
+    $('qLeagueBadge').hidden = !rd; $('qLeague').classList.toggle('alert', !!rd);
+    const S9 = X9().roy; $('qRoyaleSub').textContent = S9.games ? `побед: ${S9.wins || 0} из ${S9.games}` : '10 игроков';
+    const Q = qzState(); $('qQuizSub').textContent = (Q.n || 0) < 3 ? `с наградой: ${3 - (Q.n || 0)} из 3` : `лучший: ${Q.best || 0} из 10`;
+    const n = X9().lvMine.length; $('qEditorSub').textContent = n ? `${n} ${plural(n, 'уровень', 'уровня', 'уровней')}` : 'свои уровни';
+  }
+  function v9FillSettings() { const s = profile.settings; if ($('setLang')) $('setLang').value = ['uk', 'en'].includes(s.lang) ? s.lang : 'ru'; mRender(); }
+
+  function wireV9() {
+    X9(); lgState(); v9Cake(); i18nInit();
+    const q = (id, fn) => $(id).addEventListener('click', fn);
+    q('qLeague', lgOpen); q('qEditor', () => edOpen()); q('qQuiz', qzOpen);
+    q('qRoyale', () => { const sl = activeSlot(); if (!sl) { setView('saves'); toast('Сначала создай сохранение'); return; } playSlot(sl.id, true, 'royale'); });
+    q('v9LangBtn', () => { document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === (profile.settings.lang || 'ru'))); $('v9LangDialog').showModal(); });
+    $('v9LangDialog').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) langSet(b.dataset.lang); });
+    $('setLang').addEventListener('change', e => langSet(e.target.value));
+    $('v9LgDialog').addEventListener('click', e => {
+      if (!e.target.closest('#v9LgClaim')) return; const L = lgState(); if (!L.last || L.last.got) return;
+      L.last.got = 1; addCoins(L.last.coins); fxWallet(); saveProfile(); confetti(50); sfx.level(); toast(`🏅 +${L.last.coins} монет за прошлую неделю!`); lgRender(); v9Menu();
+    });
+    $('v9EdTabs').addEventListener('click', e => { const b = e.target.closest('[data-ed]'); if (!b) return; if (v9EdTab === 'new' && $('v9EdName')) v9Ed.name = $('v9EdName').value; v9EdTab = b.dataset.ed; tone(660, .04, .04); edRender(); });
+    const eb = $('v9EdBody');
+    ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach(ev => eb.addEventListener(ev, e => { if (e.target.id === 'v9EdCan' || (ev !== 'pointerdown' && v9Ed && v9Ed.drag)) edPtr(e); }));
+    eb.addEventListener('input', e => { if (e.target.id === 'v9EdName') v9Ed.name = e.target.value; });
+    eb.addEventListener('change', e => { if (e.target.id === 'v9EdGoal') v9Ed.goal = +e.target.value; if (e.target.id === 'v9EdPcs') v9Ed.pieces = +e.target.value; });
+    eb.addEventListener('click', e => {
+      const t = e.target, V = X9(), find = (id, k) => (k === 'fr' ? V.lvFr : V.lvMine).find(x => x.id === id);
+      const pal = t.closest('#v9EdPal [data-k]'); if (pal) { if (pal.dataset.k === '0') v9Ed.erase = true; else { v9Ed.erase = false; v9Ed.col = pal.dataset.k; } document.querySelectorAll('#v9EdPal [data-k]').forEach(b => b.classList.toggle('on', b === pal)); tone(700, .03, .03); return; }
+      if (t.closest('#v9EdRand')) { edRandom(); return; }
+      if (t.closest('#v9EdClear')) { v9Ed.g = emptyGrid(); edDraw(); edMsg(''); return; }
+      if (t.closest('#v9EdNew')) { edNew(); edRender(); return; }
+      if (t.closest('#v9EdPlay')) { const err = lvCheck(v9Ed.g); if (err) { edMsg(err, 1); return; } v9Ed.name = $('v9EdName').value; lvPlay(edLevel(), true); return; }
+      if (t.closest('#v9EdSave')) { v9Ed.name = $('v9EdName').value; edSave(); return; }
+      if (t.closest('#v9EdShare')) { v9Ed.name = $('v9EdName').value; const L = edSave(); if (L) lvShare(L); return; }
+      if (t.closest('#v9LvAdd')) { lvAddFrom($('v9LvIn').value); return; }
+      const p = t.closest('[data-lvp]'); if (p) { const L = find(p.dataset.lvp, p.dataset.k); if (L) lvPlay(L, p.dataset.k === 'mine'); return; }
+      const ed = t.closest('[data-lve]'); if (ed) { const L = find(ed.dataset.lve, 'mine'); if (L) { edFromLevel(L); v9EdTab = 'new'; edRender(); } return; }
+      const sh = t.closest('[data-lvs]'); if (sh) { const L = find(sh.dataset.lvs, 'mine'); if (L) lvShare(L); return; }
+      const dl = t.closest('[data-lvd]'); if (dl) { const k = dl.dataset.k, L = find(dl.dataset.lvd, k); if (!L) return; askConfirm('УДАЛИТЬ УРОВЕНЬ?', `«${L.n}» удалится из списка.`, 'УДАЛИТЬ', () => { if (k === 'fr') V.lvFr = V.lvFr.filter(x => x !== L); else V.lvMine = V.lvMine.filter(x => x !== L); if (v9Ed && v9Ed.id === L.id) v9Ed.id = null; saveProfile(); edRender(); }, true); }
+    });
+    $('v9QuizBox').addEventListener('click', e => { if (e.target.closest('#v9QzGo')) qzStart(); const a = e.target.closest('[data-qa]'); if (a) qzAnswer(+a.dataset.qa); });
+    $('v9QuizDialog').addEventListener('close', () => { clearTimeout(v9QzT); v9Qz = null; v9Menu(); });
+    ['v9LgDialog', 'v9EdDialog'].forEach(id => $(id).addEventListener('close', v9Menu));
+    q('v9PhotoBtn', () => $('v9PhotoIn').click());
+    $('v9PhotoIn').addEventListener('change', e => { v9PhotoLoad(e.target.files && e.target.files[0]); e.target.value = ''; });
+    q('v9PhotoDel', () => { v9Pend = ''; $('v9PhotoDel').hidden = true; nickPreview(); toast('Фото уберётся после «Сохранить»'); });
+    $('avaGrid').addEventListener('click', e => { if (e.target.closest('[data-ava]') && (v9Pend || (v9Pend === undefined && X9().photos[nickSlot]))) { v9Pend = ''; $('v9PhotoDel').hidden = true; nickPreview(); } });
+    $('v9BdD').innerHTML = '<option value="">день</option>' + Array.from({length:31}, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+    $('v9BdM').innerHTML = '<option value="">месяц</option>' + MON_G.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+    q('v9MusicAdd', () => $('v9MusicIn').click());
+    $('v9MusicIn').addEventListener('change', e => { if (e.target.files && e.target.files.length) mAdd(e.target.files); e.target.value = ''; });
+    $('setMyMusic').addEventListener('change', e => { const M = X9().music; M.on = e.target.checked; saveProfile(); toast(M.on ? (M.list.length ? '🎧 В игре будет играть твоя музыка' : '🎧 Сначала загрузи песню кнопкой «Загрузить»') : '🎵 Снова мелодия приставки'); });
+    $('v9MusicList').addEventListener('click', e => {
+      const s = e.target.closest('[data-msel]'), d = e.target.closest('[data-mdel]'), M = X9().music;
+      if (s) { M.sel = s.dataset.msel; M.on = true; saveProfile(); mRender(); const t = M.list.find(x => x.id === M.sel); toast(`🔊 В игре: «${t ? t.name : ''}»`); }
+      if (d) { const t = M.list.find(x => x.id === d.dataset.mdel); if (t) askConfirm('УДАЛИТЬ ПЕСНЮ?', `«${t.name}» удалится с этого устройства.`, 'УДАЛИТЬ', () => mDel(t.id), true); }
+    });
+    ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'pointerleave'].forEach(ev => board.addEventListener(ev, v9BoardPtr));
+    v9Menu(); v9LinkCheck(); window.addEventListener('hashchange', v9LinkCheck);
+    setTimeout(v9BdCheck, 2500);
+    setInterval(() => { v9Menu(); v9BdCheck(); }, 60000);
+  }
+
+  var _up9 = updateProfileUI;
+  updateProfileUI = function () { const r = _up9.apply(this, arguments); try { v9Menu(); } catch (e) {} return r; };
+
   /* ---------- старт ---------- */
   duel.p = [new DuelPlayer(0), new DuelPlayer(1)]; duel.state = 'idle';
-  applySkinStyles(); ensureDaily(); updateProfileUI(); renderShop(); hud(); idleScreen(); updateBadges(); checkAch(); wireNewFeatures(); initFx(); wireWheelOdds(); wireMenuMusic(); wireV6(); wireV61(); wireV62(); wireV7(); wireV8();
+  applySkinStyles(); ensureDaily(); updateProfileUI(); renderShop(); hud(); idleScreen(); updateBadges(); checkAch(); wireNewFeatures(); initFx(); wireWheelOdds(); wireMenuMusic(); wireV6(); wireV61(); wireV62(); wireV7(); wireV8(); wireV9();
   requestAnimationFrame(t => { last = t; loop(t); });
   if (bonusAvailable()) setTimeout(() => { if (!document.querySelector('dialog[open]')) openBonus(); }, (window.__splashMs || 0) + 700);
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a676c436db338dd9',t:'MTc5Njg0ODIxMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a676c436db338dd9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67cbb794a77d2ee',t:'MTc5NjkxMDc3MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67cbb794a77d2ee',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
